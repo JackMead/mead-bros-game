@@ -6,7 +6,7 @@
 
 ## What happens
 
-After Chapter 3, Rob changes at York and boards the local train for Knaresborough. The chapter may be moved in the running order later, so the opening shouldn't lean hard on Chapter 3's last scene. The whole chapter happens on the train, over about six carriages.
+After Chapter 3, Rob changes at York and boards the local train for Knaresborough. It may not end up as Chapter 4 in the running order, but nothing happens to Rob in between, so the story runs straight on from Chapter 3. The whole chapter happens on the train, over about six carriages.
 
 It's an old-fashioned compartment train: no corridor, so getting from one carriage to the next is awkward, by the door, the window or the running board outside, and that's fair game for jokes about a very tall man.
 

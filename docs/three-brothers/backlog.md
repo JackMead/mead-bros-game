@@ -11,3 +11,4 @@ Spoiler-free. Work waiting to be done, with plans. Nothing here is started until
 
 - **Shared cloud saves**, one slot per brother, so progress follows you automatically. Needs a hosted database and a PR discussion (new runtime dependency), plus a guard against loading a brother's further-on save by mistake.
 - **Audit every chapter** for anything the player needs that isn't visible in the picture, and for painted things that change during play.
+- **Engine, before Chapter 4 is built:** the inventory bar fits about 11 items on a 960-wide screen with no paging, so a full pocket needs a second page or a scroll. Conversation menus are one level deep; real back-and-forth needs choices that lead to further choices. Both are small engine changes, in their own PR.

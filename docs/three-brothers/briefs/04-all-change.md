@@ -33,7 +33,7 @@ It ends at Whitby Town station, with Phil about to board the train for York.
 
 ## Jokes, people, things to include
 
-- **New Whitby, none of Chapter 1's four scenes.** Options: the West Pier and lighthouse, the Spa and bandstand (a brass band, to a pop-punk fan), the West Cliff beach and bathing machines (cold feet meet the North Sea), Whitby Museum on Pier Road (fossils, jet, finds from the Abbey), the telegraph office, Whitby Town station. Claude picks 5, with the station last.
+- **New Whitby, none of Chapter 1's four scenes.** Options: the West Pier and lighthouse, the Spa and bandstand (a brass band, to a pop-punk fan), the West Cliff beach and bathing machines (cold feet meet the North Sea), Whitby Museum on Pier Road (fossils, jet, finds from the Abbey), the telegraph office, Whitby Town station. Claude picks 6, with the station last.
 - **Shipton's 1890 representative:** a spiritualist medium, the craze of the day, holding seances at the Spa. A prophetess in a crinoline who knows Phil's name. Claude can swap this for something better suited to the station if it fits.
 - **A mathematician** among Whitby's summer visitors (real or invented, Claude's call). More in the author notes.
 - **Cyber security in 1890:** Phil explaining "security" to a telegraph clerk. He sounds like an expert and is no help at all.
@@ -46,9 +46,14 @@ It ends at Whitby Town station, with Phil about to board the train for York.
 
 ## Puzzle settings
 
-- **Number of puzzles:** 6 to 8
-- **Difficulty:** Medium-Hard (3.5 out of 5 with the AI testers)
-- **Length:** 25 to 35 minutes
-- **Must include:** a two-item combination, one clue that needs two scenes, a decoy, no accidental solves
+- **Number of puzzles:** 10 to 12
+- **Difficulty:** Hard (4 out of 5 with the AI testers). Chapter 2 aimed for 4 and landed at 2.5, so get there through ambiguity, not length: several things on the go, items with more than one plausible use, needs nobody states.
+- **Length:** 45 to 60 minutes
+- **Scenes:** 6
+- **Must include:**
+  - **A full pocket.** Far more items than puzzles need. Several do nothing, but each earns its place with its own jokes when looked at or tried on things, and the decoys should look genuinely useful.
+  - **Several combinations.** At least three puzzles where two items in the inventory are combined, one of them a three-step combination.
+  - **People worth talking to.** Several characters with conversation menus that exist mainly for comedy: options worth picking just to hear the reply. Menus stay out of the solutions (rubric rule 1).
+  - One clue that needs two scenes. No accidental solves.
 - **Must use:** the coded message as a puzzle Phil can't crack alone. At least two of Phil's traits other than table tennis (Chapter 1 used it).
-- **Avoid:** re-using Chapter 1's four scenes. Spending what Shipton actually wants.
+- **Avoid:** re-using Chapter 1's four scenes. Spending what Shipton actually wants. Lifting any mechanic straight from another game.

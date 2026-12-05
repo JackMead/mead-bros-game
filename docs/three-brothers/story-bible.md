@@ -51,6 +51,9 @@ More about Phil, from Chapter 1 (written by Rob; Phil can rework any of it):
 - Collects monster trading cards and plays the phone game where you catch them. Keep both generic: no real brand or character names.
 - Loves pop punk; desperate not to miss his summer festival in Leeds.
 - Supports a Manchester football team (keep it generic) but likes all sport.
+- Studied at Edinburgh (from Rob).
+- His fiancée has just run a marathon; Phil has never run very far (from Rob).
+- The brother slowest to get round to writing a chapter of this game (from Rob).
 
 More about Jack, from Rob (Jack can rework any of it):
 
@@ -124,7 +127,7 @@ Facts later chapters must respect.
 - **Mother Shipton has representatives.** She reaches across time through people of each era, not in person. In 627 it was Gytha, a wise woman who knew Jack's name, spoke of Shipton as a friend from a cave who is not yet born, and wanted Jack to stay out of the king's business. When he didn't, she vanished in a flicker of purple light. What Shipton wants is still unknown.
 - Gytha's black cat stayed behind in 627.
 - **Rob landed in Hull's Market Place in January 1906**, during the general election. His soapbox came with him and was wrecked on landing; he still has a plank of it.
-- **Phil left Rob a sign.** Something Phil did in 1890 reached Rob in 1906 and told him where to go next. The details (how, and where Rob is heading) are in `spoilers/03-hull-ai-playtest.md`: play Chapter 3 first. How Phil managed it is for Phil's next chapter.
+- **Phil left Rob a sign.** Something Phil did in 1890 reached Rob in 1906 and told him where to go next. The details (how, and where Rob is heading) are in `spoilers/03-hull-ai-playtest.md`: play Chapter 3 first. How Phil managed it is in Chapter 1, if you look closely.
 
 ## Open threads
 

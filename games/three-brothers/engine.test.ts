@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { act, check, newGame, parseLines, type Action, type State } from './engine';
 import type { Chapter } from './types';
+import { analyse } from './solver';
 
 /** A tiny made-up chapter, so these tests don't spoil (or depend on) the real ones. */
 const chapter: Chapter = {
@@ -141,3 +142,67 @@ describe('talking to brothers', () => {
     expect(r.state.active).toBe('rob');
   });
 });
+
+describe('nested conversations', () => {
+  /** A guard with a conversation that goes two levels deep and loops back. */
+  const talky: Chapter = {
+    ...chapter,
+    rules: [
+      {
+        on: 'guard',
+        say: ['Guard: What?'],
+        choices: [
+          {
+            label: 'About the weather...',
+            say: ['Guard: Go on.'],
+            choices: [
+              { label: 'Nice, isn\'t it?', say: ['Guard: No.'], then: 'again' },
+              { label: 'Never mind.', say: ['Guard: Right.'], then: 'back' },
+              { label: 'Here, a coin.', if: 'has:coin', say: ['Guard: Ta.'], do: ['take:coin', 'set:bribed'] },
+            ],
+          },
+          { label: 'Told a joke?', if: '!joked', say: ['Guard: Once.'], do: ['set:joked'], then: 'top' },
+          { label: 'Bye.' },
+        ],
+      },
+      { on: 'door', item: 'key', if: 'bribed', say: ['The door opens.'], do: ['set:open'] },
+    ],
+  };
+  const asJack = act(talky, newGame(talky), { type: 'switch', brother: 'jack' }).state;
+  const pick = (s: State, index: number) => act(talky, s, { type: 'choose', index });
+
+  it('opens a deeper menu, repeats it, and goes back up', () => {
+    const top = act(talky, asJack, { type: 'use', target: 'guard' });
+    expect(top.choices).toEqual(['About the weather...', 'Told a joke?', 'Bye.']);
+    const deeper = pick(top.state, 0);
+    expect(deeper.choices).toEqual(["Nice, isn't it?", 'Never mind.', 'Here, a coin.']);
+    const again = pick(deeper.state, 0);
+    expect(again.lines.map((l) => l.text)).toEqual(["Nice, isn't it?", 'No.']);
+    expect(again.choices).toEqual(deeper.choices);
+    expect(pick(again.state, 1).choices).toEqual(top.choices);
+  });
+
+  it("returns to the first menu with 'top', dropping options whose conditions now fail", () => {
+    const top = act(talky, asJack, { type: 'use', target: 'guard' });
+    const joked = pick(top.state, 1);
+    expect(joked.choices).toEqual(['About the weather...', 'Bye.']);
+  });
+
+  it('ends the conversation on a choice with no "then", or when walking off', () => {
+    const top = act(talky, asJack, { type: 'use', target: 'guard' });
+    const bye = pick(top.state, 2);
+    expect(bye.state.choosing).toBeNull();
+    expect(bye.choices).toEqual([]);
+    const deeper = pick(top.state, 0).state;
+    const walked = act(talky, deeper, { type: 'look', target: 'door' }).state;
+    expect(walked.choosing).toBeNull();
+    expect(walked.menu).toEqual([]);
+  });
+
+  it('lets the solver find an answer hidden two menus down', () => {
+    const r = analyse(talky);
+    expect(r.solvable).toBe(true);
+    expect(r.solution.filter((a) => a.type === 'choose').length).toBe(2);
+  });
+});
+

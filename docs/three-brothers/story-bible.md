@@ -21,7 +21,8 @@ These hold in every chapter. Change one only on purpose, and record it under Lor
 2. **Never leaving Yorkshire.** Nobody can cross the county boundary. Every chapter is set in Yorkshire.
 3. **The way home:** all three standing side by side. Where and when is for the chapters to discover.
 4. **The Petrifying Well is the link between times.** It has been turning things to stone since before anyone wrote it down. Something dropped in the well in one era can turn up, petrified, in a later one. This is how brothers can help each other across time.
-5. **The finale** (back together in the present) is written by whoever writes the last chapter, using only what earlier chapters established.
+5. **Not fixed in their eras.** A brother can be moved on to another time, by the well or by Mother Shipton's representatives. Agreed by all three brothers, 2026-12.
+6. **The finale** (back together in the present) is written by whoever writes the last chapter, using only what earlier chapters established.
 
 ## The brothers
 

@@ -90,7 +90,7 @@ export const allChange: Chapter = {
     hotel_key: {
       name: 'Hotel key',
       icon: 'tb4-key',
-      look: "The key to Room 12 at the Royal Hotel, West Cliff, on a brass fob the size of a door knocker so nobody walks off with it. Engraved with the hotel's name and address, in case anybody forgets where they're staying.",
+      look: "The key to Room 12 at the Royal Hotel, West Cliff, on a brass fob the size of a door knocker, so nobody walks off with it. Nobody has ever walked off with anything that heavy.",
     },
     calling_cards: {
       name: 'Calling cards',
@@ -100,7 +100,7 @@ export const allChange: Chapter = {
     gazette: {
       name: 'Whitby Gazette',
       icon: 'newspaper',
-      look: "Today's Gazette. 'VISITORS: Miss Philippa Fawcett of Newnham College, Cambridge, who in June was placed above the Senior Wrangler, Mr G. T. Bennett, in the mathematical examinations. The Senior Wrangler is the top man of the year; never before has a woman beaten every one of them.' 'MUSEUM: a gold arm ring found in the spring cliff fall below the Abbey, thought to come from the grave of King Edwin, bears curious scratches. Not yet on show.' 'TABLE TENNIS: Mr P. Mead's West Cliff Club has lost another member.'",
+      look: "Today's Gazette. 'VISITORS: Miss Philippa Fawcett of Newnham College, Cambridge, who in June was placed above the Senior Wrangler, Mr G. T. Bennett, in the mathematical examinations. The Senior Wrangler is the top man of the year; never before has a woman beaten every one of them.' 'MUSEUM: a gold arm ring found in the spring cliff fall below the Abbey, thought to come from the grave of King Edwin, bears curious scratches. It will go on show once the Society's inspector, expected from York, has examined it.' 'TABLE TENNIS: Mr P. Mead's West Cliff Club has lost another member.'",
     },
     forms: {
       name: 'Telegraph forms',
@@ -198,12 +198,12 @@ export const allChange: Chapter = {
       stand: { phil: [{ x: 520, y: 440, outfit: '1890' }] },
       hotspots: [
         { id: 'spa_to_beach', name: 'Cliff path down to the beach', rect: { x: 0, y: 240, w: 70, h: 170 }, exit: 'left', colour: '#a08a6a', look: 'A zigzag path down the cliff to the sands and the bathing machines.' },
-        { id: 'spa_table', name: 'Table tennis table', rect: { x: 90, y: 300, w: 210, h: 90 }, colour: '#2f6a3a', look: "The Spa's table tennis table, set up on the lawn for Phil's team practice. Nobody is practising. A ball sits in the middle of the net, like a fly in a web nobody wants." },
+        { id: 'spa_table', name: 'Table tennis table', rect: { x: 90, y: 300, w: 210, h: 90 }, colour: '#2f6a3a', look: "The Spa's table tennis table, set up on the lawn for Phil's team practice. Nobody is practising. A single ball sits on the net. Nobody has felt strongly enough to move it." },
         { id: 'algernon', name: 'Algy', rect: { x: 325, y: 245, w: 75, h: 155 }, sprite: 'algernon.png', colour: '#b85a3a', if: '!got_gazette', look: "Algy, in a deckchair, completely hidden behind a newspaper. The newspaper says 'WHITBY GAZETTE'. The newspaper is very still." },
         { id: 'algy', name: 'Algy', rect: { x: 325, y: 245, w: 75, h: 155 }, sprite: 'algernon.png', colour: '#b85a3a', if: 'got_gazette', look: 'Algy, in a deckchair, with nothing left to hide behind. He is pretending to be asleep.' },
-        { id: 'bandstand', name: 'Bandstand', rect: { x: 300, y: 30, w: 260, h: 180 }, colour: '#c8b89a', look: 'The Spa band, in red jackets, playing a selection from The Mikado for the third time today. Everyone on the lawn is gently nodding. Nobody has ever moshed to a brass band. Phil has considered being the first.' },
+        { id: 'bandstand', name: 'Bandstand', rect: { x: 300, y: 30, w: 260, h: 180 }, colour: '#c8b89a', look: 'The Spa band, in red jackets, playing a selection from The Mikado for the third time today. Everyone on the lawn is gently nodding. Phil is nodding slightly faster than everyone else.' },
         { id: 'poster', name: 'Poster', rect: { x: 590, y: 150, w: 80, h: 100 }, prop: 'sign', colour: '#e6c890', text: ['TONIGHT', 'MME OSTROVA', 'SPIRITS', '1s'], look: "'TONIGHT AT EIGHT: MADAME OSTROVA, the celebrated medium, will call upon the departed. Spirit voices! Spirit hands! One shilling.'" },
-        { id: 'slate', name: 'Slate and pencil', rect: { x: 600, y: 300, w: 80, h: 50 }, colour: '#555b66', if: '!got_slate', look: "A school slate on a little table by the booth, with 'YES' and 'NO' already written on it, and a slate pencil beside it." },
+        { id: 'slate', name: 'Slate', rect: { x: 600, y: 300, w: 80, h: 50 }, colour: '#555b66', look: "A school slate in a wooden frame on a little table by the booth, with 'YES' and 'NO' already written on it, ready for the spirits. There's a box of slate pencils beside it." },
         { id: 'booth', name: 'Curtained booth', rect: { x: 690, y: 100, w: 135, h: 250 }, colour: '#4a2a5a', look: "A booth hung with black velvet and painted stars. 'MADAME OSTROVA: THE VEIL IS THIN.' The veil is quite thick, and a bit dusty." },
         { id: 'medium', name: 'Madame Ostrova', rect: { x: 830, y: 215, w: 60, h: 150 }, sprite: 'tb4-person-1.png', colour: '#6a3a7a', look: 'Madame Ostrova: a purple turban, a great many bangles, and a voice that started out somewhere near Dewsbury and has been travelling east ever since.' },
         { id: 'spa_to_pier', name: 'Steps down to the West Pier', rect: { x: 895, y: 230, w: 65, h: 180 }, exit: 'right', colour: '#a08a6a', look: 'Steps down the cliff to the harbour mouth and the West Pier.' },
@@ -260,7 +260,7 @@ export const allChange: Chapter = {
         { id: 'crabs', name: 'Case of crabs', rect: { x: 375, y: 140, w: 150, h: 150 }, colour: '#a0603a', look: "'CRUSTACEA OF THE YORKSHIRE COAST.' Every crab, lobster and shrimp of the coast, mounted and labelled with love. A little card in the corner: 'The Curator's own collection.' There are a lot of crabs." },
         { id: 'curator', name: 'Mr Hird', rect: { x: 540, y: 195, w: 60, h: 150 }, sprite: 'tb4-person-5.png', colour: '#5a4a3a', look: 'Mr Hird, the curator. Whiskers, half-moon glasses, a magnifying glass on a ribbon, and the air of a man guarding the crown jewels of Whitby. Which, as of this spring, he is.' },
         { id: 'door', name: 'Back room door', rect: { x: 640, y: 70, w: 130, h: 150 }, colour: '#4a3020', look: "A door marked 'PRIVATE. COMMITTEE ONLY.' Through the little window: a table, a lamp, something small that glints." },
-        { id: 'ring', name: 'Gold arm ring', rect: { x: 660, y: 235, w: 50, h: 35 }, sprite: 'tb4-prop-2.png', colour: '#e8c040', if: 'inspector', look: "A heavy gold arm ring, too big for a wrist, made for a warrior's arm. Inside, scratched very small and very worn, rows of marks: Phil can make out an X, a V, maybe an L. Copying them down would take a steady hand and something to lean on." },
+        { id: 'ring', name: 'Gold arm ring', rect: { x: 660, y: 235, w: 50, h: 35 }, sprite: 'tb4-prop-2.png', colour: '#e8c040', if: 'inspector', look: "A heavy gold arm ring, too big for a wrist, made for a warrior's arm. Inside, scratched very small and very worn, rows of marks: Phil can make out an X, a V, maybe an L. Phil will never remember them in the right order." },
         { id: 'cam_letter', name: 'Letter', rect: { x: 720, y: 235, w: 45, h: 35 }, sprite: 'tb4-prop-3.png', colour: '#f0e8d8', if: 'inspector !got_letter', look: "A letter on Cambridge college paper, propped against the lamp. The curator has underlined the word 'random' three times, angrily." },
         { id: 'museum_to_telegraph', name: 'Into town', rect: { x: 890, y: 170, w: 70, h: 210 }, exit: 'right', colour: '#9ab0c0', look: 'Up into town: the telegraph office, and the station beyond.' },
       ],
@@ -274,7 +274,7 @@ export const allChange: Chapter = {
       stand: { phil: [{ x: 720, y: 440, outfit: '1890' }] },
       hotspots: [
         { id: 'telegraph_to_museum', name: 'Door to Pier Road', rect: { x: 0, y: 170, w: 60, h: 210 }, exit: 'left', colour: '#9ab0c0', look: 'Back down to Pier Road and the museum.' },
-        { id: 'notice', name: 'Notice', rect: { x: 85, y: 70, w: 115, h: 130 }, prop: 'sign', colour: '#e6dcc0', text: ['NOTICE', 'BEWARE OF', 'INSPECTORS'], look: "A new notice, handwritten, with a lot of underlining: 'BEWARE of persons representing themselves as Inspectors of the Post Office.' Phil approves. Every security course he has ever sat through says the same thing: nobody ever stops a man with a clipboard." },
+        { id: 'notice', name: 'Notice', rect: { x: 85, y: 70, w: 115, h: 130 }, prop: 'sign', colour: '#e6dcc0', text: ['NOTICE', 'BEWARE OF', 'INSPECTORS'], look: "A new notice, handwritten, with a lot of underlining: 'BEWARE of persons representing themselves as Inspectors of the Post Office.' Phil approves. It's the first slide of every security course he has ever slept through." },
         { id: 'rack', name: 'Rack of forms', rect: { x: 215, y: 215, w: 100, h: 90 }, colour: '#d8d0b0', look: 'A wire rack of blank telegraph forms, with a small padlock through it. The padlock is new.' },
         { id: 'pen', name: 'Pen on a chain', rect: { x: 330, y: 250, w: 60, h: 40 }, colour: '#333333', look: 'A dip pen on a chain, so nobody walks off with it. A sound control. Phil suggested it.' },
         { id: 'clerk', name: 'Mr Pickersgill', rect: { x: 420, y: 160, w: 60, h: 150 }, sprite: 'tb4-person-6.png', colour: '#3a4a5a', look: "Mr Pickersgill, the telegraph clerk: thin, careful, sleeve garters, eyes narrowed at everyone who comes in. They were not narrowed a week ago." },
@@ -307,7 +307,7 @@ export const allChange: Chapter = {
     { on: 'phil', if: 'fawcett_keen', say: ['Me: She wants an exact copy of those scratches. In a museum, with the curator watching me like a heron.'] },
     { on: 'phil', if: 'copied', say: ["Me: Roman numerals and a doodle. I need someone who's good at sums, and I happen to know the best in England is sitting on the pier.", "Me: She's on holiday. I need to make it worth her while."] },
     { on: 'phil', if: 'inspector', say: ["Me: I can't read those scratches, not properly. I need them on paper, and someone cleverer than me to look at them."] },
-    { on: 'phil', if: 'got_gazette', say: ['Me: A fortnight of reading the Gazette for anything strange. Lifeboats, jam, a man who swallowed a whelk. And now: mystery scratches on a dead king\'s ring.', "Me: In a back room, where nobody's allowed. Of course."] },
+    { on: 'phil', if: 'got_gazette', say: ['Me: A fortnight of reading the Gazette for anything strange. Lifeboats, jam, a man who swallowed a whelk. And now: mystery scratches on a dead king\'s ring.', "Me: In a back room, where nobody's allowed. If it was an office, I'd know how to get in. I've sat through the course. Twice."] },
     { on: 'phil', say: ['Me: A fortnight of reading the Gazette every day for anything strange. Today Algy got to it first and he\'s hiding behind it.'] },
 
     // ---- The Spa
@@ -396,7 +396,7 @@ export const allChange: Chapter = {
         {
           label: "Everyone's quit my team.",
           say: [
-            "Algernon: Not everyone. That girl from the bathing machines is still keen. She asks after you constantly. Where you're going, what you're up to, when you're leaving.",
+            "Algernon: Not everyone. That girl from the bathing machines is still keen. She's the only one in Whitby who laughs at your stories.",
             "Me: She's a natural.",
             "Algernon: She's the only one who hasn't heard the story about you beating your brothers. Twice, now.",
           ],
@@ -411,6 +411,7 @@ export const allChange: Chapter = {
     { on: 'algy', item: 'card_wolf', say: ["Algernon: I've seen it, old boy. I could draw it from memory. I have, in fact, in my sleep."] },
     { on: 'bandstand', say: ['Me: Do you lot know anything with guitars? Faster? Shoutier? About being misunderstood at nineteen?', 'The bandmaster looks at Phil for a long time, then raises his baton and plays The Mikado again, slightly louder.'] },
     { on: 'poster', say: ["Me: Spirit hands. A shilling. That's my whole wage, and I haven't got a wage."] },
+    { on: 'slate', if: 'got_slate', say: ['Phil reaches for the slate itself. A ringed hand lands on his wrist.', "Medium: Not my spirit slate, dear. It took me a week to get YES and NO looking that faint."] },
     { on: 'slate', do: ['set:got_slate', 'give:slatepencil'], say: ['Phil pockets the slate pencil. Madame Ostrova has a whole box of them; the spirits go through them like nobody\'s business.'] },
     { on: 'booth', say: ['Phil puts his head through the curtain. Inside: a chair, a tambourine on a string, a tin trumpet, and a smell of mothballs.', 'Medium: Out, dear! The veil is not to be lifted before eight!'] },
     {
@@ -446,7 +447,7 @@ export const allChange: Chapter = {
           label: "How's business?",
           say: [
             "Medium: Shocking. Last night the spirit hand touched the Colonel's cheek, and the Colonel said it was warm and damp, like a crumpet. He wants his shilling back.",
-            "Medium: My nephew used to do the hands, dear. He ran off to Scarborough with a girl from the toffee shop. Now I do them myself, and I've a warm heart. It goes right down to the fingers.",
+            "Medium: My nephew used to do the... the spirit side of things. He ran off to Scarborough with a girl from the toffee shop. Now I do it all myself. The Colonel says I've lovely soft hands. That's the problem.",
           ],
           then: 'top',
         },
@@ -471,7 +472,7 @@ export const allChange: Chapter = {
       ],
     },
     { on: 'medium', item: 'gloves', say: ["Medium: Woollen gloves? It's August, dear.", "Medium: And they're warm, from your pocket. Warm is what's ruining me."] },
-    { on: 'medium', item: 'ice', say: ["Medium: Ooh, that's cold. But I can't stroke the Colonel with a lump, dear. A spirit hand has fingers. And his eyesight isn't that bad."] },
+    { on: 'medium', item: 'ice', say: ["Medium: Ooh, that's cold, dear. But the Colonel knows a lump of ice when it strokes him. He was in India."] },
     { on: 'medium', item: 'kidney', say: ["Medium: Is that... offal? In a napkin? I'm a medium, dear, not a butcher's."] },
     { on: 'medium', item: 'supper', say: ['Medium: Not before a séance, dear. The spirits can smell batter, and it makes them talk about their dinners.'] },
     { on: 'medium', item: 'card_wolf', say: ["Medium: Oh, it shimmers! I can't use it, dear, I've got a glass ball that does the same and it's bigger."] },
@@ -502,7 +503,7 @@ export const allChange: Chapter = {
         },
         {
           label: 'Do you do anything without fish?',
-          say: ["Gaunt: Chips.", "Me: Just chips?", 'Gaunt: Just chips. Fried in the fish fat.', "Me: ...So with fish, then."],
+          say: ["Gaunt: Chips.", "Me: Just chips?", 'Gaunt: Just chips. Fried in the fish fat.', 'Me: So... with fish.', "Gaunt: Everything's with fish, love. You're in Whitby. The air's with fish."],
           choices: [
             { label: 'Could you fry them in something else?', say: ['Gaunt: I could fry them in your hat, love. Would you eat that?', 'Me: Depends on the hat.'], then: 'back' },
             { label: 'What about bread? Just bread?', say: ['Gaunt: This is a fried fish shop. I am not the Royal Hotel. I hear they\'re worried about you up there.'], then: 'back' },
@@ -523,7 +524,7 @@ export const allChange: Chapter = {
       say: [
         'Gaunt: Help yourself to a chip of ice if you\'re hot, love. Mind, it\'ll be water before you reach the steps.',
         'Phil picks up a lump of ice. He waits for it to melt. It does not melt.',
-        "Gaunt: Well, I never. Your hands must be like a dead man's.",
+        "Gaunt: Well, I never. Have you been poorly, love?",
         'Me: Thanks. I get that a lot.',
       ],
     },
@@ -531,7 +532,7 @@ export const allChange: Chapter = {
     { on: 'gaunt', item: 'kidney', say: ["Gaunt: Kidneys? I don't batter kidneys, love. I've standards."] },
     { on: 'gaunt', item: 'card_crab', say: ["Gaunt: Crab? I don't do crab. That's the Esk side of the harbour. Different family. We don't speak."] },
     { on: 'gulls', item: 'supper', say: ['Phil holds the fish supper up to the gulls. Forty gulls go very still and look at him.', 'He puts it away again, quickly. Some doors, once opened, stay open.'] },
-    { on: 'gulls', say: ['Phil waves his arms at the gulls. They look at the fish supper in his pocket. They have all the time in the world.'] },
+    { on: 'gulls', say: ['Phil waves his arms at the gulls. They look at him, then at the fish stall, then at him. They have all the time in the world.'] },
     { on: 'lighthouse', say: ["Phil tries the lighthouse door. Locked. A note: 'KEEPER AT HIS TEA.'"] },
 
     // Miss Fawcett
@@ -553,10 +554,10 @@ export const allChange: Chapter = {
       choices: [
         {
           label: 'Afternoon, young man.',
-          say: ['Fawcett: Miss Fawcett.', "Me: Sorry. I call everyone young man. It's a thing.", 'Fawcett: So I see. You called the bollard "young man" on your way past.'],
+          say: ['Fawcett: Miss Fawcett.', 'Me: Sorry.', 'Fawcett: You called the bollard "young man" on your way past. It took it better than I did.'],
           choices: [
             { label: 'Do you mind?', say: ['Fawcett: I\'ve been called worse by better. A man from the Spectator called me "a credit to her sex, considering".'], then: 'back' },
-            { label: 'I even call my fiancée young man.', say: ['Fawcett: And she is still your fiancée?', 'Me: She ran a marathon last month. I think she was running away from it.'], then: 'back' },
+            { label: 'I even call my fiancée young man.', say: ['Fawcett: And she is still your fiancée?', 'Me: She\'s been very busy. Running.', 'Fawcett: Twenty-six miles, I read. I imagine it was quiet.'], then: 'back' },
             { label: 'Anyway.', then: 'top' },
           ],
         },
@@ -574,10 +575,10 @@ export const allChange: Chapter = {
             },
             {
               label: 'I was good at sums at university.',
-              say: ['Fawcett: Where?', 'Me: Edinburgh.', 'Fawcett: Ah. Edinburgh. Where they teach mathematics by shouting it at you across a moor.'],
+              say: ['Fawcett: Where?', 'Me: Edinburgh.', "Fawcett: Ah. Edinburgh. They're very good at medicine there. I'm told they also do mathematics."],
               choices: [
                 { label: "Edinburgh's a great university!", say: ['Fawcett: It is a great city. It has a castle on top of a volcano. I find that tells you everything about the Scots.'], then: 'back' },
-                { label: 'At least we had real teachers.', say: ['Fawcett: You had men in kilts who threw a log for recreation. I had Mr Bennett for a rival. I accept both of us suffered.'], then: 'back' },
+                { label: 'At least we had real teachers.', say: ['Fawcett: You had the Scots. I had Mr Bennett. I accept we both suffered.'], then: 'back' },
                 { label: 'Moving on.', then: 'top' },
               ],
             },
@@ -651,7 +652,7 @@ export const allChange: Chapter = {
       on: 'cat',
       say: [
         'Phil reaches for the board under the cat. One yellow eye opens. Then five claws, slowly, one after another, like a man counting.',
-        'Nell: I wouldn\'t, Mr Mead. Tibbs has had nowt since breakfast, and he\'s turned his nose up at every fish on this beach. He\'s worse than you.',
+        'Nell: I wouldn\'t, Mr Mead. Tibbs gets like that when he\'s hungry. And he\'s turned his nose up at every fish on this beach.',
       ],
     },
     { on: 'cat', item: 'kidney', do: ['set:cat_fed', 'take:kidney'], say: ['Phil unwraps the napkin. The cat\'s nose twitches. It sits up, looks at the devilled kidneys, looks at Phil, and eats the lot with its eyes closed.', 'Then it gets off the board, walks over to Nell and sits on her foot, as if it had meant to all along.', 'Nell: Well! He\'s never done that for anyone. Only for me.'] },
@@ -671,7 +672,7 @@ export const allChange: Chapter = {
       choices: [
         {
           label: "How's my star player?",
-          say: ['Nell: Practising every day, Mr Mead! Against the side of number three machine. It\'s not as good as you, but it doesn\'t talk.', 'Me: ...Was that a joke at my expense?', 'Nell: Never, Mr Mead.'],
+          say: ['Nell: Practising every day, Mr Mead! Against the side of number three machine. It\'s not as good as you, but it doesn\'t talk.', 'Me: Good. Good. Footwork against a hut. Very good.'],
           then: 'top',
         },
         {
@@ -685,7 +686,7 @@ export const allChange: Chapter = {
             },
             {
               label: 'And Jack counts the points out loud...',
-              say: ["Me: ...all the angles, all the odds, under his breath, the whole game. Puts you right off. Puts him right off too. Twenty-one, nine.", 'Nell: And your Jack, where\'s he got to?', "Me: No idea. That's the honest truth.", 'Nell: Oh well. Maybe that\'s for the best.'],
+              say: ["Me: ...all the angles, all the odds, under his breath, the whole game. Puts you right off. Puts him right off too. Twenty-one, nine.", 'Nell: And your Jack, where\'s he got to?', "Me: No idea. That's the honest truth.", 'Nell: He\'ll turn up. Brothers do.'],
               then: 'back',
             },
             { label: "That's enough about them.", say: ['Nell: Aye, it is.'], then: 'top' },
@@ -693,12 +694,12 @@ export const allChange: Chapter = {
         },
         {
           label: 'Where are your family from?',
-          say: ['Nell: Me mam\'s Whitby. Her mam\'s mam\'s mam came over from inland, Knaresborough way. A long way back.', 'Me: Knaresborough? I know Knaresborough.', 'Nell: Everybody does, these days. All them hats.'],
+          say: ['Nell: Whitby, all of us, back and back. Well. Nearly all of us.', 'Me: Nearly?', 'Nell: There\'s always one, Mr Mead. Every family\'s got one that went off somewhere.'],
           then: 'top',
         },
         {
           label: "What's the cat called?",
-          say: ['Nell: Tibbs. He\'s older than he looks. Much older. He\'s ever so fussy about his food.', 'Me: My kind of cat.'],
+          say: ['Nell: Tibbs. He just turned up one day and never left. Ever so fussy about his food.', 'Me: My kind of cat.'],
           then: 'top',
         },
         {
@@ -724,7 +725,7 @@ export const allChange: Chapter = {
           label: "How's the book?",
           say: [
             'Stoker: Stuck, Mead. Stuck fast. My Count has a castle. He has a coffin. He can turn into a wolf, or a mist.',
-            "Stoker: It isn't enough. He needs one more shape. Something small. Something you'd see at a window at night, and not be sure.",
+            "Stoker: It isn't enough. He needs one more shape, and I can't for the life of me think what.",
           ],
           then: 'top',
         },
@@ -765,7 +766,7 @@ export const allChange: Chapter = {
       say: [
         'Stoker takes the purple bat card and holds it at arm\'s length. Then very close. Then at arm\'s length again.',
         'Stoker: A bat. Of course. At the window. At the throat. Mead, it\'s perfect. It\'s horrible! May I keep it?',
-        'Me: Have it. I\'ve three at home.',
+        'Me: Keep it. It\'s not rare.', 'Stoker: Not rare! Mead, it\'s the rarest thing I\'ve seen all summer.',
         "Stoker: You're a gentleman. Here, have a pencil. My best one; I've worn the rest to stubs on wolves.",
       ],
     },
@@ -786,7 +787,7 @@ export const allChange: Chapter = {
       if: '!inspector',
       say: [
         "Curator: Not in there, sir. Committee only. That's the King's ring in there, from the Abbey cliff.",
-        "Curator: Nobody sees it until the Society's inspector has been round. He's coming from York. He's three weeks late.",
+        "Curator: Nobody goes in that room but the Committee, sir. And the Society, when it deigns to turn up.",
       ],
     },
     { on: 'door', say: ['The door to the back room stands open. The ring sits on the table under the lamp, and Mr Hird stands beside it, breathing carefully.'] },
@@ -861,12 +862,12 @@ export const allChange: Chapter = {
         'The curator takes the crab card and lifts his magnifying glass. He stops breathing.',
         'Curator: Cancer pagurus. Exact. Every bristle. Every knob of the shell. Who drew this? And what is it printed on? It\'s like glass, but it bends!',
         "Me: I'd have to check. It's very rare where I'm from.",
-        "Curator: Half a crown. Not a penny more. Don't look at me like that, I've a family. Of crabs.",
+        'Curator: Half a crown. Not a penny more. I have mouths to feed.', 'He glances at the crab case.',
         'He hands over a half crown with a hand that shakes slightly.',
       ],
     },
     { on: 'curator', item: 'card_wolf', say: ['Curator: A wolf. Made of tinfoil. Sir, this is a museum, not a fair.'] },
-    { on: 'curator', item: 'card_bat', say: ['Curator: A bat. Not my department, sir. Mr Stoker has been in all week asking about bats. Some very peculiar questions.'] },
+    { on: 'curator', item: 'card_bat', say: ['Curator: A bat. Not my department, sir. I collect the coast: what washes up, what crawls about. Bats do neither.'] },
     { on: 'curator', item: 'supper', say: ['Curator: NOT in the museum, sir! The stuffed gulls will smell it!'] },
     { on: 'curator', item: 'kidney', say: ['Curator: Is that... an exhibit?', 'Me: Breakfast.', 'Curator: Not one of mine.'] },
     { on: 'curator', item: 'copy', say: ['Curator: The inspector writes very small, I see. I approve. Small is serious.'] },
@@ -929,6 +930,14 @@ export const allChange: Chapter = {
             },
             { label: "You're doing brilliantly.", then: 'top' },
           ],
+        },
+        {
+          label: 'Any news?',
+          say: [
+            "Clerk: A wire came for Mr Hird at the museum this morning, sir. The Society's inspector is delayed again. Fourth time. He's not even left York.",
+            'Clerk: ...I should not have told you that. That is a breach. I shall have to report myself.',
+          ],
+          then: 'top',
         },
         {
           label: 'What does a telegram cost?',
@@ -1027,10 +1036,10 @@ export const allChange: Chapter = {
     { on: 'board', item: 'peg', do: ['take:board', 'take:peg', 'give:pegboard'], say: ['Phil clamps the peg onto the top of the board. It looks like the start of something. He is not sure what yet.'] },
     { on: 'pegboard', item: 'forms', do: ['set:made_clipboard', 'take:pegboard', 'take:forms', 'give:clipboard'], say: ['Phil clips the pad of telegraph forms under the peg.', 'It is a clipboard. It is, unmistakably, a clipboard. Phil feels something change in his posture.'] },
     { on: 'forms', item: 'pegboard', do: ['set:made_clipboard', 'take:pegboard', 'take:forms', 'give:clipboard'], say: ['Phil clips the pad of telegraph forms under the peg.', 'It is a clipboard. It is, unmistakably, a clipboard. Phil feels something change in his posture.'] },
-    { on: 'board', item: 'forms', say: ['Phil lays the forms on the board. A breeze from nowhere lifts the top sheet and drops it, a reminder that paper on a board needs holding down.'] },
-    { on: 'forms', item: 'board', say: ['Phil lays the forms on the board. A breeze from nowhere lifts the top sheet and drops it, a reminder that paper on a board needs holding down.'] },
-    { on: 'peg', item: 'forms', say: ['Phil pegs the forms together. Now he has a floppy wad of paper with a peg on it. It needs something stiff behind it.'] },
-    { on: 'forms', item: 'peg', say: ['Phil pegs the forms together. Now he has a floppy wad of paper with a peg on it. It needs something stiff behind it.'] },
+    { on: 'board', item: 'forms', say: ['Phil lays the forms on the board. A breeze from nowhere lifts the top sheet off and drops it on his shoe.'] },
+    { on: 'forms', item: 'board', say: ['Phil lays the forms on the board. A breeze from nowhere lifts the top sheet off and drops it on his shoe.'] },
+    { on: 'peg', item: 'forms', say: ['Phil pegs the forms together, and gets a floppy wad of paper with a peg on it, flapping like a gull. He unpegs it.'] },
+    { on: 'forms', item: 'peg', say: ['Phil pegs the forms together, and gets a floppy wad of paper with a peg on it, flapping like a gull. He unpegs it.'] },
     { on: 'pegboard', item: 'gazette', say: ['Phil clips the Gazette to the board. It says "I am on my tea break", not "I am from the Society". He takes it off again.'] },
     { on: 'gazette', item: 'pegboard', say: ['Phil clips the Gazette to the board. It says "I am on my tea break", not "I am from the Society". He takes it off again.'] },
     { on: 'pegboard', item: 'team_sheet', say: ['Phil clips the team sheet to the board. Now it looks like he\'s recruiting. People will run. He takes it off again.'] },
@@ -1042,14 +1051,14 @@ export const allChange: Chapter = {
     { on: 'pencil', item: 'clipboard', do: ['take:clipboard', 'take:pencil', 'give:clipboard_full'], say: ['Phil tucks the pencil under the peg, beside the forms. Ready to write, and ready to look as if he is about to.'] },
     { on: 'clipboard', item: 'slatepencil', say: ['Phil tries the slate pencil on a telegraph form. It leaves a faint grey scratch and a sense of disappointment. A slate pencil wants a slate.'] },
     { on: 'slatepencil', item: 'clipboard', say: ['Phil tries the slate pencil on a telegraph form. It leaves a faint grey scratch and a sense of disappointment. A slate pencil wants a slate.'] },
-    { on: 'pencil', item: 'forms', say: ['Phil tries to write on a form in mid-air. The pencil goes straight through it. He needs something to lean on.'] },
-    { on: 'forms', item: 'pencil', say: ['Phil tries to write on a form in mid-air. The pencil goes straight through it. He needs something to lean on.'] },
+    { on: 'pencil', item: 'forms', say: ['Phil tries to write on a form in mid-air. The pencil goes straight through it.'] },
+    { on: 'forms', item: 'pencil', say: ['Phil tries to write on a form in mid-air. The pencil goes straight through it.'] },
     { on: 'slatepencil', item: 'forms', say: ['The slate pencil squeaks across a form and leaves almost nothing. Spirit writing would be clearer.'] },
     { on: 'forms', item: 'slatepencil', say: ['The slate pencil squeaks across a form and leaves almost nothing. Spirit writing would be clearer.'] },
     { on: 'pencil', item: 'gazette', say: ['Phil tries the pencil on the Gazette. Newsprint, soft as tissue: the pencil goes through a report about a whelk.'] },
     { on: 'gazette', item: 'pencil', say: ['Phil tries the pencil on the Gazette. Newsprint, soft as tissue: the pencil goes through a report about a whelk.'] },
-    { on: 'ice', item: 'gloves', do: ['take:ice', 'take:gloves', 'give:iceglove'], say: ['Phil packs a woollen glove with ice, poking it down into every finger. It stands up on its own: a hand. A cold, stiff, dead-looking hand.', 'Phil, now gloveless, does not feel any colder. He was already at the bottom of the scale.'] },
-    { on: 'gloves', item: 'ice', do: ['take:ice', 'take:gloves', 'give:iceglove'], say: ['Phil packs a woollen glove with ice, poking it down into every finger. It stands up on its own: a hand. A cold, stiff, dead-looking hand.', 'Phil, now gloveless, does not feel any colder. He was already at the bottom of the scale.'] },
+    { on: 'ice', item: 'gloves', do: ['take:ice', 'take:gloves', 'give:iceglove'], say: ['Phil packs a woollen glove with ice, poking it down into every finger. It stands up on its own: a hand. A cold, stiff, dead-looking hand.', 'Phil, now gloveless, notices no difference whatsoever.'] },
+    { on: 'gloves', item: 'ice', do: ['take:ice', 'take:gloves', 'give:iceglove'], say: ['Phil packs a woollen glove with ice, poking it down into every finger. It stands up on its own: a hand. A cold, stiff, dead-looking hand.', 'Phil, now gloveless, notices no difference whatsoever.'] },
     { on: 'supper', item: 'ice', say: ['Phil puts the ice on the fish supper. Now it is a cold fish supper. He still will not eat it, but at least it matches him.'] },
     { on: 'ice', item: 'supper', say: ['Phil puts the ice on the fish supper. Now it is a cold fish supper. He still will not eat it, but at least it matches him.'] },
     { on: 'kidney', item: 'supper', say: ['Phil considers combining his two least favourite meals into one parcel. He decides he has suffered enough.'] },
@@ -1075,11 +1084,11 @@ export const allChange: Chapter = {
     { on: '*', item: 'hotel_key', say: ['Phil waves the brass fob. It glints, enormous. Everybody can see he is staying at the Royal. Nobody is impressed by anything else about him.'] },
     { on: '*', item: 'calling_cards', say: ["Phil offers a calling card. It's read, and handed back. 'Champion, Table Tennis, West Cliff' turns out to be a title you can only use on the West Cliff, and not much there."] },
     { on: '*', item: 'gazette', say: ['Me: It\'s a newspaper. It\'s already done its job. Mostly whelks.'] },
-    { on: '*', item: 'forms', say: ['Phil waves the telegraph forms. They look official. On their own, they mostly look loose.'] },
-    { on: '*', item: 'peg', say: ['Phil clips the peg on the end of his own nose, for comic effect. Nobody laughs. He takes it off. It hurt.'] },
+    { on: '*', item: 'forms', say: ['Phil waves the telegraph forms. They look official. Phil, holding a fistful of them, looks like he is delivering them.'] },
+    { on: '*', item: 'peg', say: ['Phil clips the peg on his nose. A small boy watches him, then very slowly walks away.'] },
     { on: '*', item: 'board', say: ['Me: It\'s a board. It wants something on it, or on it doing something.'] },
     { on: '*', item: 'pegboard', say: ['Me: A board with a peg on it. It\'s nearly something. I can feel it.'] },
-    { on: '*', item: 'clipboard', say: ['Phil looks at it over the clipboard, frowns and makes a tick. Nothing happens, but he feels very authorised.'] },
+    { on: '*', item: 'clipboard', say: ['Phil looks at it over the clipboard, frowns and pretends to make a tick. Nothing happens, but he feels very authorised.'] },
     { on: '*', item: 'clipboard_full', say: ['Phil looks at it over the clipboard, frowns, licks the pencil and makes a tick. Nothing happens, but he feels very authorised.'] },
     { on: '*', item: 'pencil', say: ['Me: Mr Stoker\'s best pencil. Not for poking things.'] },
     { on: '*', item: 'slatepencil', say: ['Phil writes YES on it with the slate pencil. Nothing. Not even a squeak. The spirits must be at their tea.'] },

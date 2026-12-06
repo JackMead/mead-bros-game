@@ -216,6 +216,7 @@ export const york: Chapter = {
     { look: 'rob', if: 'got_tube !hose_fixed !has:wool', say: ["Me: A bit of rubber that won't stay put. It wants holding on somehow. I haven't got any string. Who on a train has string?"] },
         { look: 'rob', if: 'chain_on !coupled', say: ["Me: Chain's on. The screw wants winding tight, and it's frozen, and my hands just slide off it. I need something to get some purchase on it."] },
     { look: 'rob', if: 'broken_down !fed', say: ['Me: I could lift that coupling. I could. Not on an empty stomach. I need a proper meal, and the only proper food on this train is in that hamper.'] },
+    { look: 'rob', if: 'has:cap !official', say: ["Me: The guard won't hand the detonators to a member of the public. I am a member of the public with a cap in my pocket. Those are two very different things, if you squint."] },
     { look: 'rob', if: 'fed !protected !got_cap', say: ["Me: The guard won't hand over his detonators to a member of the public. I'll have to stop being one, at least from the outside."] },
     { look: 'rob', say: ["Me: Stuck in the snow on Marston Moor. The driver's the one who knows what's wrong. I'm the one who's going to tell him how to fix it."] },
 
@@ -407,7 +408,7 @@ export const york: Chapter = {
         "Me: A man called Marriott Edgar.",
         "Wilf: Never heard of him.",
         'Me: You will. In about twenty-five years.',
-        'Wilf throws open the hamper. Rob eats two pork pies, standing up, in silence, like a man at a graveside.',
+        'Wilf throws open the hamper. Rob eats two pork pies in four bites, then a third, out of respect.',
       ],
       do: ['take:dummy', 'set:fed'],
     },
@@ -426,6 +427,8 @@ export const york: Chapter = {
     { on: 'zara', item: 'dracula', say: ['Zara: Mr Stoker! I met him once. In Whitby. He was very tired.'] },
     { on: 'zara', item: 'wool', say: ['Zara: Purple. Not my colour, dear. It has a feel about it. A cold feel.', 'Me: It\'s warm.', 'Zara: That\'s what I mean.'] },
     { on: 'hamper_in', if: '!fed', say: ['Rob reaches for the hamper.', 'Wilf: Ah ah AH. That hamper is for performers.'] },
+    { look: 'hamper_in', if: 'got_cap', say: ["Me: The comedy company's hamper. Fewer pies than it had. Fewer caps than it had. Still a fish."] },
+    { look: 'hamper_in', if: 'fed', say: ["Me: The comedy company's hamper. Fewer pies than it had. Under them, a false beard, a policeman's helmet, a fish, and a railway cap."] },
     { on: 'hamper_in', if: '!got_cap', say: ['Rob rummages under the pies, past the false beard and the fish, and comes out with the railway cap.', "Wilf: That's for The Last Train to Scarborough! ...Oh, go on. You've earned it.", "Me: What's the sketch about?", "Wilf: A man who can't get off a train.", 'Me: ...Right.'], do: ['give:cap', 'set:got_cap'] },
     { on: 'hamper_in', say: ["Me: I couldn't. ...I could. I won't."] },
 
@@ -486,11 +489,11 @@ export const york: Chapter = {
     {
       on: 'guard',
       item: 'cap',
-      say: ["Guard: That's not a real cap. That's a comedy cap.", 'Me: It is a cap, though.', "Guard: It's a cap with GUARD written on it in paint. So's my cocoa tin."],
+      say: ["Guard: Don't hand it to ME, lad. I've got a cap. A real one.", "Guard: Though I'll grant you, on a big enough fella, in this snow, at any distance at all, nobody'd look twice."],
     },
     { on: 'guard', item: 'phone', say: ['Rob shows the guard his son.', "Guard: Lovely. Is he a member of the public?"] },
     { on: 'guard', item: 'ticket', say: ['The guard clips Rob\'s ticket without even looking up. It\'s reflex.'] },
-    { on: 'guard', item: 'dollies', say: ['Guard: Not on duty, sir.'] },
+    { on: 'guard', item: 'dollies', say: ['Guard: Not on duty, sir. And not with my teeth.'] },
     { on: 'guard', item: 'gloves', say: ["Guard: Fireman's gloves. Young Arthur'll want those back."] },
 
     {
@@ -523,7 +526,7 @@ export const york: Chapter = {
       item: 'spoon',
       say: [
         'Rob gets the handle of the spoon under the edge of the tyre, and levers. The tyre comes off the rim with a noise like a sigh.',
-        'He pulls out the inner tube, holds it up at arm\'s length, and looks away.',
+        "He pulls out the inner tube, holds it up at arm's length, and looks away. The teaspoon is now a different shape. He puts it somewhere the gentleman will never look.",
         "Guard: That's somebody's bicycle, that is.",
         "Me: He'll not miss it. They never look behind them.",
         "Guard: It's the curate's.",
@@ -569,7 +572,7 @@ export const york: Chapter = {
       say: [
         "Curate: Forgive me. You haven't seen a bicycle, have you? I put it in the van at York, and now I can't find the van.",
         'Me: The van is the one at the back.',
-        'Curate: Is it? How clever. I always think of the back as the front, facing the other way.',
+        "Curate: Is it? I always assume the back is wherever I'm not.",
         'He goes off in exactly the wrong direction.',
       ],
     },
@@ -595,8 +598,11 @@ export const york: Chapter = {
     { on: 'driver', item: 'phone', say: ['Rob shows the driver his son.', 'Driver: Is he coming with us?', "Me: He's at home.", 'Driver: Lucky lad.'] },
     { on: 'driver', item: 'patch', say: ["Driver: Don't show it to me, lad. Put it on the hose."] },
     { on: 'driver', item: 'detonators', say: ["Driver: Not up here, lad! Back along the line! Back! BACK!"] },
-    { on: 'fireman', if: 'got_gloves', say: ["Fireman: Toasty, mister. Toasty. If I die now, I die happy."] },
+    { look: 'fireman', if: 'got_gloves', say: ['Me: The fireman, hugging a foot-warmer wrapped in a temperance tract, with an expression of total peace.'] },
+    { look: 'gauges', if: 'hose_fixed', say: ['Me: Steam, fine. Brakes, off. One needle I still do not understand is pointing at something with total confidence.'] },
+    { on: 'fireman', if: 'got_gloves', say: ["Fireman: Toasty, mister. I've named it. It's called Mother."] },
     { on: 'fireman', say: ["Fireman: Me hands have gone. Can't feel 'em. It's warmer in the firebox than out here, and I'm not allowed in the firebox. I've asked."] },
+    { on: 'fireman', item: 'cap', say: ["Fireman: Ey up! Is that the guard? ...Oh. It's you. From a distance, mister, I'd have said guard."] },
     { on: 'fireman', item: 'gloves', say: ["Fireman: Keep 'em, mister. I'm warming me hands. They're no use to me till we're moving."] },
     { on: 'fireman', item: 'dollies', say: ['Fireman: Ta, mister!', 'He crunches one. Something clicks.', 'Fireman: Ow. ...Ta, though.'] },
     { on: 'gloves_hook', say: ["Fireman: Them's mine, mister. Leave 'em. I'll want 'em the minute we're moving, if I can ever feel my hands again."] },
@@ -609,8 +615,9 @@ export const york: Chapter = {
       ],
       do: ['take:warmer', 'give:gloves', 'set:got_gloves'],
     },
+    { on: 'fire_iron', item: 'gloves', say: ['Rob pulls on the gauntlets, takes the fire iron, and lays it across his arm, still gloved, the way you would carry a baby that was on fire.', "Fireman: Bring it back, mister. I'll want it when we're moving."], do: ['give:poker', 'set:got_poker'] },
     { on: 'fire_iron', if: '!has:gloves', say: ['Rob reaches for the fire iron, and stops an inch from the handle. He can feel the heat from there.', "Fireman: I wouldn't, mister. Not bare-handed. I did, once."] },
-    { on: 'fire_iron', say: ['Rob pulls the gauntlets on, takes the fire iron, and pulls the gauntlets off again, with the air of a man who has been doing this all his life.', "Fireman: Bring it back, mister. I'll want it when we're moving."], do: ['give:poker', 'set:got_poker'] },
+    { on: 'fire_iron', say: ['Rob pulls on the gauntlets, takes the fire iron, and lays it across his arm, still gloved, the way you would carry a baby that was on fire.', "Fireman: Bring it back, mister. I'll want it when we're moving."], do: ['give:poker', 'set:got_poker'] },
     { on: 'firebox', say: ['Rob holds his hands to the firebox door.', 'Me: Oh. Oh, that\'s the stuff.', 'Driver: Don\'t get comfy.'] },
     { on: 'gauges', say: ["Me: Steam, fine. Brakes, on. I've read three books about railways and I still only understand the needles that point at ON."] },
 
@@ -640,7 +647,7 @@ export const york: Chapter = {
     { on: '*', item: 'patch', say: ['Me: It wants to go on something rubber and split.'] },
     { on: '*', item: 'bradshaw', say: ["Me: It's a timetable. It knows when everything should happen. It's no help at all with what is happening."] },
     { on: '*', item: 'poker', say: ["Me: I'm not poking that. I've been brought up properly. Mostly."] },
-    { on: '*', item: 'cap', say: ["Me: I'm not lending it out. I've only just got into character."] },
+    { on: '*', item: 'cap', say: ["Me: It's not for handing round. It's a costume. You don't hand a costume round. You get into it."] },
     { on: '*', item: 'detonators', say: ["Me: I'm not setting off detonators in here. They go on the rail, a long way back."] },
   ],
   puzzles: [

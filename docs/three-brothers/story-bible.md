@@ -78,7 +78,7 @@ More about Rob, from Jack (Rob can rework any of it):
 - Doesn't think much of cyclists. Loves dolly mixture, cheese and cooking a curry.
 - Keep these as seasoning: one or two per scene, shown through situations and other people's reactions.
 
-Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote Rob's (3). More chapters follow.
+Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote Rob's (3). Rob wrote Phil's second (4). More chapters follow.
 
 ## Cast (non-brothers)
 
@@ -98,6 +98,9 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | Osric | 2 | Edwin's oldest counsellor. Bede's sparrow speech is his (Bede doesn't name the speaker). |
 | Gytha | 2 | A wise woman on the Wolds with a black cat that looks exactly like Merlin. Mother Shipton's representative in 627. |
 | Hull locals | 3 | A woman reading on a bench whose son plays for Hull City, the landlord of Ye Olde White Harte, the editor of the Hull Daily Mail, a gateman at the Boulevard, a boy, a Liberal steward, and a ticket clerk at Paragon Station. Lloyd George is speaking in town that night, but never appears. |
+| Philippa Fawcett | 4 | The real mathematician, who in June 1890 came top in the Cambridge exams, above every man. On holiday in Whitby (our invention). Doesn't care to be called "young man". |
+| Madame Ostrova | 4 | A medium holding séances at the Spa, in a purple turban. |
+| Whitby locals, 1890 (again) | 4 | A bathing-machine girl and her black cat, the museum curator, the woman who runs Whitby's first fried fish stall, the telegraph clerk, a booking clerk and a guard at Whitby Town station. Algy and Bram Stoker return. Which of them is Shipton's 1890 representative is in `spoilers/04-all-change-ai-playtest.md`: play Chapter 4 first. |
 | Ecca, Wulf, Hunna, the groom | 2 | A shepherd boy who thinks Jack is an elf; the hall's door-ward; the cook; the king's groom. |
 
 ## Chapters so far
@@ -108,6 +111,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | 1 | A Young Man in Whitby | Rob | August 1890, Whitby | Phil | Phil, safe for the night at a grand hotel, wonders how Jack is getting on |
 | 2 | The Mead Hall | Rob | AD 627, Goodmanham on the Yorkshire Wolds | Jack | Jack, fed and warm in King Edwin's mead hall, wonders where Rob has ended up |
 | 3 | Deliver Us From Hull | Jack | January 1906, Hull | Rob | Rob, ticket in hand at Paragon Station, sets off by train, by way of York |
+| 4 | All Change at Whitby | Rob | Late August 1890, Whitby | Phil | Phil, boarding the train for York, is flung out of 1890 by Shipton's representative |
 
 ## Lore established
 
@@ -128,6 +132,9 @@ Facts later chapters must respect.
 - Gytha's black cat stayed behind in 627.
 - **Rob landed in Hull's Market Place in January 1906**, during the general election. His soapbox came with him and was wrecked on landing; he still has a plank of it.
 - **Phil left Rob a sign.** Something Phil did in 1890 reached Rob in 1906 and told him where to go next. The details (how, and where Rob is heading) are in `spoilers/03-hull-ai-playtest.md`: play Chapter 3 first. How Phil managed it is in Chapter 1, if you look closely.
+- **Jack left his brothers a message in AD 627**, and it reached Phil in Whitby in 1890. It points to **York**. How, and who sent it, are in `spoilers/04-all-change-ai-playtest.md`: play Chapter 4 first.
+- **Mother Shipton doesn't want the brothers meeting in York.** Her 1890 representative said so.
+- **Phil is the first brother moved to another era**, by Shipton's representative, as he boarded the York train at Whitby Town station in late August 1890. Where and when he landed is unknown.
 
 ## Open threads
 
@@ -136,7 +143,8 @@ Things a later chapter can pick up. Close them by moving them to "Closed threads
 - Where is Rob heading in 1906, and what does he find there?
 - Mother Shipton's representatives: who else works for her, and in which eras? What does she want?
 - How does Jack get by in 627, and does he stay?
-- How does Phil get by in 1890, and how did he get his sign to Rob?
+- Where (and when) did Phil land after Whitby?
+- Why York? And how did Jack know to leave a message, and that it would be found? (Possibly a guess, since Rob lives there.)
 - Phil's wedding, and his festival: will he make either?
 - Who finds the phone with the selfie on it, and when? Does the photo still show her face?
 - Why did the teddy bears turn their heads?
@@ -148,3 +156,4 @@ Things a later chapter can pick up. Close them by moving them to "Closed threads
 - Where did Jack land? Goodmanham, AD 627 (Chapter 2).
 - Where did Rob land? Hull, January 1906 (Chapter 3).
 - Rob's soapbox: did it travel with him? Yes, and it didn't survive the landing (Chapter 3).
+- How does Phil get by in 1890, and how did he get his sign to Rob? As Algy's guest; the sign is in Chapter 1, and Bram Stoker is still turning it over (Chapter 4).

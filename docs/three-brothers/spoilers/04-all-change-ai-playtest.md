@@ -8,12 +8,12 @@ Six scenes in a line: beach, Spa (start), West Pier, museum, telegraph office, s
 
 - **Puzzle 1 (opener):** Algy hides behind the Gazette. Blow the coach's whistle at him; he leaps up and Phil catches the paper. The Gazette explains who Miss Fawcett beat (Mr G. T. Bennett, Senior Wrangler) and that a gold arm ring from King Edwin's grave is in the museum, waiting for the Society's inspector from York.
 - **Clipboard thread (Phil's job):**
-  - **Puzzle 2:** the telegraph clerk, made paranoid by Phil's own security lecture last week, only gives forms to "persons of known address". Calling cards are refused ("anyone can have a card printed"); the hotel key with its Royal Hotel fob works.
-  - **Puzzle 3 (picky eater):** the black cat is asleep on a wooden board at the bathing machines and won't eat fish. Give it the napkin of devilled kidneys Phil picked off his breakfast. Take the board. A peg comes free off the washing line.
+  - **Puzzle 2:** the telegraph clerk, made paranoid by Phil's own security lecture last week, only gives forms to "persons of known address". Calling cards ("anyone can have a card printed") and the hotel key ("burglars have keys") are refused; the Gazette's Visitors' List, "Mr P. Mead, Royal Hotel", works. This makes puzzle 1 compulsory.
+  - **Puzzle 3 (picky eater):** the black cat is asleep on a wooden board at the bathing machines and won't eat fish. The napkin of devilled kidneys Phil picked off his breakfast makes it sneeze ("plain or nowt"): rinse them in the sea first, then feed it. Take the board. A peg comes free off the washing line.
   - **Puzzle 4 (three-step combination):** board + peg, then + forms = a clipboard. Decoys: the Gazette, team sheet and calling cards on the pegged board; the slate at the Spa is the medium's and can't be taken.
   - **Puzzle 6 (social engineering):** the curator keeps the back room for the Committee and the Society. The Gazette and the telegraph clerk (who leaks a wire) say the Society's inspector is overdue from York. Walk in with the clipboard: he takes Phil for the inspector. Phil's thought nudges ("if it was an office I'd know how to get in").
 - **Copy thread:**
-  - **Puzzle 5 (trading cards):** Bram Stoker's Count needs "one more shape". The purple bat card; he gives his best pencil. The shiny wolf card is the decoy ("Wolves I have").
+  - **Puzzle 5 (trading cards):** Bram Stoker's Count is "missing something"; the museum's curiosities case has an empty space for a vampire bat, "Mr B. Stoker, please stop asking". The purple bat card; he gives his best pencil. The shiny wolf card is the decoy ("Wolves I have").
   - **Puzzle 7 (combination):** pencil + clipboard, used on the ring in the back room, gives a copy of the marks: XCVII · XLVII · LXI · XXXI and two cats. The slate pencil is a decoy. Take Bennett's letter ("random scratches") from beside the ring.
   - **Puzzle 8 (clue across scenes):** Miss Fawcett won't look at a holiday puzzle from an Edinburgh man. Give her Bennett's letter; she can't resist proving him wrong.
   - **Puzzle 9 (the message):** give her the copy. All four numbers are prime: the 25th, 15th, 18th and 11th, so Y, O, R, K. Signed with two cats. Phil: "Show-off." The player works out it's Jack.
@@ -44,3 +44,18 @@ None finished inside their command caps (160, 100, 160), mostly from exploring e
 - **Everyone** guessed Nell well before the end: cat "much older", Knaresborough family, asking where Phil was going.
 
 Fixed: the Stoker, ice, cat, clipboard notice, forms, key and ring lines no longer name the answer; the inspector clue moved from the curator to the Gazette and the telegraph clerk; the slate stays as a red herring; Nell's three loudest hints cut; 13 rewrites from the Comedy Editor; the gulls line, the peg-and-forms line and the "makes a tick" line fixed. The text version now describes each place on arrival.
+
+## Round 2 (2026-12-05): Veteran, Overthinker
+
+Both finished (196 and 170 commands). Veteran 2.5 to 3, Overthinker 3. All fair; Ostrova judged a fair red herring; both still guessed Nell, calling the reveal earned.
+
+- Bat card to Stoker and the cat were 1/5: Stoker named his need, Nell named the cat's. The glove of ice and the clipboard were the only near-4s.
+- **The Overthinker finished without solving puzzle 1.** Fixed by making the Gazette the proof of address at the telegraph office (the hotel key became a decoy).
+- Stoker's need now comes from the museum card; the cat clue thinned; the ring no longer hints at copying; Ostrova's glove and ice refusals say less. Renamed the ticket (the parser choked on "to"). Fawcett's marathon line no longer assumes a newspaper report.
+
+## Round 3 (2026-12-05): Veteran, Comedy Editor
+
+Both finished (197 and 176). Veteran 3.5 (crab 2, bat 2, cat 2, clipboard 3, Gazette-for-forms 4, inspector 3, copy 2, Fawcett 4, glove 4, ticket 1); Comedy Editor 3, humour 8/10.
+
+- Best lines: "a very busy time for heads", the prime boy who cried, the password that's working, "unmistakably, a clipboard", screaming "very professionally".
+- Fixed: the cat now needs the kidneys rinsing in the sea first; Ostrova's glove refusal nods at shape; clipboard on the ring while holding the pencil now says to get organised; 12 rewrites (the sea joke said twice, "brilliant fridge", Gaunt's "poorly", phishing pun, Mind the gap, the climax line now a team-sheet callback, three "twice" tics, Fawcett no longer knows he's from Edinburgh).

@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { chapters } from './chapters';
-import { createUi, figureRect, hitTest, playCues, startChapter, update, type Store } from './ui';
+import {
+  createUi,
+  figureRect,
+  hitTest,
+  inventoryPage,
+  layout,
+  playCues,
+  slotCount,
+  startChapter,
+  tap,
+  update,
+  type Store,
+} from './ui';
 import { parseLines } from './engine';
 
 const memory = (): Store => {
@@ -38,3 +50,40 @@ describe('cinematic cues', () => {
     expect(ui.queue[0].text).toBe('Hello.');
   });
 });
+
+describe('inventory pages', () => {
+  const items = (n: number) => Array.from({ length: n }, (_, i) => `thing${i}`);
+
+  it('uses one page while everything fits, then gives up the last slot to turn the page', () => {
+    expect(slotCount).toBeGreaterThanOrEqual(8);
+    expect(inventoryPage(items(slotCount), 3)).toEqual({ items: items(slotCount), page: 0, pages: 1 });
+    const per = slotCount - 1;
+    const big = items(per * 2 + 1);
+    expect(inventoryPage(big, 0).pages).toBe(3);
+    expect(inventoryPage(big, 2).items).toEqual([`thing${per * 2}`]);
+    expect(inventoryPage(big, 3).page).toBe(0);
+  });
+
+  it('turns the page on a tap, keeping an item picked up for use further along', () => {
+    const ui = createUi(chapters);
+    const store = memory();
+    startChapter(ui, 0, store);
+    ui.queue = [];
+    const game = ui.game!;
+    game.inventory[game.active] = items(slotCount + 2);
+    const defs = Object.fromEntries(items(slotCount + 2).map((id) => [id, { name: id, look: id }]));
+    ui.chapter = { ...ui.chapter!, items: { ...ui.chapter!.items, ...defs } };
+    const centre = (i: number) => {
+      const r = layout.slot(i);
+      return [r.x + r.w / 2, r.y + r.h / 2] as const;
+    };
+    expect(hitTest(ui, ...centre(slotCount - 1))).toEqual({ kind: 'page' });
+    tap(ui, ...centre(0), store);
+    expect(ui.selected).toBe('thing0');
+    tap(ui, ...centre(slotCount - 1), store);
+    expect(ui.invPage).toBe(1);
+    expect(ui.selected).toBe('thing0');
+    expect(hitTest(ui, ...centre(0))).toEqual({ kind: 'item', id: `thing${slotCount - 1}` });
+  });
+});
+

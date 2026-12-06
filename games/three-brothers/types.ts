@@ -106,11 +106,22 @@ export interface Scene {
   stand: Partial<Record<BrotherId, Stand[]>>;
 }
 
+/**
+ * One option in a conversation menu. Picking it says its lines and runs its effects. Then:
+ *
+ * - with `choices`, those open as the next menu (a conversation that goes deeper);
+ * - otherwise `then` decides: `'again'` offers the same menu, `'back'` the menu one level up,
+ *   `'top'` the rule's first menu. Left out, the conversation ends.
+ *
+ * A menu with no options left open (every `if` fails) ends the conversation.
+ */
 export interface Choice {
   label: string;
   if?: string;
   say?: string[];
   do?: string[];
+  choices?: Choice[];
+  then?: 'again' | 'back' | 'top';
 }
 
 /**

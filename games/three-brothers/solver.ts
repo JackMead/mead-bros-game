@@ -99,17 +99,29 @@ function successors(chapter: Chapter, state: State): { next: State; via: Action[
     for (const a of actions) {
       if (!isValid(chapter, as, a)) continue;
       const { state: next } = act(chapter, as, a);
-      if (next.choosing !== null) {
-        openChoices(chapter, next).forEach((_, index) => {
-          const c: Action = { type: 'choose', index };
-          results.push({ next: act(chapter, next, c).state, via: [sw, a, c] });
-        });
-      } else {
-        results.push({ next, via: [sw, a] });
-      }
+      results.push(...talk(chapter, next, [sw, a], new Set()));
     }
   }
   return results;
+}
+
+/**
+ * Every way a conversation can end, picking through nested menus. Menus that loop back
+ * ('again', 'back', 'top') are followed until they reach a menu already seen in this state.
+ */
+function talk(chapter: Chapter, state: State, via: Action[], seen: Set<string>): { next: State; via: Action[] }[] {
+  if (state.choosing === null) return [{ next: state, via }];
+  const here = `${key(state)}|${state.choosing}|${state.menu.join('.')}`;
+  // Walking off at this point is the same as having stopped talking.
+  const walkAway = { next: { ...state, choosing: null, menu: [] } as State, via };
+  if (seen.has(here)) return [walkAway];
+  seen.add(here);
+  const out: { next: State; via: Action[] }[] = [walkAway];
+  openChoices(chapter, state).forEach((_, index) => {
+    const c: Action = { type: 'choose', index };
+    out.push(...talk(chapter, act(chapter, state, c).state, [...via, c], seen));
+  });
+  return out;
 }
 
 /** Identity of a state for the search: what's been done and who holds what. */

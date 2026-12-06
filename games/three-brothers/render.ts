@@ -5,7 +5,7 @@ import { config } from './config';
 import { speakerInfo, visibleHotspots, type Line } from './engine';
 import { ICONS, PROPS } from './props';
 import { BROTHERS, type BrotherId, type Hotspot, type Rect } from './types';
-import { inCinematic, layout, shown, standFor, status, type Ui } from './ui';
+import { inCinematic, inventoryPage, layout, shown, slotCount, standFor, status, type Ui } from './ui';
 
 /** Drawing only: reads the UI and game state, never changes them. */
 
@@ -448,7 +448,14 @@ function drawBar(ui: Ui, ctx: CanvasRenderingContext2D): void {
   drawEye(ctx, l.x + l.w / 2, l.y + l.h / 2 - 8, ui.lookMode ? '#10202a' : colours.text);
   text(ctx, 'Look', l.x + l.w / 2, l.y + l.h - 10, { size: 13, colour: ui.lookMode ? '#10202a' : colours.text, align: 'center' });
 
-  game.inventory[game.active].forEach((item, i) => {
+  const inv = inventoryPage(game.inventory[game.active], ui.invPage);
+  if (inv.pages > 1) {
+    const r = layout.slot(slotCount - 1);
+    roundRect(ctx, r, 8, 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.25)');
+    text(ctx, '\u25B6', r.x + r.w / 2, r.y + r.h / 2 + 2, { size: 22, colour: colours.text, align: 'center' });
+    text(ctx, `${inv.page + 1}/${inv.pages}`, r.x + r.w / 2, r.y + r.h - 8, { size: 12, colour: colours.text, align: 'center' });
+  }
+  inv.items.forEach((item, i) => {
     const r = layout.slot(i);
     const selected = ui.selected === item;
     roundRect(ctx, r, 8, selected ? 'rgba(244,197,66,0.3)' : 'rgba(0,0,0,0.3)', selected ? colours.highlight : 'rgba(255,255,255,0.18)', selected ? 3 : 1);

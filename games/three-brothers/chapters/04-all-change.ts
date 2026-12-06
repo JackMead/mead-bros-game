@@ -882,7 +882,7 @@ export const allChange: Chapter = {
     { on: 'ring', say: ['Curator: Do NOT touch the ring, Inspector!', 'Phil puts his hands behind his back. He leans in close. Scratches, tiny and worn. He will not remember them in this order for five minutes.'] },
     { on: 'ring', item: 'clipboard_full', if: '!copied', do: ['set:copied', 'give:copy'], say: ['Phil leans the clipboard on the table and copies the scratches, mark by mark, onto a form. The curator watches every stroke, nodding at the official-looking ones.', 'Curator: Very thorough, Inspector. Very thorough indeed.', 'Phil tears off the sheet. He now has the marks. He has no idea what they say.'] },
     { on: 'ring', item: 'clipboard_full', say: ['Phil already has a copy. He checks it against the ring anyway, mark by mark, frowning, for the curator\'s benefit.'] },
-    { on: 'ring', item: 'clipboard', if: 'has:pencil', say: ['Clipboard in one hand, pencil in a pocket, ring on the table, curator breathing on his neck. Phil is not organised. He needs to be organised.'] },
+    { on: 'ring', item: 'clipboard', if: 'has:pencil', say: ['Phil stands over the ring with the clipboard, looking official. The curator waits. Nothing gets written.'] },
     { on: 'ring', item: 'clipboard', say: ['Phil props the clipboard on the edge of the table, ready to copy the scratches. He has a pad, an official angle, a serious face. He pats his pockets.', 'Me: Has anybody got a...? No. Course not.'] },
     { on: 'ring', item: 'pencil', say: ['Phil gets ready to copy the scratches with the pencil, then realises he would be copying them onto his own hand.', 'Curator: Inspector, please do not write on yourself in the museum.'] },
     { on: 'ring', item: 'slatepencil', say: ['Phil tries to copy the marks with the slate pencil. It needs a slate. He hasn\'t got a slate. The pencil just makes a squeak and a grey smudge.'] },
@@ -933,7 +933,7 @@ export const allChange: Chapter = {
             },
             {
               label: 'Social engineering?',
-              say: ['Me: People pretending to be someone they\'re not. Clipboards. Confidence. Walk in like you own the place.', 'Clerk: I put up a notice, sir. Nobody has walked in like they own the place since. Nobody\'s walked in at all, in fact.'],
+              say: ['Me: People pretending to be someone they\'re not. Confidence. Walk in like you own the place.', 'Clerk: I put up a notice, sir. Nobody has walked in like they own the place since. Nobody\'s walked in at all, in fact.'],
               then: 'back',
             },
             { label: "You're doing brilliantly.", then: 'top' },

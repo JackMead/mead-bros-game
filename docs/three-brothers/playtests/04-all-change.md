@@ -13,8 +13,11 @@ Built with 12 puzzles across 6 scenes. Phil starts with 10 things in his pockets
 | 1 | Veteran, Button-Masher, Comedy Editor | None, all hit their caps (8, 8 and 5 of 12) | 3, 3, 3 | 7 | 7 lines that stated the answer cut back; 1 clue split across two scenes; Shipton's representative made less obvious; 13 rewrites from the Comedy Editor; 3 small bugs. The text version now describes each place on arrival |
 | 2 | Veteran, Overthinker | Both | 2.5 to 3, 3 | Not scored | Puzzle 1 could be skipped; now it can't. 2 of the easiest puzzles now need a clue from another scene; 3 refusals say less; 5 small fixes |
 | 3 | Veteran, Comedy Editor | Both | 3.5, 3 | 8 | 1 early puzzle gained a step; 1 stuck point got a nudge; 12 rewrites from the Comedy Editor; 1 misleading refusal fixed |
+| 4 | Veteran | Yes | 2.5 | Not scored | 2 lines that half-stated an answer cut back (not retested) |
 
 Nothing was found unfair in any round. In round 1 the Button-Masher got 4 puzzles by trying things, each fairly clued in hindsight; those clues were then moved further away. In round 3 the Veteran rated the later puzzles 4 and the first few 2: the opening is the easy stretch. Testers estimate 35 to 60 minutes for an experienced player.
+
+**On difficulty:** across four rounds the testers settle around 3 out of 5, short of the Hard target of 4. Every round found it fair, and the hardest steps (two combinations and the clue split across scenes) rate 4; what holds the average down is the single-step trades early on, where one item fits one person. Ready for a human playtest: Phil's time will say whether it needs a structural rework, as Chapter 2 did.
 
 ## Human playtests
 

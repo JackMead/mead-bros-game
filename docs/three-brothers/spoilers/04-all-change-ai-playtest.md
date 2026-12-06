@@ -59,3 +59,11 @@ Both finished (197 and 176). Veteran 3.5 (crab 2, bat 2, cat 2, clipboard 3, Gaz
 
 - Best lines: "a very busy time for heads", the prime boy who cried, the password that's working, "unmistakably, a clipboard", screaming "very professionally".
 - Fixed: the cat now needs the kidneys rinsing in the sea first; Ostrova's glove refusal nods at shape; clipboard on the ring while holding the pencil now says to get organised; 12 rewrites (the sea joke said twice, "brilliant fridge", Gaunt's "poorly", phishing pun, Mind the gap, the climax line now a team-sheet callback, three "twice" tics, Fawcett no longer knows he's from Edinburgh).
+
+## Round 4 (2026-12-06): Veteran
+
+Finished (198). 2.5/5: Stoker 1, crab 1 to 2, ice 2, glove 2 to 3, Algy 2, forms 2 to 3, cat 3 (rinsing was "the most think moment"), clipboard 3, copy 2, Fawcett 2 to 3, ticket 1. Said every NPC flags its need; suggested a less spelled-out disguise, dropping the "needs to be organised" line, and money that isn't exactly the two coins you find.
+
+Fixed (not retested): "Clipboards" cut from the social-engineering branch; the ring-with-pencil line no longer tells you to combine.
+
+**Where it stands:** fair throughout, about 3/5 on average. If Phil finds it easy, the next lever is structural: a second plausible buyer for each card, an item needed back after one use, or a fare that doesn't match the coins found.

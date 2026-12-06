@@ -1,6 +1,6 @@
 # Chapter 4 art prompts
 
-One file per image, style included. Copy the whole file into ChatGPT without reading it (some of what's in a scene is a clue), one new chat per image, and send the picture back to Claude. Claude crops, resizes, cuts out and wires it in.
+One file per image, style included. Copy the whole file into ChatGPT without reading it (some of what's in a scene is a clue), props in one chat, people in another, backgrounds in a third (it keeps each set consistent), and send the picture back to Claude. Claude crops, resizes, cuts out and wires it in.
 
 Order: props (01-03), people (04-10), then backgrounds (11-16). Props and people give away the least.
 

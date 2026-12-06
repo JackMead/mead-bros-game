@@ -67,3 +67,17 @@ Finished (198). 2.5/5: Stoker 1, crab 1 to 2, ice 2, glove 2 to 3, Algy 2, forms
 Fixed (not retested): "Clipboards" cut from the social-engineering branch; the ring-with-pencil line no longer tells you to combine.
 
 **Where it stands:** fair throughout, about 3/5 on average. If Phil finds it easy, the next lever is structural: a second plausible buyer for each card, an item needed back after one use, or a fare that doesn't match the coins found.
+
+## Toughening (2026-12-06, at Rob's request)
+
+- **Crab card:** the curator now won't buy anything without the Society's say-so ("not since the mermaid"), so the sale only works once Phil is the inspector, who approves his own purchase.
+- **Stoker:** no longer says he's stuck for something; the museum card no longer names him ("Enquiries from the public to cease").
+- **Fare:** York is now 4s 9d. The half crown and florin leave Phil 3d short; the hungry guard (empty sandwich tin, on since five) pays thruppence for the fish supper Phil won't eat. He sniffs at it when Phil carries it, and mentions the fried fish on the pier.
+
+## Round 5 (2026-12-06): Veteran, Button-Masher
+
+Veteran 2.5 (11 of 12; stuck about 60 commands on the 3d, never connected the guard), Button-Masher 3.5 (stalled on the clipboard, didn't brute-force it). Fixed: the guard reacts to the supper; Phil's thought names the shortfall; the ice box stays; Stoker and Nell lines update after the bat card and the decoding.
+
+## Round 6 (2026-12-06): Veteran, Newcomer
+
+Veteran 3, Newcomer 3.5. Both reached the last step at the cap. The Veteran never took the supper, so the guard's reaction never fired. Fixed (not retested): the guard now mentions the fried fish on the pier when you talk to him; the leftover line in the crab sale cut; the wolf card renamed so "ice" doesn't match it. Round 7 was cut short by the usage limit.

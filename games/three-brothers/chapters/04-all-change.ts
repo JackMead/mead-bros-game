@@ -202,18 +202,18 @@ export const allChange: Chapter = {
     spa: {
       name: 'The Spa',
       description:
-        'The Spa on the West Cliff: a grand pavilion of glass and iron, a bandstand, and a lawn where half of polite society is pretending not to see Phil.',
+        'The Spa on the West Cliff: a grand pavilion of glass and iron, a bandstand, and a lawn that empties a little whenever Phil walks onto it.',
       background: 'whitby-spa.webp',
       placeholder: { top: '#9fb9cc', bottom: '#6f8a5a' },
       stand: { phil: [{ x: 520, y: 440, outfit: '1890' }] },
       hotspots: [
         { id: 'spa_to_beach', name: 'Cliff path down to the beach', rect: { x: 0, y: 160, w: 85, h: 200 }, exit: 'left', colour: '#a08a6a', look: 'A zigzag path down the cliff to the sands and the bathing machines.' },
         { id: 'spa_table', name: 'Table tennis table', rect: { x: 10, y: 305, w: 225, h: 110 }, colour: '#2f6a3a', look: "The Spa's table tennis table, set up on the lawn for Phil's team practice. Nobody is practising. A single ball sits on the net. Nobody has felt strongly enough to move it." },
-        { id: 'algernon', name: 'Algy', rect: { x: 333, y: 245, w: 59, h: 155 }, sprite: 'algernon.png', colour: '#b85a3a', if: '!got_gazette', look: "Algy, in a deckchair, completely hidden behind a newspaper. The newspaper says 'WHITBY GAZETTE'. The newspaper is very still." },
-        { id: 'algy', name: 'Algy', rect: { x: 333, y: 245, w: 59, h: 155 }, sprite: 'algernon.png', colour: '#b85a3a', if: 'got_gazette', look: 'Algy, in a deckchair, with nothing left to hide behind. He is pretending to be asleep.' },
-        { id: 'bandstand', name: 'Bandstand', rect: { x: 175, y: 10, w: 340, h: 225 }, colour: '#c8b89a', look: 'The Spa band, in red jackets, playing a selection from The Mikado for the third time today. Everyone on the lawn is gently nodding. Phil is nodding slightly faster than everyone else.' },
-        { id: 'poster', name: 'Poster', rect: { x: 563, y: 190, w: 108, h: 130 }, prop: 'sign', colour: '#e6c890', text: ['TONIGHT', 'MME OSTROVA', 'SPIRITS', '1s'], look: "'TONIGHT AT EIGHT: MADAME OSTROVA, the celebrated medium, will call upon the departed. Spirit voices! Spirit hands! One shilling.'" },
-        { id: 'slate', name: 'Slate', rect: { x: 790, y: 280, w: 58, h: 55 }, colour: '#555b66', look: "A school slate in a wooden frame on a little table by the booth, with 'YES' and 'NO' already written on it, ready for the spirits. There's a box of slate pencils beside it." },
+        { id: 'algernon', name: 'Algy', rect: { x: 290, y: 276, w: 99, h: 138 }, sprite: 'tb4-person-9.png', colour: '#b85a3a', if: '!got_gazette', look: "Algy, in a deckchair, completely hidden behind a newspaper. The newspaper says 'WHITBY GAZETTE'. The newspaper is very still." },
+        { id: 'algy', name: 'Algy', rect: { x: 290, y: 276, w: 99, h: 138 }, sprite: 'tb4-person-8.png', colour: '#b85a3a', if: 'got_gazette', look: 'Algy, in a deckchair, with nothing left to hide behind. He is pretending to be asleep.' },
+        { id: 'bandstand', name: 'Bandstand', rect: { x: 175, y: 10, w: 340, h: 272 }, colour: '#c8b89a', look: 'The Spa band, in green and gold, playing a selection from The Mikado for the third time today. Madame Ostrova is gently nodding along. Phil is nodding slightly faster than her.' },
+        { id: 'poster', name: 'Poster', rect: { x: 577, y: 228, w: 56, h: 80 }, prop: 'sign', colour: '#e6c890', text: ['TONIGHT', 'MADAME', 'OSTROVA', 'SÉANCE 1s'], look: "'TONIGHT AT EIGHT: MADAME OSTROVA, the celebrated medium, will call upon the departed. Spirit voices! Spirit hands! One shilling.'" },
+        { id: 'slate', name: 'Slate', rect: { x: 796, y: 284, w: 46, h: 40 }, prop: 'chalkboard', colour: '#555b66', text: ['YES', 'NO'], look: "A school slate in a wooden frame on a little table by the booth, with 'YES' and 'NO' already written on it, ready for the spirits. There's a box of slate pencils beside it." },
         { id: 'booth', name: 'Curtained booth', rect: { x: 660, y: 135, w: 125, h: 235 }, colour: '#4a2a5a', look: "A booth hung with black velvet and painted stars. 'MADAME OSTROVA: THE VEIL IS THIN.' The veil is quite thick, and a bit dusty." },
         { id: 'medium', name: 'Madame Ostrova', rect: { x: 672, y: 255, w: 79, h: 150 }, sprite: 'tb4-person-1.png', colour: '#6a3a7a', look: 'Madame Ostrova: a purple turban, a great many bangles, and a voice that started out somewhere near Dewsbury and has been travelling east ever since.' },
         { id: 'spa_to_pier', name: 'Steps down to the West Pier', rect: { x: 880, y: 250, w: 80, h: 140 }, exit: 'right', colour: '#a08a6a', look: 'Steps down the cliff to the harbour mouth and the West Pier.' },
@@ -228,9 +228,9 @@ export const allChange: Chapter = {
       stand: { phil: [{ x: 400, y: 440, outfit: '1890' }] },
       hotspots: [
         { id: 'pier_to_spa', name: 'Steps up to the Spa', rect: { x: 0, y: 60, w: 80, h: 280 }, exit: 'left', colour: '#a08a6a', look: 'Back up the cliff to the Spa.' },
-        { id: 'stall', name: 'Fried fish stall', rect: { x: 85, y: 140, w: 265, h: 270 }, colour: '#8a5a3a', look: "A brand-new stall with a hand-painted board: 'FRIED FISH AND CHIPS. FIRST IN WHITBY.' A vat of fat spits behind the counter like it has opinions." },
+        { id: 'stall', name: 'Fried fish stall', rect: { x: 85, y: 140, w: 265, h: 270 }, colour: '#8a5a3a', look: "A brand-new stall: fried fish and chips, the first in Whitby, as Mrs Gaunt will tell anyone standing still. A vat of fat spits behind the counter like it has opinions." },
         { id: 'gaunt', name: 'Mrs Gaunt', rect: { x: 220, y: 290, w: 92, h: 140 }, sprite: 'tb4-person-2.png', colour: '#a04a5a', look: 'Mrs Gaunt: forearms like hams, a big apron, and the look of a woman who has fried four hundred fish since breakfast and could fry four hundred more.' },
-        { id: 'icebox', name: 'Ice box', rect: { x: 355, y: 285, w: 115, h: 115 }, colour: '#9ac8e0', look: "A wooden box full of ice and the day's fish, staring up glassily. The ice is melting fast in the sun." },
+        { id: 'icebox', name: 'Ice box', rect: { x: 355, y: 285, w: 115, h: 115 }, colour: '#9ac8e0', look: "A wooden box packed with ice, the day's fish buried in it to keep cool. The ice is melting fast in the sun." },
         { id: 'gulls', name: 'Gulls', rect: { x: 425, y: 15, w: 130, h: 75 }, colour: '#e8e8e8', look: 'Herring gulls, circling the stall. They have worked out what fish and chips are faster than anyone in Whitby.' },
         { id: 'fawcett', name: 'Miss Fawcett', rect: { x: 690, y: 280, w: 85, h: 145 }, sprite: 'tb4-person-3.png', colour: '#3a6a6a', look: 'A young woman on a bollard in a straw boater, doing long division in a notebook for fun. On holiday. This is Philippa Fawcett, the most famous mathematician in England this summer.' },
         { id: 'lighthouse', name: 'Lighthouse', rect: { x: 620, y: 5, w: 130, h: 320 }, colour: '#e8e0c8', look: 'The West Pier lighthouse: a tall fluted column like a giant stick of rock, with a lamp on top. Locked.' },
@@ -240,7 +240,7 @@ export const allChange: Chapter = {
     beach: {
       name: 'The West Cliff beach',
       description:
-        'The sands below the West Cliff: a row of bathing machines on big wheels, the North Sea, and visitors bravely going in up to the ankle.',
+        'The sands below the West Cliff: a row of bathing machines on big wheels, and the North Sea, which nobody is brave enough to go into today.',
       background: 'whitby-beach.webp',
       placeholder: { top: '#a8c8d8', bottom: '#d8c090' },
       stand: { phil: [{ x: 570, y: 440, outfit: '1890' }] },
@@ -302,7 +302,7 @@ export const allChange: Chapter = {
       hotspots: [
         { id: 'station_to_telegraph', name: 'Way out to town', rect: { x: 15, y: 160, w: 95, h: 240 }, exit: 'left', colour: '#9ab0c0', look: 'Back up to the town and the telegraph office.' },
         { id: 'booking', name: 'Booking clerk', rect: { x: 145, y: 90, w: 185, h: 300 }, colour: '#7a5a3a', look: 'A little window with a brass grille and a booking clerk behind it, stamping tickets with great force.' },
-        { id: 'fares', name: 'Board of fares', rect: { x: 330, y: 45, w: 160, h: 190 }, prop: 'sign', colour: '#2a3a2a', text: ['THIRD CLASS', 'YORK 4/9', 'LEEDS 5/9', 'SCARBRO 1/5'], look: "A painted board of third-class fares. Scarborough 1s 5d. York 4s 9d. Leeds 5s 9d. Knaresborough, change at York, 5s 11d. Four and nine means four shillings and ninepence. Phil has none of any of them." },
+        { id: 'fares', name: 'Board of fares', rect: { x: 352, y: 82, w: 122, h: 114 }, prop: 'chalkboard', colour: '#2a3a2a', text: ['THIRD CLASS', 'YORK 4/9', 'LEEDS 5/9', 'SCARBRO 1/5'], look: "A painted board of third-class fares. Scarborough 1s 5d. York 4s 9d. Leeds 5s 9d. Knaresborough, change at York, 5s 11d. Four and nine means four shillings and ninepence. Phil has none of any of them." },
         { id: 'guard', name: 'Guard', rect: { x: 520, y: 255, w: 91, h: 145 }, sprite: 'tb4-person-7.png', colour: '#2a3a5a', look: 'A railway guard with a green flag, a whistle and a pocket watch, checking all three in rotation. An empty sandwich tin sits open on the bench behind him.' },
         { id: 'train', name: 'Train for York', rect: { x: 630, y: 150, w: 330, h: 240 }, colour: '#2f5a3a', look: 'A green engine and four brown carriages: the train for York, via Pickering and Malton, under the Larpool Viaduct and out across the moors. The third-class doors are open.' },
       ],

@@ -15,11 +15,12 @@ Built with 12 puzzles across 6 scenes. Phil starts with 10 things in his pockets
 | 3 | Veteran, Comedy Editor | Both | 3.5, 3 | 8 | 1 early puzzle gained a step; 1 stuck point got a nudge; 12 rewrites from the Comedy Editor; 1 misleading refusal fixed |
 | 4 | Veteran | Yes | 2.5 | Not scored | 2 lines that half-stated an answer cut back |
 | 5 (toughening) | Veteran, Button-Masher | Neither (11 and 5 of 12) | 2.5, 3.5 | Not scored | Before this round: 2 early trades folded into longer threads, 1 stated need removed, the money takes one more step. After: the new step got a clue that reacts when you bring the right thing; 1 clue made less direct; 3 stale lines fixed |
-| 6 | Veteran, Newcomer | Neither (11 of 12 each, at the cap) | 3, 3.5 | Not scored | The same step's clue made easier to find for players who haven't picked up what it needs; 2 small bugs fixed (not retested: round 7 was cut short by the usage limit) |
+| 6 | Veteran, Newcomer | Neither (11 of 12 each, at the cap) | 3, 3.5 | Not scored | The same step's clue made easier to find for players who haven't picked up what it needs; 2 small bugs fixed |
+| 7 | Veteran | No (8 of 12 at the cap) | 4 | Not scored | None. A second tester was lost to the usage limit |
 
 Nothing was found unfair in any round. In round 1 the Button-Masher got 4 puzzles by trying things, each fairly clued in hindsight; those clues were then moved further away. In round 3 the Veteran rated the later puzzles 4 and the first few 2: the opening is the easy stretch. Testers estimate 35 to 60 minutes for an experienced player.
 
-**On difficulty:** across six rounds the testers settle around 3 out of 5, rising to 3 to 3.5 after the toughening round, still short of the Hard target of 4. Every round found it fair and nobody brute-forced the harder steps. The late puzzles rate 3 to 4; a few early trades still rate 2. In rounds 5 and 6 testers ran out of commands on the last step, which now has a stronger clue that hasn't been retested. Ready for a human playtest: Phil's time will say whether it needs a structural rework, as Chapter 2 did.
+**On difficulty:** the first four rounds settled around 3 out of 5. After the toughening pass the ratings went 2.5 and 3.5, then 3 and 3.5, then 4 from the last Veteran, who called the longest chain "properly Hard" and estimated 60 to 90 minutes. Treat that as reaching the Hard target on one tester's word, not a settled average. Every round found it fair, and nobody brute-forced the harder steps. A few early steps still rate 1 to 2. Ready for a human playtest.
 
 ## Human playtests
 

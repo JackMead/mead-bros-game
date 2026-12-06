@@ -84,20 +84,20 @@ function drawTitle(ui: Ui, ctx: CanvasRenderingContext2D): void {
     const r = layout.chapterCard(i);
     roundRect(ctx, r, 12, 'rgba(20,14,10,0.72)', 'rgba(244,197,66,0.6)', 2);
     const label = c.number === 0 ? 'Prologue' : `Chapter ${c.number}`;
-    text(ctx, `${label}: ${c.title}`, r.x + 18, r.y + 30, { size: 22, colour: colours.text, bold: true });
+    text(ctx, `${label}: ${c.title}`, r.x + 18, r.y + 22, { size: 20, colour: colours.text, bold: true });
     const progress = { new: 'Tap to play', started: 'In progress: tap to carry on', done: 'Finished: tap to replay' }[ui.progress[i]];
-    text(ctx, `${c.era}, ${c.place}`, r.x + 18, r.y + 52, { size: 13, colour: colours.narration });
-    text(ctx, progress, r.x + 18, r.y + 70, { size: 13, colour: colours.highlight });
+    text(ctx, `${c.era}, ${c.place}`, r.x + 18, r.y + 39, { size: 13, colour: colours.narration });
+    text(ctx, progress, r.x + 18, r.y + 54, { size: 13, colour: colours.highlight });
     if (c.inDevelopment) drawSticker(ctx, 'In development', r.x + r.w - 78, r.y + 6);
     if (ui.progress[i] === 'started') {
       const b = layout.restartButton(i);
       roundRect(ctx, b, 8, 'rgba(0,0,0,0.3)', 'rgba(255,255,255,0.3)');
-      text(ctx, 'Start again', b.x + b.w / 2, b.y + 24, { size: 14, colour: colours.text, align: 'center' });
+      text(ctx, 'Start again', b.x + b.w / 2, b.y + 23, { size: 14, colour: colours.text, align: 'center' });
     }
   });
   if (ui.chapters.some((c) => c.inDevelopment)) {
     const below = layout.chapterCard(ui.chapters.length - 1);
-    text(ctx, "In development: not playtested by any of us yet. Expect rough edges.", below.x + 2, below.y + below.h + 24, {
+    text(ctx, "In development: not playtested by any of us yet. Expect rough edges.", below.x + 2, below.y + below.h + 22, {
       size: 14,
       colour: '#f3ead8',
       shadow: true,

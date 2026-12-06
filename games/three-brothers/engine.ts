@@ -53,19 +53,37 @@ export function newGame(chapter: Chapter): State {
   };
 }
 
+interface Test {
+  negate: boolean;
+  item: boolean;
+  name: string;
+}
+/** Conditions parsed once: the solver checks the same few thousand strings millions of times. */
+const parsed = new Map<string, Test[]>();
+
+function parse(condition: string): Test[] {
+  let tests = parsed.get(condition);
+  if (!tests) {
+    tests = condition
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((token) => {
+        const negate = token.startsWith('!');
+        const t = negate ? token.slice(1) : token;
+        return t.startsWith('has:') ? { negate, item: true, name: t.slice(4) } : { negate, item: false, name: t };
+      });
+    parsed.set(condition, tests);
+  }
+  return tests;
+}
+
 export function check(condition: string | undefined, state: State): boolean {
   if (!condition) return true;
-  return condition
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((token) => {
-      const negate = token.startsWith('!');
-      const t = negate ? token.slice(1) : token;
-      const holds = t.startsWith('has:')
-        ? state.inventory[state.active].includes(t.slice(4))
-        : state.flags.includes(t);
-      return holds !== negate;
-    });
+  for (const { negate, item, name } of parse(condition)) {
+    const holds = item ? state.inventory[state.active].includes(name) : state.flags.includes(name);
+    if (holds === negate) return false;
+  }
+  return true;
 }
 
 /** Hotspots in the current scene that exist right now. */
@@ -195,15 +213,32 @@ export function isValid(chapter: Chapter, state: State, action: Action): boolean
   return targetHere;
 }
 
+/** Each chapter's rules grouped by the action they answer, in their original order. */
+const ruleGroups = new WeakMap<Chapter, Map<string, Rule[]>>();
+
+function candidates(chapter: Chapter, action: Action): Rule[] {
+  let groups = ruleGroups.get(chapter);
+  if (!groups) ruleGroups.set(chapter, (groups = new Map()));
+  const k =
+    action.type === 'look' ? `look ${action.target}`
+    : action.type === 'use' ? `use ${action.target}`
+    : action.type === 'item' ? `item ${action.item} ${action.target}`
+    : '';
+  let rules = groups.get(k);
+  if (!rules) {
+    rules = chapter.rules.filter((r) => {
+      if (action.type === 'look') return r.look === action.target;
+      if (action.type === 'use') return r.on === action.target && !r.item;
+      if (action.type === 'item') return r.item === action.item && (r.on === action.target || r.on === '*');
+      return false;
+    });
+    groups.set(k, rules);
+  }
+  return rules;
+}
+
 function findRule(chapter: Chapter, state: State, action: Action): Rule | undefined {
-  return chapter.rules.find((r) => {
-    if (r.by && r.by !== state.active) return false;
-    if (!check(r.if, state)) return false;
-    if (action.type === 'look') return r.look === action.target;
-    if (action.type === 'use') return r.on === action.target && !r.item;
-    if (action.type === 'item') return r.item === action.item && (r.on === action.target || r.on === '*');
-    return false;
-  });
+  return candidates(chapter, action).find((r) => (!r.by || r.by === state.active) && check(r.if, state));
 }
 
 function endConversation(state: State): void {

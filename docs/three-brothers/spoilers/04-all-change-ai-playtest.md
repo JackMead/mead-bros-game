@@ -80,4 +80,8 @@ Veteran 2.5 (11 of 12; stuck about 60 commands on the 3d, never connected the gu
 
 ## Round 6 (2026-12-06): Veteran, Newcomer
 
-Veteran 3, Newcomer 3.5. Both reached the last step at the cap. The Veteran never took the supper, so the guard's reaction never fired. Fixed (not retested): the guard now mentions the fried fish on the pier when you talk to him; the leftover line in the crab sale cut; the wolf card renamed so "ice" doesn't match it. Round 7 was cut short by the usage limit.
+Veteran 3, Newcomer 3.5. Both reached the last step at the cap. The Veteran never took the supper, so the guard's reaction never fired. Fixed (not retested): the guard now mentions the fried fish on the pier when you talk to him; the leftover line in the crab sale cut; the wolf card renamed so "ice" doesn't match it. 
+
+## Round 7 (2026-12-06): Veteran
+
+4/5, 8 of 12 at the 240 cap (108 commands of look-around). Algy 2, glove 3, Bram 2, guard 1 (now stated, fine as a link), cat 3 (sat on it about 60 commands), clipboard chain 4 ("properly Hard"), copy 3. Stuck about 50 commands on the curator wanting the Society's say-so, and ran out before Fawcett. Estimated 60 to 90 minutes. The Comedy Editor in this round was lost to the usage limit. Playtesting stopped here.

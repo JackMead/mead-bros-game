@@ -230,7 +230,7 @@ export const allChange: Chapter = {
         { id: 'pier_to_spa', name: 'Steps up to the Spa', rect: { x: 0, y: 140, w: 70, h: 210 }, exit: 'left', colour: '#a08a6a', look: 'Back up the cliff to the Spa.' },
         { id: 'stall', name: 'Fried fish stall', rect: { x: 80, y: 110, w: 150, h: 220 }, colour: '#8a5a3a', look: "A brand-new stall with a hand-painted board: 'FRIED FISH AND CHIPS. FIRST IN WHITBY.' A vat of fat spits behind the counter like it has opinions." },
         { id: 'gaunt', name: 'Mrs Gaunt', rect: { x: 235, y: 190, w: 55, h: 140 }, sprite: 'tb4-person-2.png', colour: '#a04a5a', look: 'Mrs Gaunt: forearms like hams, a big apron, and the look of a woman who has fried four hundred fish since breakfast and could fry four hundred more.' },
-        { id: 'icebox', name: 'Ice box', rect: { x: 300, y: 285, w: 75, h: 60 }, colour: '#9ac8e0', if: '!got_ice', look: "A wooden box full of ice and the day's fish, staring up glassily. The ice is melting fast in the sun." },
+        { id: 'icebox', name: 'Ice box', rect: { x: 300, y: 285, w: 75, h: 60 }, colour: '#9ac8e0', look: "A wooden box full of ice and the day's fish, staring up glassily. The ice is melting fast in the sun." },
         { id: 'gulls', name: 'Gulls', rect: { x: 390, y: 30, w: 170, h: 80 }, colour: '#e8e8e8', look: 'Herring gulls, circling the stall. They have worked out what fish and chips are faster than anyone in Whitby.' },
         { id: 'fawcett', name: 'Miss Fawcett', rect: { x: 470, y: 225, w: 60, h: 145 }, sprite: 'tb4-person-3.png', colour: '#3a6a6a', look: 'A young woman on a bollard in a straw boater, doing long division in a notebook for fun. On holiday. This is Philippa Fawcett, the most famous mathematician in England this summer.' },
         { id: 'lighthouse', name: 'Lighthouse', rect: { x: 620, y: 20, w: 120, h: 260 }, colour: '#e8e0c8', look: 'The West Pier lighthouse: a tall fluted column like a giant stick of rock, with a lamp on top. Locked.' },
@@ -266,7 +266,7 @@ export const allChange: Chapter = {
       hotspots: [
         { id: 'museum_to_pier', name: 'Door to Pier Road', rect: { x: 0, y: 170, w: 60, h: 210 }, exit: 'left', colour: '#9ab0c0', look: 'Back out to Pier Road and the West Pier.' },
         { id: 'fossils', name: 'Case of snakestones', rect: { x: 75, y: 140, w: 150, h: 150 }, colour: '#8a7a5a', look: "Coiled stone shells, dozens of them, each with a snake's head carved on. 'AMMONITES, or SNAKESTONES. Whitby legend says St Hilda turned the snakes of Whitby to stone. The heads were added by local craftsmen, for visitors.'" },
-        { id: 'curios', name: 'Case of curiosities', rect: { x: 235, y: 140, w: 130, h: 150 }, colour: '#7a5a6a', look: "A case of odd things, each with a card. 'A MERMAID (Japanese). Purchased by the Curator, 2s 6d.' It is the top half of a monkey sewn to the bottom half of a fish. 'A SHOE, FOUND IN A WALL. Purchased, 1s.' 'A POTATO RESEMBLING MR GLADSTONE. Purchased, 6d.' And a card in an empty space: 'VAMPIRE BAT (South America). NOT HELD. Mr B. Stoker, please stop asking.'" },
+        { id: 'curios', name: 'Case of curiosities', rect: { x: 235, y: 140, w: 130, h: 150 }, colour: '#7a5a6a', look: "A case of odd things, each with a card. 'A MERMAID (Japanese). Purchased by the Curator, 2s 6d.' It is the top half of a monkey sewn to the bottom half of a fish. 'A SHOE, FOUND IN A WALL. Purchased, 1s.' 'A POTATO RESEMBLING MR GLADSTONE. Purchased, 6d.' And a card in an empty space: 'VAMPIRE BAT (South America). NOT HELD. Enquiries from the public to cease.'" },
         { id: 'crabs', name: 'Case of crabs', rect: { x: 375, y: 140, w: 150, h: 150 }, colour: '#a0603a', look: "'CRUSTACEA OF THE YORKSHIRE COAST.' Every crab, lobster and shrimp of the coast, mounted and labelled with love. A little card in the corner: 'The Curator's own collection.' There are a lot of crabs." },
         { id: 'curator', name: 'Mr Hird', rect: { x: 540, y: 195, w: 60, h: 150 }, sprite: 'tb4-person-5.png', colour: '#5a4a3a', look: 'Mr Hird, the curator. Whiskers, half-moon glasses, a magnifying glass on a ribbon, and the air of a man guarding the crown jewels of Whitby. Which, as of this spring, he is.' },
         { id: 'door', name: 'Back room door', rect: { x: 640, y: 70, w: 130, h: 150 }, colour: '#4a3020', look: "A door marked 'PRIVATE. COMMITTEE ONLY.' Through the little window: a table, a lamp, something small that glints." },
@@ -311,6 +311,7 @@ export const allChange: Chapter = {
   rules: [
     // ---- Phil's thoughts (tap his portrait). Most advanced first.
     { on: 'phil', if: 'got_ticket', say: ['Me: York. Third class. On the train, Phil, before anything else happens.'] },
+    { on: 'phil', if: 'decoded has:halfcrown has:florin !has:threepence', say: ['Me: Four and six. York is four and nine. Threepence short. What have I got that somebody would actually pay for?'] },
     { on: 'phil', if: 'decoded has:halfcrown has:florin has:threepence', say: ['Me: Four and nine. Exactly four and nine. To the station.'] },
     { on: 'phil', if: 'decoded', say: ["Me: York, then. If he's waited fourteen hundred years, I can manage a train.", "Me: Four and nine, third class. I've got... let's see what I've got."] },
     { on: 'phil', if: 'fawcett_keen has:copy', say: ['Me: Miss Fawcett wants the marks. I have the marks.'] },
@@ -528,6 +529,7 @@ export const allChange: Chapter = {
         goodbye,
       ],
     },
+    { on: 'icebox', if: 'got_ice', say: ["Gaunt: You've had your ice, love. The rest is for the fish. They've further to go than you."] },
     {
       on: 'icebox',
       do: ['set:got_ice', 'give:ice'],
@@ -715,7 +717,14 @@ export const allChange: Chapter = {
           then: 'top',
         },
         {
+          label: "I'm off to York.",
+          if: 'decoded',
+          say: ['Nell: York?', 'For a moment she is very still.', 'Nell: Well. Mind how you go, Mr Mead. Folk who go looking for things don\'t always end up where they meant.'],
+          then: 'top',
+        },
+        {
           label: "I might not be in Whitby much longer.",
+          if: '!decoded',
           say: ['Nell: Oh, don\'t say that, Mr Mead. Who\'d coach me? Where would you even go?', 'Me: I don\'t know yet.', 'Nell: Then stop here. It\'s nice here. Nobody needs to go anywhere.'],
           then: 'top',
         },
@@ -735,6 +744,13 @@ export const allChange: Chapter = {
       choices: [
         {
           label: "How's the book?",
+          if: 'got_pencil',
+          say: ['Stoker: Better, Mead! Much better. My Count has found his way in at the window. I shan\'t say more. A man shouldn\'t.'],
+          then: 'top',
+        },
+        {
+          label: "How's the book?",
+          if: '!got_pencil',
           say: [
             'Stoker: Badly, Mead. I have been to every shop and museum in Whitby this week, and come out with nothing but a sore head.',
             "Stoker: Don't ask. A man shouldn't talk about his book until it's finished. Or, in my case, started properly.",
@@ -1033,6 +1049,7 @@ export const allChange: Chapter = {
     { on: 'booking', item: 'card_wolf', say: ['Booking: Tickets are a shilling and up, sir. Not a dog on tinfoil.'] },
     { on: 'booking', item: 'message', say: ['Booking: York? Four and nine, sir, third class.'] },
     { on: 'fares', say: ["Me: York, four and nine. Leeds, five and nine. Home, one and five, and home isn't even built."] },
+    { on: 'guard', if: '!got_ticket has:supper', say: ['The guard sniffs, twice, and looks at Phil\'s pocket with naked longing.', 'Guard: Ticket, sir? No ticket, no train.', 'He sniffs again, and looks at his empty sandwich tin, and says nothing more, like a brave man.'] },
     { on: 'guard', if: 'got_ticket', say: ['Guard: Third class is at the back, sir. Hand me your ticket and hop in. She leaves in two minutes.'] },
     { on: 'guard', say: ['Guard: Ticket, sir? No ticket, no train. Booking office is over there, by the man with the stamp.'] },
     { on: 'guard', item: 'ticket', do: ['set:boarded'], say: ['The guard clips the ticket.', 'Guard: York, third. Mind the gap, sir.', 'Me: ...Do you say that?', 'Guard: I do now.'] },
@@ -1108,7 +1125,7 @@ export const allChange: Chapter = {
     { on: '*', item: 'clipboard', say: ['Phil looks at it over the clipboard, frowns and pretends to make a tick. Nothing happens, but he feels very authorised.'] },
     { on: '*', item: 'clipboard_full', say: ['Phil looks at it over the clipboard, frowns, licks the pencil and makes a tick. Nothing happens, but he feels very authorised.'] },
     { on: '*', item: 'pencil', say: ['Me: Mr Stoker\'s best pencil. Not for poking things.'] },
-    { on: '*', item: 'slatepencil', say: ['Phil writes YES on it with the slate pencil. Nothing. Not even a squeak. The spirits must be at their tea.'] },
+    { on: '*', item: 'slatepencil', say: ['Phil tries the slate pencil on it. Not even a squeak. The spirits must be at their tea.'] },
     { on: '*', item: 'ice', say: ['Phil holds the ice up to it. The ice does not melt. Nothing else happens either.'] },
     { on: '*', item: 'iceglove', say: ['Phil shakes hands with it, using the glove. A shudder goes through everyone watching. It is the most horrible handshake in Whitby, and that includes Phil\'s own.'] },
     { on: '*', item: 'supper', say: ['Phil offers the fish supper. It is not wanted. Like Phil, nobody here can tell where the batter ends and the fish begins.'] },

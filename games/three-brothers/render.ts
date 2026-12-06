@@ -5,7 +5,7 @@ import { config } from './config';
 import { speakerInfo, visibleHotspots, type Line } from './engine';
 import { ICONS, PROPS } from './props';
 import { BROTHERS, type BrotherId, type Hotspot, type Rect } from './types';
-import { inCinematic, inventoryPage, layout, shown, slotCount, standFor, status, type Ui } from './ui';
+import { inCinematic, inventoryPage, layout, shown, slotCount, standFor, status, titleScrollMax, type Ui } from './ui';
 
 /** Drawing only: reads the UI and game state, never changes them. */
 
@@ -80,8 +80,13 @@ function drawTitle(ui: Ui, ctx: CanvasRenderingContext2D): void {
   outlined(ctx, 'of Yorkshire', 40, 122, { size: 34, colour: '#f3ead8' });
   text(ctx, 'Scattered through time. Stuck in Yorkshire. Together again?', 42, 156, { size: 16, colour: '#f3ead8', shadow: true });
 
+  const list = layout.titleList();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(list.x, list.y, list.w, list.h);
+  ctx.clip();
   ui.chapters.forEach((c, i) => {
-    const r = layout.chapterCard(i);
+    const r = layout.chapterCard(i, ui.titleScroll);
     roundRect(ctx, r, 12, 'rgba(20,14,10,0.72)', 'rgba(244,197,66,0.6)', 2);
     const label = c.number === 0 ? 'Prologue' : `Chapter ${c.number}`;
     text(ctx, `${label}: ${c.title}`, r.x + 18, r.y + 30, { size: 22, colour: colours.text, bold: true });
@@ -90,19 +95,29 @@ function drawTitle(ui: Ui, ctx: CanvasRenderingContext2D): void {
     text(ctx, progress, r.x + 18, r.y + 70, { size: 13, colour: colours.highlight });
     if (c.inDevelopment) drawSticker(ctx, 'In development', r.x + r.w - 78, r.y + 6);
     if (ui.progress[i] === 'started') {
-      const b = layout.restartButton(i);
+      const b = layout.restartButton(i, ui.titleScroll);
       roundRect(ctx, b, 8, 'rgba(0,0,0,0.3)', 'rgba(255,255,255,0.3)');
       text(ctx, 'Start again', b.x + b.w / 2, b.y + 24, { size: 14, colour: colours.text, align: 'center' });
     }
   });
   if (ui.chapters.some((c) => c.inDevelopment)) {
-    const below = layout.chapterCard(ui.chapters.length - 1);
+    const below = layout.chapterCard(ui.chapters.length - 1, ui.titleScroll);
     text(ctx, "In development: not playtested by any of us yet. Expect rough edges.", below.x + 2, below.y + below.h + 24, {
       size: 14,
       colour: '#f3ead8',
       shadow: true,
     });
   }
+  ctx.restore();
+  // More chapters below (or above): a nudge to scroll.
+  const max = titleScrollMax(ui);
+  const nudge = (label: string, y: number) => {
+    const r = { x: list.x + 310 - 80, y, w: 160, h: 26 };
+    roundRect(ctx, r, 13, 'rgba(20,14,10,0.9)', 'rgba(244,197,66,0.8)', 2);
+    text(ctx, label, r.x + r.w / 2, r.y + 18, { size: 14, colour: colours.highlight, align: 'center', bold: true });
+  };
+  if (max > 0 && ui.titleScroll < max - 2) nudge('\u25BC  Scroll for more', height - 32);
+  if (ui.titleScroll > 2) nudge('\u25B2  More above', list.y - 2);
 
   // Carry on in another browser.
   const sb = layout.shareButton();

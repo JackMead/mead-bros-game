@@ -4,7 +4,7 @@ import { startLoop } from '../../src/engine/loop';
 import type { Action } from './engine';
 import { render } from './render';
 import { decodeSaves, encodeSaves, usableSaves, type Saves } from './savelink';
-import { createUi, hold, hoverAt, showTitle, tap, update, type Store } from './ui';
+import { createUi, hold, hoverAt, scrollTitle, showTitle, tap, update, type Store } from './ui';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game');
 if (!canvas) throw new Error('Missing #game canvas');
@@ -101,7 +101,7 @@ const toGame = (e: PointerEvent) => {
 
 // A press becomes a "tap" when released quickly, or a "hold" (look) after a moment
 // or on right-click. Moving a finger more than a little cancels it.
-let press: { x: number; y: number; t: number; done: boolean } | null = null;
+let press: { x: number; y: number; t: number; done: boolean; lastY: number } | null = null;
 
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
@@ -111,7 +111,7 @@ canvas.addEventListener('pointerdown', (e) => {
     press = null;
     return;
   }
-  press = { ...p, t: 0, done: false };
+  press = { ...p, t: 0, done: false, lastY: p.y };
 });
 canvas.addEventListener('pointermove', (e) => {
   const p = toGame(e);
@@ -120,12 +120,27 @@ canvas.addEventListener('pointermove', (e) => {
     canvas.style.cursor = ui.hover || ui.hoverChoice !== null ? 'pointer' : 'default';
   }
   if (press && Math.hypot(p.x - press.x, p.y - press.y) > 14) press.done = true;
+  // Dragging on the title screen scrolls the chapter list.
+  if (press && ui.screen === 'title') {
+    if (press.done) scrollTitle(ui, press.lastY - p.y);
+    press.lastY = p.y;
+  }
 });
 canvas.addEventListener('pointerup', () => {
   if (press && !press.done) tap(ui, press.x, press.y, store);
   press = null;
 });
 canvas.addEventListener('pointercancel', () => (press = null));
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    if (ui.screen !== 'title') return;
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    scrollTitle(ui, (e.deltaY / r.height) * config.height);
+  },
+  { passive: false },
+);
 
 startLoop({
   step: config.fixedStep,

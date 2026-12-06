@@ -46,6 +46,8 @@ export interface Ui {
   selected: string | null;
   /** Which page of the inventory bar is showing, when there are too many items for one. */
   invPage: number;
+  /** How far the title screen's chapter list is scrolled, in game pixels. */
+  titleScroll: number;
   lookMode: boolean;
   /** Name flashed up where you tapped. */
   label: { text: string; x: number; y: number; t: number } | null;
@@ -108,6 +110,7 @@ export function createUi(chapters: Chapter[]): Ui {
     choices: [],
     selected: null,
     invPage: 0,
+    titleScroll: 0,
     lookMode: false,
     label: null,
     hover: null,
@@ -150,15 +153,29 @@ export const layout = {
   showButton: (): Rect => ({ x: width - 122, y: 10, w: 62, h: 42 }),
   shareButton: (): Rect => ({ x: 620, y: 172, w: 300, h: 56 }),
   skipButton: (): Rect => ({ x: width - 150, y: 10, w: 88, h: 42 }),
-  // Four chapters plus the note below them fit above the bottom of the screen.
-  chapterCard: (i: number): Rect => ({ x: 40, y: 172 + i * 84, w: 540, h: 78 }),
-  restartButton: (i: number): Rect => ({ x: 456, y: 172 + i * 84 + 21, w: 108, h: 36 }),
+  // The chapter list scrolls when it's longer than the screen (see titleList).
+  chapterCard: (i: number, scroll = 0): Rect => ({ x: 40, y: 172 + i * 84 - scroll, w: 540, h: 78 }),
+  restartButton: (i: number, scroll = 0): Rect => ({ x: 456, y: 172 + i * 84 + 21 - scroll, w: 108, h: 36 }),
+  /** The window the chapter list scrolls inside. */
+  titleList: (): Rect => ({ x: 0, y: 166, w: 600, h: height - 166 }),
   dialogue: (): Rect => ({ x: 20, y: sceneHeight - 128, w: width - 40, h: 118 }),
   choice: (i: number, count: number): Rect => {
     const h = 36;
     return { x: 40, y: sceneHeight - 14 - (count - i) * (h + 4), w: width - 80, h };
   },
 };
+
+/** How far the chapter list can scroll: enough to show the last card and the note below it. */
+export function titleScrollMax(ui: Ui): number {
+  const last = layout.chapterCard(ui.chapters.length - 1);
+  const bottom = last.y + last.h + (ui.chapters.some((c) => c.inDevelopment) ? 40 : 16);
+  return Math.max(0, bottom - height);
+}
+
+/** Scroll the title screen's chapter list by dy game pixels (positive: further down). */
+export function scrollTitle(ui: Ui, dy: number): void {
+  ui.titleScroll = Math.min(titleScrollMax(ui), Math.max(0, ui.titleScroll + dy));
+}
 
 export function inside(r: Rect, x: number, y: number): boolean {
   return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
@@ -183,8 +200,9 @@ export function hitTest(ui: Ui, x: number, y: number): Target | null {
   if (ui.screen === 'title') {
     if (inside(layout.shareButton(), x, y)) return { kind: 'share' };
     for (let i = 0; i < ui.chapters.length; i++) {
-      if (ui.progress[i] === 'started' && inside(layout.restartButton(i), x, y)) return { kind: 'restart', index: i };
-      if (inside(layout.chapterCard(i), x, y)) return { kind: 'chapter', index: i };
+      if (!inside(layout.titleList(), x, y)) break;
+      if (ui.progress[i] === 'started' && inside(layout.restartButton(i, ui.titleScroll), x, y)) return { kind: 'restart', index: i };
+      if (inside(layout.chapterCard(i, ui.titleScroll), x, y)) return { kind: 'chapter', index: i };
     }
     return null;
   }

@@ -6,6 +6,8 @@ import {
   hitTest,
   inventoryPage,
   layout,
+  scrollTitle,
+  titleScrollMax,
   playCues,
   slotCount,
   startChapter,
@@ -84,6 +86,25 @@ describe('inventory pages', () => {
     expect(ui.invPage).toBe(1);
     expect(ui.selected).toBe('thing0');
     expect(hitTest(ui, ...centre(0))).toEqual({ kind: 'item', id: `thing${slotCount - 1}` });
+  });
+});
+
+describe('title screen', () => {
+  it('scrolls the chapter list so the last chapter can be reached', () => {
+    const ui = createUi(chapters);
+    const last = chapters.length - 1;
+    const card = (i: number) => layout.chapterCard(i, ui.titleScroll);
+    const centre = (i: number) => [card(i).x + 20, card(i).y + card(i).h / 2] as const;
+    if (titleScrollMax(ui) === 0) return; // everything fits: nothing to scroll
+    expect(card(last).y + card(last).h).toBeGreaterThan(540);
+    scrollTitle(ui, 10_000);
+    expect(ui.titleScroll).toBe(titleScrollMax(ui));
+    expect(card(last).y + card(last).h).toBeLessThanOrEqual(540);
+    expect(hitTest(ui, ...centre(last))).toEqual({ kind: 'chapter', index: last });
+    // Cards scrolled up under the heading can't be tapped through it.
+    expect(hitTest(ui, 60, 150)).toBeNull();
+    scrollTitle(ui, -10_000);
+    expect(ui.titleScroll).toBe(0);
   });
 });
 

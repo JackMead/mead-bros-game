@@ -182,6 +182,11 @@ export const allChange: Chapter = {
       icon: 'coin',
       look: 'A half crown: two shillings and sixpence. Two and six, as everyone here says.',
     },
+    threepence: {
+      name: 'Threepenny bit',
+      icon: 'penny',
+      look: 'A little silver threepenny bit. Threepence: a quarter of a shilling. Phil earned it by not eating something, which is the first time that has ever paid.',
+    },
     florin: {
       name: 'Florin',
       icon: 'tb4-florin',
@@ -190,7 +195,7 @@ export const allChange: Chapter = {
     ticket: {
       name: 'York ticket',
       icon: 'tb4-ticket',
-      look: 'A little card ticket: WHITBY TOWN to YORK, THIRD CLASS, via Pickering and Malton. Four and six well spent.',
+      look: 'A little card ticket: WHITBY TOWN to YORK, THIRD CLASS, via Pickering and Malton. Four and nine well spent.',
     },
   },
   scenes: {
@@ -297,8 +302,8 @@ export const allChange: Chapter = {
       hotspots: [
         { id: 'station_to_telegraph', name: 'Way out to town', rect: { x: 0, y: 170, w: 60, h: 210 }, exit: 'left', colour: '#9ab0c0', look: 'Back up to the town and the telegraph office.' },
         { id: 'booking', name: 'Booking clerk', rect: { x: 80, y: 140, w: 160, h: 160 }, colour: '#7a5a3a', look: 'A little window with a brass grille and a booking clerk behind it, stamping tickets with great force.' },
-        { id: 'fares', name: 'Board of fares', rect: { x: 255, y: 50, w: 170, h: 130 }, prop: 'sign', colour: '#2a3a2a', text: ['THIRD CLASS', 'YORK 4/6', 'LEEDS 5/9', 'SCARBRO 1/5'], look: "A painted board of third-class fares. Scarborough 1s 5d. York 4s 6d. Leeds 5s 9d. Knaresborough, change at York, 5s 11d. Four and six means four shillings and sixpence. Phil has none of any of them." },
-        { id: 'guard', name: 'Guard', rect: { x: 560, y: 215, w: 55, h: 145 }, sprite: 'tb4-person-7.png', colour: '#2a3a5a', look: 'A railway guard with a green flag, a whistle and a pocket watch, checking all three in rotation.' },
+        { id: 'fares', name: 'Board of fares', rect: { x: 255, y: 50, w: 170, h: 130 }, prop: 'sign', colour: '#2a3a2a', text: ['THIRD CLASS', 'YORK 4/9', 'LEEDS 5/9', 'SCARBRO 1/5'], look: "A painted board of third-class fares. Scarborough 1s 5d. York 4s 9d. Leeds 5s 9d. Knaresborough, change at York, 5s 11d. Four and nine means four shillings and ninepence. Phil has none of any of them." },
+        { id: 'guard', name: 'Guard', rect: { x: 560, y: 215, w: 55, h: 145 }, sprite: 'tb4-person-7.png', colour: '#2a3a5a', look: 'A railway guard with a green flag, a whistle and a pocket watch, checking all three in rotation. An empty sandwich tin sits open on the bench behind him.' },
         { id: 'train', name: 'Train for York', rect: { x: 630, y: 110, w: 330, h: 240 }, colour: '#2f5a3a', look: 'A green engine and four brown carriages: the train for York, via Pickering and Malton, under the Larpool Viaduct and out across the moors. The third-class doors are open.' },
       ],
     },
@@ -306,8 +311,8 @@ export const allChange: Chapter = {
   rules: [
     // ---- Phil's thoughts (tap his portrait). Most advanced first.
     { on: 'phil', if: 'got_ticket', say: ['Me: York. Third class. On the train, Phil, before anything else happens.'] },
-    { on: 'phil', if: 'decoded has:halfcrown has:florin', say: ['Me: Four and six. Exactly four and six. To the station.'] },
-    { on: 'phil', if: 'decoded', say: ["Me: York, then. If he's waited fourteen hundred years, I can manage a train.", "Me: Four and six, third class. I've got... let's see what I've got."] },
+    { on: 'phil', if: 'decoded has:halfcrown has:florin has:threepence', say: ['Me: Four and nine. Exactly four and nine. To the station.'] },
+    { on: 'phil', if: 'decoded', say: ["Me: York, then. If he's waited fourteen hundred years, I can manage a train.", "Me: Four and nine, third class. I've got... let's see what I've got."] },
     { on: 'phil', if: 'fawcett_keen has:copy', say: ['Me: Miss Fawcett wants the marks. I have the marks.'] },
     { on: 'phil', if: 'fawcett_keen', say: ['Me: She wants an exact copy of those scratches. In a museum, with the curator watching me like a heron.'] },
     { on: 'phil', if: 'copied', say: ["Me: Roman numerals and a doodle. I need someone who's good at sums, and I happen to know the best in England is sitting on the pier.", "Me: She's on holiday. I need to make it worth her while."] },
@@ -731,8 +736,8 @@ export const allChange: Chapter = {
         {
           label: "How's the book?",
           say: [
-            'Stoker: Stuck, Mead. Stuck fast. My Count is missing something, and I have been to every shop and museum in Whitby looking for it.',
-            "Stoker: Don't ask me what. If I knew what, I wouldn't be sitting on a beach.",
+            'Stoker: Badly, Mead. I have been to every shop and museum in Whitby this week, and come out with nothing but a sore head.',
+            "Stoker: Don't ask. A man shouldn't talk about his book until it's finished. Or, in my case, started properly.",
           ],
           then: 'top',
         },
@@ -817,7 +822,7 @@ export const allChange: Chapter = {
         },
         {
           label: 'Do you buy things?',
-          say: ['Curator: For the museum? If they\'re curious enough, sir. The Society trusts my eye.'],
+          say: ['Curator: For the museum? Not any more, sir. Not without the Society\'s say-so. Not since the mermaid.'],
           choices: [
             { label: 'Like the mermaid?', say: ['Curator: The mermaid was a bargain. Two and six. A man in Scarborough wanted three shillings for a WORSE mermaid.'], then: 'back' },
             { label: "What's the most you've paid?", say: ['Curator: Half a crown. Twice. I lay awake both nights.'], then: 'back' },
@@ -864,15 +869,20 @@ export const allChange: Chapter = {
     {
       on: 'curator',
       item: 'card_crab',
+      if: 'inspector',
       do: ['set:sold_crab', 'take:card_crab', 'give:halfcrown'],
       say: [
         'The curator takes the crab card and lifts his magnifying glass. He stops breathing.',
         'Curator: Cancer pagurus. Exact. Every bristle. Every knob of the shell. Who drew this? And what is it printed on? It\'s like glass, but it bends!',
+        'Curator: Would the Society... approve the purchase, Inspector?',
+        'Phil consults his clipboard for a long, official moment.',
+        'Me: The Society approves.',
         "Me: I'd have to check. It's very rare where I'm from.",
         'Curator: Half a crown. Not a penny more. I have mouths to feed.', 'He glances at the crab case.',
         'He hands over a half crown with a hand that shakes slightly.',
       ],
     },
+    { on: 'curator', item: 'card_crab', say: ['The curator takes the crab card, lifts his magnifying glass, and stops breathing.', 'Curator: Cancer pagurus. Exact. Every bristle. And what IS this stuff? Like glass, but it bends!', 'He hands it back, with enormous effort.', "Curator: I can't buy it, sir. Not a penny's worth, not without the Society's say-so. Not since the mermaid. The Committee had words."] },
     { on: 'curator', item: 'card_wolf', say: ['Curator: A wolf. Made of tinfoil. Sir, this is a museum, not a fair.'] },
     { on: 'curator', item: 'card_bat', say: ['Curator: A bat. Not my department, sir. I collect the coast: what washes up, what crawls about. Bats do neither.'] },
     { on: 'curator', item: 'supper', say: ['Curator: NOT in the museum, sir! The stuffed gulls will smell it!'] },
@@ -986,7 +996,7 @@ export const allChange: Chapter = {
       choices: [
         {
           label: "What's the fare to York?",
-          say: ['Booking: Third class single, four and six, sir. Four shillings and sixpence. Via Pickering and Malton, under the Larpool Viaduct, round the moors, and you\'re there in three hours, God willing.'],
+          say: ['Booking: Third class single, four and nine, sir. Four shillings and ninepence. Via Pickering and Malton, under the Larpool Viaduct, round the moors, and you\'re there in three hours, God willing.'],
           then: 'top',
         },
         {
@@ -1007,35 +1017,29 @@ export const allChange: Chapter = {
         goodbye,
       ],
     },
-    {
-      on: 'booking',
-      item: 'halfcrown',
-      if: 'decoded has:florin',
-      do: ['set:got_ticket', 'take:halfcrown', 'take:florin', 'give:ticket'],
-      say: ['Me: One to York, please. Third class. Single.', 'Phil slides a half crown and a florin under the grille. Four and six, exactly.', 'Booking: York, third, single.', 'CHUNK. The clerk stamps a ticket with the force of a man who means it.'],
-    },
-    {
-      on: 'booking',
-      item: 'florin',
-      if: 'decoded has:halfcrown',
-      do: ['set:got_ticket', 'take:halfcrown', 'take:florin', 'give:ticket'],
-      say: ['Me: One to York, please. Third class. Single.', 'Phil slides a florin and a half crown under the grille. Four and six, exactly.', 'Booking: York, third, single.', 'CHUNK. The clerk stamps a ticket with the force of a man who means it.'],
-    },
-    { on: 'booking', item: 'halfcrown', if: 'decoded', say: ['Booking: That\'s two and six, sir. York is four and six. Two more shillings, or a nice walk.'] },
-    { on: 'booking', item: 'florin', if: 'decoded', say: ['Booking: That\'s two shillings, sir. York is four and six. Another half crown, or a very long walk.'] },
+    { on: 'booking', item: 'halfcrown', if: 'decoded has:florin has:threepence', do: ['set:got_ticket', 'take:halfcrown', 'take:florin', 'take:threepence', 'give:ticket'], say: ['Me: One to York, please. Third class. Single.', 'Phil slides a half crown, a florin and a threepenny bit under the grille. Four and nine, exactly.', 'Booking: York, third, single.', 'CHUNK. The clerk stamps a ticket with the force of a man who means it.'] },
+    { on: 'booking', item: 'florin', if: 'decoded has:halfcrown has:threepence', do: ['set:got_ticket', 'take:halfcrown', 'take:florin', 'take:threepence', 'give:ticket'], say: ['Me: One to York, please. Third class. Single.', 'Phil slides a half crown, a florin and a threepenny bit under the grille. Four and nine, exactly.', 'Booking: York, third, single.', 'CHUNK. The clerk stamps a ticket with the force of a man who means it.'] },
+    { on: 'booking', item: 'threepence', if: 'decoded has:halfcrown has:florin', do: ['set:got_ticket', 'take:halfcrown', 'take:florin', 'take:threepence', 'give:ticket'], say: ['Me: One to York, please. Third class. Single.', 'Phil slides a half crown, a florin and a threepenny bit under the grille. Four and nine, exactly.', 'Booking: York, third, single.', 'CHUNK. The clerk stamps a ticket with the force of a man who means it.'] },
+    { on: 'booking', item: 'halfcrown', if: 'decoded has:florin', say: ['Booking: Four and six, sir. York is four and nine. Threepence short.', "Me: Threepence. I'm threepence short of York.", 'Booking: Most people are, sir. That\'s why they live in Whitby.'] },
+    { on: 'booking', item: 'florin', if: 'decoded has:halfcrown', say: ['Booking: Four and six, sir. York is four and nine. Threepence short.', "Me: Threepence. I'm threepence short of York.", 'Booking: Most people are, sir. That\'s why they live in Whitby.'] },
+    { on: 'booking', item: 'halfcrown', if: 'decoded', say: ['Booking: That\'s two and six, sir. York is four and nine. A good bit more, or a very nice walk.'] },
+    { on: 'booking', item: 'florin', if: 'decoded', say: ['Booking: That\'s two shillings, sir. York is four and nine. A good bit more, or a very long walk.'] },
+    { on: 'booking', item: 'threepence', if: 'decoded', say: ['Booking: Threepence, sir? That\'ll get you to the end of the platform. Not the York end.'] },
+    { on: 'booking', item: 'threepence', say: ['Booking: Where to, sir?', "Me: ...Good question. I'll know it when I know it."] },
     { on: 'booking', item: 'halfcrown', say: ['Booking: Where to, sir?', "Me: ...Good question. I'll know it when I know it.", 'Booking: I\'ll be here, sir. I\'m always here.'] },
     { on: 'booking', item: 'florin', say: ['Booking: Where to, sir?', "Me: ...Good question. I'll know it when I know it.", 'Booking: I\'ll be here, sir. I\'m always here.'] },
     { on: 'booking', item: 'calling_cards', say: ['Booking: The railway does not run on cards, sir. It runs on coal and money.'] },
     { on: 'booking', item: 'hotel_key', say: ['Booking: I can\'t put a train on a hotel account, sir. I\'ve tried. Lord Normanby tried. We had words.'] },
     { on: 'booking', item: 'card_wolf', say: ['Booking: Tickets are a shilling and up, sir. Not a dog on tinfoil.'] },
-    { on: 'booking', item: 'message', say: ['Booking: York? Four and six, sir, third class.'] },
-    { on: 'fares', say: ["Me: York, four and six. Leeds, five and nine. Home, one and five, and home isn't even built."] },
+    { on: 'booking', item: 'message', say: ['Booking: York? Four and nine, sir, third class.'] },
+    { on: 'fares', say: ["Me: York, four and nine. Leeds, five and nine. Home, one and five, and home isn't even built."] },
     { on: 'guard', if: 'got_ticket', say: ['Guard: Third class is at the back, sir. Hand me your ticket and hop in. She leaves in two minutes.'] },
     { on: 'guard', say: ['Guard: Ticket, sir? No ticket, no train. Booking office is over there, by the man with the stamp.'] },
     { on: 'guard', item: 'ticket', do: ['set:boarded'], say: ['The guard clips the ticket.', 'Guard: York, third. Mind the gap, sir.', 'Me: ...Do you say that?', 'Guard: I do now.'] },
     { on: 'train', item: 'ticket', do: ['set:boarded'], say: ['Phil shows his ticket to the guard, who clips it and waves him on.'] },
     { on: 'train', if: 'got_ticket', say: ['Guard: Ticket first, sir. Show it to me, then hop in.'] },
     { on: 'train', say: ['Guard: Oi! Ticket, sir! Booking office is over there.'] },
+    { on: 'guard', item: 'supper', do: ['set:sold_supper', 'take:supper', 'give:threepence'], say: ['The guard\'s nose finds the fish supper before his eyes do.', 'Guard: Is that... fried fish? From the new place on the pier? I\'ve been on since five, sir. Bread and dripping, and a tin that\'s been empty since Pickering.', 'Guard: Thruppence for it? And not a word to the stationmaster.', 'Me: Done. Honestly, take it. Please.', 'He eats it in four bites, with his eyes closed, like a man in church.'] },
     { on: 'guard', item: 'card_wolf', say: ['Guard: That is a dog, sir, not a ticket. Dogs travel in the van.'] },
     { on: 'guard', item: 'whistle', say: ['PHREEEP.', 'Half the passengers get off. The guard glares at Phil and blows his own whistle. They get back on.'] },
 
@@ -1112,6 +1116,7 @@ export const allChange: Chapter = {
     { on: '*', item: 'copy', say: ['Me: Ninety-something, forty-something... I did Latin for half a term. I need someone clever.'] },
     { on: '*', item: 'message', say: ['Me: York. Y, O, R, K. With cats.'] },
     { on: '*', item: 'halfcrown', say: ['Me: My money. My own money. I\'m not spending it on just anything.'] },
+    { on: '*', item: 'threepence', say: ['Me: Threepence. Not much, but it\'s mine, and I didn\'t have to eat anything for it.'] },
     { on: '*', item: 'florin', say: ['Me: Two shillings. Not for that.'] },
     { on: '*', item: 'ticket', say: ['Me: That\'s for the train. Nothing else is getting my ticket.'] },
   ],

@@ -448,8 +448,8 @@ function drawBar(ui: Ui, ctx: CanvasRenderingContext2D): void {
   drawEye(ctx, l.x + l.w / 2, l.y + l.h / 2 - 8, ui.lookMode ? '#10202a' : colours.text);
   text(ctx, 'Look', l.x + l.w / 2, l.y + l.h - 10, { size: 13, colour: ui.lookMode ? '#10202a' : colours.text, align: 'center' });
 
-  game.inventory[game.active].forEach((item, i) => {
-    const r = layout.slot(i);
+  game.inventory[game.active].forEach((item, i, held) => {
+    const r = layout.slot(i, held.length);
     const selected = ui.selected === item;
     roundRect(ctx, r, 8, selected ? 'rgba(244,197,66,0.3)' : 'rgba(0,0,0,0.3)', selected ? colours.highlight : 'rgba(255,255,255,0.18)', selected ? 3 : 1);
     const def = chapter.items[item];

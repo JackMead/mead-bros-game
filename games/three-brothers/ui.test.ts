@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { chapters } from './chapters';
-import { createUi, figureRect, hitTest, playCues, startChapter, update, type Store } from './ui';
+import { createUi, figureRect, hitTest, layout, playCues, startChapter, update, type Store } from './ui';
+import { config } from './config';
 import { parseLines } from './engine';
 
 const memory = (): Store => {
@@ -36,5 +37,18 @@ describe('cinematic cues', () => {
     expect(ui.queue[0].cue).toBe('vortex 100 100');
     update(ui, 2);
     expect(ui.queue[0].text).toBe('Hello.');
+  });
+});
+
+describe('inventory', () => {
+  it('keeps every slot on screen however much is carried', () => {
+    for (let count = 1; count <= 14; count++) {
+      const last = layout.slot(count - 1, count);
+      expect(last.x + last.w).toBeLessThanOrEqual(config.width);
+    }
+  });
+
+  it('keeps slots full size while they fit', () => {
+    expect(layout.slot(0, 8).w).toBe(config.bar.slot);
   });
 });

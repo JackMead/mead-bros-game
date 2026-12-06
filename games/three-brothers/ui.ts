@@ -121,9 +121,12 @@ const barTop = sceneHeight + (height - sceneHeight - bar.portrait) / 2;
 export const layout = {
   portrait: (i: number): Rect => ({ x: bar.gap + i * (bar.portrait + bar.gap), y: barTop, w: bar.portrait, h: bar.portrait }),
   lookButton: (): Rect => ({ x: bar.gap + 3 * (bar.portrait + bar.gap) + 6, y: barTop, w: bar.portrait, h: bar.portrait }),
-  slot: (i: number): Rect => {
+  /** An inventory slot. Slots shrink when there are more items than fit at full size. */
+  slot: (i: number, count = 1): Rect => {
     const x0 = bar.gap + 4 * (bar.portrait + bar.gap) + 24;
-    return { x: x0 + i * (bar.slot + bar.gap), y: barTop + (bar.portrait - bar.slot) / 2, w: bar.slot, h: bar.slot };
+    const room = width - bar.gap - x0;
+    const size = Math.min(bar.slot, Math.floor((room + bar.gap) / Math.max(count, 1)) - bar.gap);
+    return { x: x0 + i * (size + bar.gap), y: barTop + (bar.portrait - size) / 2, w: size, h: size };
   },
   menuButton: (): Rect => ({ x: width - 52, y: 10, w: 42, h: 42 }),
   showButton: (): Rect => ({ x: width - 122, y: 10, w: 62, h: 42 }),
@@ -178,8 +181,9 @@ export function hitTest(ui: Ui, x: number, y: number): Target | null {
       return { kind: 'brother', id: b, where: 'portrait' };
     }
   }
-  for (const [i, item] of game.inventory[game.active].entries()) {
-    if (inside(layout.slot(i), x, y)) return { kind: 'item', id: item };
+  const held = game.inventory[game.active];
+  for (const [i, item] of held.entries()) {
+    if (inside(layout.slot(i, held.length), x, y)) return { kind: 'item', id: item };
   }
   if (y >= sceneHeight) return null;
   // Taps go through the brother you're playing (his portrait is for himself), so he

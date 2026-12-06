@@ -99,3 +99,13 @@ Scenes are laid out on a 960x540 grid (the bottom 84 pixels are the toolbar). Pa
 Keep files small: a background around 300 to 600 KB. Claude converts uploads to a 1920x1080 `.webp`.
 
 Backgrounds fill the whole 16:9 screen; the bottom bar covers the bottom 84 of 540 pixels, so keep the bottom of the painting as plain floor.
+
+## Set dressing check (Claude, every chapter)
+
+Added after the first Chapter 4 playtest: scenes read as wrong when the words and the painting disagree, and small details make a scene fun. So, for every scene:
+
+1. **Before writing art prompts**, list everything the chapter's text puts in that scene: people mentioned in passing, objects in looks and refusals, anything heard or seen in conversation. Each one goes in the background prompt, becomes a cut-out, or the text changes to explain its absence.
+2. **Then list what the scene's activity implies** and add it even if it does nothing: a game needs its kit, a concert needs players, a stall needs its goods. Ask "what would you expect to see here?" for each hotspot and each place.
+3. **After the art arrives**, check each painting against both lists, and that every drawn sign or label fits inside the painted thing it sits on. Fix gaps before merging.
+
+The lists name things in the chapter, so keep them in `spoilers/`. Tell the brothers only counts ("added 4 details across 3 scenes").

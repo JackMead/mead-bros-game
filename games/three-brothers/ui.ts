@@ -44,6 +44,8 @@ export interface Ui {
   choices: string[];
   /** Inventory item picked up, waiting for a target. */
   selected: string | null;
+  /** Which page of the inventory bar is showing, when there are too many items for one. */
+  invPage: number;
   lookMode: boolean;
   /** Name flashed up where you tapped. */
   label: { text: string; x: number; y: number; t: number } | null;
@@ -81,6 +83,8 @@ export type Target =
   /** A brother's portrait in the bar (play as him) or his figure in the scene (talk to him). */
   | { kind: 'brother'; id: BrotherId; where: 'portrait' | 'scene' }
   | { kind: 'item'; id: string }
+  /** The last inventory slot, when it turns the page. */
+  | { kind: 'page' }
   | { kind: 'look' }
   | { kind: 'show' }
   | { kind: 'share' }
@@ -103,6 +107,7 @@ export function createUi(chapters: Chapter[]): Ui {
     queue: [],
     choices: [],
     selected: null,
+    invPage: 0,
     lookMode: false,
     label: null,
     hover: null,
@@ -118,11 +123,27 @@ export function createUi(chapters: Chapter[]): Ui {
 const { width, height, sceneHeight, bar } = config;
 const barTop = sceneHeight + (height - sceneHeight - bar.portrait) / 2;
 
+const slotsX0 = bar.gap + 4 * (bar.portrait + bar.gap) + 24;
+/** How many inventory slots fit in the bar. */
+export const slotCount = Math.floor((width - slotsX0) / (bar.slot + bar.gap));
+
+/**
+ * The items on the inventory page showing. With more items than slots, the last slot
+ * turns the page instead of holding an item.
+ */
+export function inventoryPage(items: string[], page: number): { items: string[]; page: number; pages: number } {
+  if (items.length <= slotCount) return { items, page: 0, pages: 1 };
+  const per = slotCount - 1;
+  const pages = Math.ceil(items.length / per);
+  const p = ((page % pages) + pages) % pages;
+  return { items: items.slice(p * per, (p + 1) * per), page: p, pages };
+}
+
 export const layout = {
   portrait: (i: number): Rect => ({ x: bar.gap + i * (bar.portrait + bar.gap), y: barTop, w: bar.portrait, h: bar.portrait }),
   lookButton: (): Rect => ({ x: bar.gap + 3 * (bar.portrait + bar.gap) + 6, y: barTop, w: bar.portrait, h: bar.portrait }),
   slot: (i: number): Rect => {
-    const x0 = bar.gap + 4 * (bar.portrait + bar.gap) + 24;
+    const x0 = slotsX0;
     return { x: x0 + i * (bar.slot + bar.gap), y: barTop + (bar.portrait - bar.slot) / 2, w: bar.slot, h: bar.slot };
   },
   menuButton: (): Rect => ({ x: width - 52, y: 10, w: 42, h: 42 }),
@@ -178,9 +199,11 @@ export function hitTest(ui: Ui, x: number, y: number): Target | null {
       return { kind: 'brother', id: b, where: 'portrait' };
     }
   }
-  for (const [i, item] of game.inventory[game.active].entries()) {
+  const inv = inventoryPage(game.inventory[game.active], ui.invPage);
+  for (const [i, item] of inv.items.entries()) {
     if (inside(layout.slot(i), x, y)) return { kind: 'item', id: item };
   }
+  if (inv.pages > 1 && inside(layout.slot(slotCount - 1), x, y)) return { kind: 'page' };
   if (y >= sceneHeight) return null;
   // Taps go through the brother you're playing (his portrait is for himself), so he
   // never hides something he's standing in front of.
@@ -216,6 +239,7 @@ export function startChapter(ui: Ui, index: number, store: Store, fresh = false)
   ui.view = null;
   ui.reveal = 0;
   ui.selected = null;
+  ui.invPage = 0;
   ui.lookMode = false;
   ui.choices = [];
   ui.label = null;
@@ -280,6 +304,11 @@ export function tap(ui: Ui, x: number, y: number, store: Store): void {
     ui.reveal = config.revealSeconds;
     return;
   }
+  // Turning the page keeps any item you'd picked up, so it can be used on one further along.
+  if (t.kind === 'page') {
+    ui.invPage = inventoryPage(ui.game!.inventory[ui.game!.active], ui.invPage).page + 1;
+    return;
+  }
 
   const game = ui.game!;
   flash(ui, t, x, y);
@@ -313,6 +342,7 @@ export function tap(ui: Ui, x: number, y: number, store: Store): void {
 export function hold(ui: Ui, x: number, y: number, store: Store): void {
   if (ui.screen !== 'play' || ui.queue.length || ui.choices.length) return tap(ui, x, y, store);
   const t = hitTest(ui, x, y);
+  if (t?.kind === 'page') return tap(ui, x, y, store);
   ui.selected = null;
   ui.lookMode = false;
   if (t && (t.kind === 'hotspot' || t.kind === 'brother' || t.kind === 'item')) {
@@ -366,8 +396,13 @@ export function shown(ui: Ui): State {
 
 function perform(ui: Ui, action: Action, store: Store): void {
   if (!ui.queue.length) ui.view = ui.game;
-  const result = act(ui.chapter!, ui.game!, action);
+  const before = ui.game!;
+  const result = act(ui.chapter!, before, action);
   ui.game = result.state;
+  // Show the page a new item lands on; a different brother's pockets start at the first page.
+  const now = result.state.inventory[result.state.active];
+  if (result.state.active !== before.active) ui.invPage = 0;
+  else if (now.length > before.inventory[before.active].length) ui.invPage = inventoryPage(now, 0).pages - 1;
   ui.history.push(action);
   ui.queue.push(...result.lines);
   if (!ui.queue.length) ui.view = null;

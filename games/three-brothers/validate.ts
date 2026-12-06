@@ -2,7 +2,7 @@ import { cast } from './cast';
 import { config } from './config';
 import { CUES, parseCue } from './cues';
 import { ICONS, PROPS } from './props';
-import { BROTHERS, type BrotherId, type Chapter } from './types';
+import { BROTHERS, type BrotherId, type Chapter, type Choice } from './types';
 
 /**
  * Catches typos in a chapter: unknown items, flags nothing sets, missing scenes,
@@ -36,11 +36,17 @@ export function validate(chapter: Chapter): string[] {
     conditions.push({ where, cond: r.if });
     effects.push({ where, list: r.do ?? [] });
     lines.push({ where, list: r.say ?? [] });
-    r.choices?.forEach((c, j) => {
-      conditions.push({ where: `${where} choice ${j}`, cond: c.if });
-      effects.push({ where: `${where} choice ${j}`, list: c.do ?? [] });
-      lines.push({ where: `${where} choice ${j}`, list: c.say ?? [] });
-    });
+    const walk = (choices: Choice[] | undefined, at: string) =>
+      choices?.forEach((c, j) => {
+        const here = `${at} choice ${j}`;
+        conditions.push({ where: here, cond: c.if });
+        effects.push({ where: here, list: c.do ?? [] });
+        lines.push({ where: here, list: c.say ?? [] });
+        if (c.then && !['again', 'back', 'top'].includes(c.then)) say(here, `unknown "then" value "${c.then}"`);
+        if (c.then && c.choices?.length) say(here, 'has both "choices" and "then"; "then" would be ignored');
+        walk(c.choices, here);
+      });
+    walk(r.choices, where);
   });
 
   for (const [id, scene] of Object.entries(chapter.scenes)) {

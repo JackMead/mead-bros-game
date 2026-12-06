@@ -1,5 +1,5 @@
 import { config } from './config';
-import { act, isValid, newGame, openChoices, visibleHotspots, type Action, type State } from './engine';
+import { act, newGame, openChoices, visibleHotspots, type Action, type State } from './engine';
 import type { Chapter } from './types';
 
 export interface Analysis {
@@ -28,11 +28,12 @@ export function analyse(chapter: Chapter): Analysis {
   const edges = new Map<string, Set<string>>();
   seen.set(startKey, { state: start, from: null, via: [] });
   const queue = [startKey];
+  let head = 0;
   const goals: string[] = [];
   const flagsSeen = new Set<string>();
 
-  while (queue.length) {
-    const k = queue.shift()!;
+  while (head < queue.length) {
+    const k = queue[head++];
     const { state } = seen.get(k)!;
     state.flags.forEach((f) => flagsSeen.add(f));
     if (state.done) {
@@ -54,7 +55,13 @@ export function analyse(chapter: Chapter): Analysis {
 
   // Walk backwards from the goal to find every state that can still finish.
   const reverse = new Map<string, string[]>();
-  for (const [from, tos] of edges) for (const to of tos) reverse.set(to, [...(reverse.get(to) ?? []), from]);
+  for (const [from, tos] of edges) {
+    for (const to of tos) {
+      const list = reverse.get(to);
+      if (list) list.push(from);
+      else reverse.set(to, [from]);
+    }
+  }
   const canFinish = new Set(goals);
   const back = [...goals];
   while (back.length) {
@@ -91,25 +98,77 @@ function successors(chapter: Chapter, state: State): { next: State; via: Action[
       ...chapter.brothers,
       ...as.inventory[brother],
     ];
+    const idx = ruleIndex(chapter);
+    const isBrother = (t: string) => (chapter.brothers as string[]).includes(t);
     const actions: Action[] = [];
     for (const t of targets) {
-      actions.push({ type: 'look', target: t }, { type: 'use', target: t });
-      for (const item of as.inventory[brother]) actions.push({ type: 'item', item, target: t });
+      if (idx.looks.has(t)) actions.push({ type: 'look', target: t });
+      if (idx.uses.has(t)) actions.push({ type: 'use', target: t });
+      for (const item of as.inventory[brother]) {
+        // Handing an item to another brother needs no rule.
+        if (idx.wild.has(item) || idx.items.has(`${item}>${t}`) || (isBrother(t) && t !== brother)) {
+          actions.push({ type: 'item', item, target: t });
+        }
+      }
     }
     for (const a of actions) {
-      if (!isValid(chapter, as, a)) continue;
+      // Targets were built from what's here and held, so only this check is left.
+      if (a.type === 'item' && a.item === a.target) continue;
       const { state: next } = act(chapter, as, a);
-      if (next.choosing !== null) {
-        openChoices(chapter, next).forEach((_, index) => {
-          const c: Action = { type: 'choose', index };
-          results.push({ next: act(chapter, next, c).state, via: [sw, a, c] });
-        });
-      } else {
-        results.push({ next, via: [sw, a] });
-      }
+      results.push(...talk(chapter, next, [sw, a], new Set()));
     }
   }
   return results;
+}
+
+interface RuleIndex {
+  looks: Set<string>;
+  uses: Set<string>;
+  items: Set<string>;
+  wild: Set<string>;
+}
+const indexes = new WeakMap<Chapter, RuleIndex>();
+
+/**
+ * The actions some rule could answer. Anything else only plays a fallback line, which
+ * changes nothing the search tracks, so the solver skips it. This keeps chapters with
+ * full pockets quick to check.
+ */
+function ruleIndex(chapter: Chapter): RuleIndex {
+  let idx = indexes.get(chapter);
+  if (!idx) {
+    idx = { looks: new Set(), uses: new Set(), items: new Set(), wild: new Set() };
+    for (const r of chapter.rules) {
+      if (r.look) idx.looks.add(r.look);
+      else if (r.on && !r.item) idx.uses.add(r.on);
+      else if (r.item && r.on === '*') idx.wild.add(r.item);
+      else if (r.item && r.on) idx.items.add(`${r.item}>${r.on}`);
+    }
+    indexes.set(chapter, idx);
+  }
+  return idx;
+}
+
+/**
+ * Every way a conversation can end, picking through nested menus. Menus that loop back
+ * ('again', 'back', 'top') are followed until they reach a menu already seen in this state.
+ */
+function talk(chapter: Chapter, state: State, via: Action[], seen: Set<string>): { next: State; via: Action[] }[] {
+  if (state.choosing === null) return [{ next: state, via }];
+  // A cheap identity, enough to stop menus that loop back: unsorted, since only the path
+  // through this one conversation can change it.
+  const inv = state.inventory;
+  const here = `${state.scene}|${state.flags.join()}|${inv.rob.join()};${inv.jack.join()};${inv.phil.join()}|${state.choosing}|${state.menu.join('.')}`;
+  // Walking off at this point is the same as having stopped talking.
+  const walkAway = { next: { ...state, choosing: null, menu: [] } as State, via };
+  if (seen.has(here)) return [walkAway];
+  seen.add(here);
+  const out: { next: State; via: Action[] }[] = [walkAway];
+  openChoices(chapter, state).forEach((_, index) => {
+    const c: Action = { type: 'choose', index };
+    out.push(...talk(chapter, act(chapter, state, c).state, [...via, c], seen));
+  });
+  return out;
 }
 
 /** Identity of a state for the search: what's been done and who holds what. */

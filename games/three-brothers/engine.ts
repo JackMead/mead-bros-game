@@ -9,6 +9,8 @@ export interface State {
   flags: string[];
   /** Index into `chapter.rules` of a rule waiting for the player to pick a choice. */
   choosing: number | null;
+  /** Where in a nested conversation the player is: the index picked at each level. */
+  menu: number[];
   /** Cycles through each brother's fallback lines. */
   fallbackTurn: number;
   done: boolean;
@@ -45,24 +47,43 @@ export function newGame(chapter: Chapter): State {
     inventory,
     flags: [...(chapter.start.flags ?? [])],
     choosing: null,
+    menu: [],
     fallbackTurn: 0,
     done: false,
   };
 }
 
+interface Test {
+  negate: boolean;
+  item: boolean;
+  name: string;
+}
+/** Conditions parsed once: the solver checks the same few thousand strings millions of times. */
+const parsed = new Map<string, Test[]>();
+
+function parse(condition: string): Test[] {
+  let tests = parsed.get(condition);
+  if (!tests) {
+    tests = condition
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((token) => {
+        const negate = token.startsWith('!');
+        const t = negate ? token.slice(1) : token;
+        return t.startsWith('has:') ? { negate, item: true, name: t.slice(4) } : { negate, item: false, name: t };
+      });
+    parsed.set(condition, tests);
+  }
+  return tests;
+}
+
 export function check(condition: string | undefined, state: State): boolean {
   if (!condition) return true;
-  return condition
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((token) => {
-      const negate = token.startsWith('!');
-      const t = negate ? token.slice(1) : token;
-      const holds = t.startsWith('has:')
-        ? state.inventory[state.active].includes(t.slice(4))
-        : state.flags.includes(t);
-      return holds !== negate;
-    });
+  for (const { negate, item, name } of parse(condition)) {
+    const holds = item ? state.inventory[state.active].includes(name) : state.flags.includes(name);
+    if (holds === negate) return false;
+  }
+  return true;
 }
 
 /** Hotspots in the current scene that exist right now. */
@@ -78,11 +99,17 @@ export function byBrother(text: ByBrother, who: BrotherId): string | undefined {
   return typeof text === 'string' ? text : (text[who] ?? text.any);
 }
 
-/** Choices of the pending rule whose conditions hold, with their index in the rule. */
-export function openChoices(chapter: Chapter, state: State): { choice: Choice; index: number }[] {
+/** The menu the player is on, following `state.menu` down from the pending rule's choices. */
+function currentMenu(chapter: Chapter, state: State): Choice[] {
   if (state.choosing === null) return [];
-  const rule = chapter.rules[state.choosing];
-  return (rule.choices ?? [])
+  let menu = chapter.rules[state.choosing]?.choices ?? [];
+  for (const i of state.menu ?? []) menu = menu[i]?.choices ?? [];
+  return menu;
+}
+
+/** Choices on the current menu whose conditions hold, with their index in that menu. */
+export function openChoices(chapter: Chapter, state: State): { choice: Choice; index: number }[] {
+  return currentMenu(chapter, state)
     .map((choice, index) => ({ choice, index }))
     .filter(({ choice }) => check(choice.if, state));
 }
@@ -96,19 +123,26 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
   if (state.done) return { state, lines, choices: [] };
 
   if (action.type === 'choose') {
-    const open = openChoices(chapter, state);
-    const picked = open[action.index];
-    state.choosing = null;
-    if (picked) {
-      out([`Me: ${picked.choice.label}`]);
-      out(picked.choice.say);
-      run(state, picked.choice.do);
+    const picked = openChoices(chapter, state)[action.index];
+    const path = state.menu;
+    if (!picked) {
+      endConversation(state);
+      return finish(chapter, state, lines);
     }
+    const { choice } = picked;
+    out([`Me: ${choice.label}`]);
+    out(choice.say);
+    run(state, choice.do);
+    if (choice.choices?.length) state.menu = [...path, picked.index];
+    else if (choice.then === 'again') state.menu = path;
+    else if (choice.then === 'back' && path.length) state.menu = path.slice(0, -1);
+    else if (choice.then === 'top') state.menu = [];
+    else endConversation(state);
     return finish(chapter, state, lines);
   }
 
   // Doing anything else walks away from an open conversation.
-  state.choosing = null;
+  endConversation(state);
 
   if (action.type === 'switch') {
     if (chapter.brothers.includes(action.brother)) state.active = action.brother;
@@ -119,7 +153,10 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
   if (rule) {
     out(rule.say);
     run(state, rule.do);
-    if (rule.choices?.length) state.choosing = chapter.rules.indexOf(rule);
+    if (rule.choices?.length) {
+      state.choosing = chapter.rules.indexOf(rule);
+      state.menu = [];
+    }
     return finish(chapter, state, lines);
   }
 
@@ -176,22 +213,45 @@ export function isValid(chapter: Chapter, state: State, action: Action): boolean
   return targetHere;
 }
 
+/** Each chapter's rules grouped by the action they answer, in their original order. */
+const ruleGroups = new WeakMap<Chapter, Map<string, Rule[]>>();
+
+function candidates(chapter: Chapter, action: Action): Rule[] {
+  let groups = ruleGroups.get(chapter);
+  if (!groups) ruleGroups.set(chapter, (groups = new Map()));
+  const k =
+    action.type === 'look' ? `look ${action.target}`
+    : action.type === 'use' ? `use ${action.target}`
+    : action.type === 'item' ? `item ${action.item} ${action.target}`
+    : '';
+  let rules = groups.get(k);
+  if (!rules) {
+    rules = chapter.rules.filter((r) => {
+      if (action.type === 'look') return r.look === action.target;
+      if (action.type === 'use') return r.on === action.target && !r.item;
+      if (action.type === 'item') return r.item === action.item && (r.on === action.target || r.on === '*');
+      return false;
+    });
+    groups.set(k, rules);
+  }
+  return rules;
+}
+
 function findRule(chapter: Chapter, state: State, action: Action): Rule | undefined {
-  return chapter.rules.find((r) => {
-    if (r.by && r.by !== state.active) return false;
-    if (!check(r.if, state)) return false;
-    if (action.type === 'look') return r.look === action.target;
-    if (action.type === 'use') return r.on === action.target && !r.item;
-    if (action.type === 'item') return r.item === action.item && (r.on === action.target || r.on === '*');
-    return false;
-  });
+  return candidates(chapter, action).find((r) => (!r.by || r.by === state.active) && check(r.if, state));
+}
+
+function endConversation(state: State): void {
+  state.choosing = null;
+  state.menu = [];
 }
 
 function finish(chapter: Chapter, state: State, lines: Line[]): Result {
+  if (state.choosing !== null && !openChoices(chapter, state).length) endConversation(state);
   const choices = openChoices(chapter, state).map((c) => c.choice.label);
   if (!state.done && check(chapter.goal, state)) {
     state.done = true;
-    state.choosing = null;
+    endConversation(state);
     lines.push(...parseLines(chapter, chapter.ending, state.active));
     return { state, lines, choices: [] };
   }
@@ -253,5 +313,6 @@ function clone(s: State): State {
     ...s,
     inventory: { rob: [...s.inventory.rob], jack: [...s.inventory.jack], phil: [...s.inventory.phil] },
     flags: [...s.flags],
+    menu: [...(s.menu ?? [])],
   };
 }

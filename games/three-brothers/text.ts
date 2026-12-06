@@ -76,6 +76,8 @@ export function run(chapter: Chapter, state: State, input: string): { state: Sta
   const result = act(chapter, state, parsed);
   const out = formatLines(chapter, result.lines);
   if (parsed.type === 'switch') out.push(`You are now playing as ${cast[result.state.active].name}.`, inventory(chapter, result.state));
+  // Arriving somewhere new: say where, so text players don't have to type "look" after every move.
+  if (result.state.scene !== state.scene && !result.state.done) out.push('', lookAround(chapter, result.state));
   if (result.choices.length) out.push(...result.choices.map((c, i) => `  ${i + 1}) ${c}`), '(type "choose <n>")');
   if (result.state.done) out.push('', '*** CHAPTER COMPLETE ***');
   return { state: result.state, output: out.join('\n') };

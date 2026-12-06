@@ -94,6 +94,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | Osric | 2 | Edwin's oldest counsellor. Bede's sparrow speech is his (Bede doesn't name the speaker). |
 | Gytha | 2 | A wise woman on the Wolds with a black cat that looks exactly like Merlin. Mother Shipton's representative in 627. |
 | Hull locals | 3 | A woman reading on a bench whose son plays for Hull City, the landlord of Ye Olde White Harte, the editor of the Hull Daily Mail, a gateman at the Boulevard, a boy, a Liberal steward, and a ticket clerk at Paragon Station. Lloyd George is speaking in town that night, but never appears. |
+| Aboard the Knaresborough train | 4 | Mrs Pickersgill, a temperance campaigner; Ackroyd's Comedy Company (Wilf Ackroyd, the Laughing Tyke, and Madame Zara, Mentalist); a first-class gentleman; a curate; the guard, driver and fireman; a porter at Poppleton. One of the passengers is Mother Shipton's representative: who, is in the chapter file and `spoilers/`. |
 | Ecca, Wulf, Hunna, the groom | 2 | A shepherd boy who thinks Jack is an elf; the hall's door-ward; the cook; the king's groom. |
 
 ## Chapters so far
@@ -104,6 +105,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | 1 | A Young Man in Whitby | Rob | August 1890, Whitby | Phil | Phil, safe for the night at a grand hotel, wonders how Jack is getting on |
 | 2 | The Mead Hall | Rob | AD 627, Goodmanham on the Yorkshire Wolds | Jack | Jack, fed and warm in King Edwin's mead hall, wonders where Rob has ended up |
 | 3 | Deliver Us From Hull | Jack | January 1906, Hull | Rob | Rob, ticket in hand at Paragon Station, sets off by train, by way of York |
+| 4 | Change at York | Jack | January 1906, the York to Knaresborough train | Rob | Rob steps off at Knaresborough, cursed, not knowing what year it is |
 
 ## Lore established
 
@@ -123,13 +125,14 @@ Facts later chapters must respect.
 - **Mother Shipton has representatives.** She reaches across time through people of each era, not in person. In 627 it was Gytha, a wise woman who knew Jack's name, spoke of Shipton as a friend from a cave who is not yet born, and wanted Jack to stay out of the king's business. When he didn't, she vanished in a flicker of purple light. What Shipton wants is still unknown.
 - Gytha's black cat stayed behind in 627.
 - **Rob landed in Hull's Market Place in January 1906**, during the general election. His soapbox came with him and was wrecked on landing; he still has a plank of it.
+- **Rob took the York to Knaresborough train in January 1906.** It broke down on Marston Moor and he helped get it going. As it pulled into Knaresborough, Mother Shipton's representative on board cursed him in rhyme: he steps down near the well, but not in his own year. When he has arrived is for the next chapter.
 - **Phil left Rob a sign.** Something Phil did in 1890 reached Rob in 1906 and told him where to go next. The details (how, and where Rob is heading) are in `spoilers/03-hull-ai-playtest.md`: play Chapter 3 first. How Phil managed it is for Phil's next chapter.
 
 ## Open threads
 
 Things a later chapter can pick up. Close them by moving them to "Closed threads" with the chapter that did it. Part of the fun is learning which to close and which to leave open.
 
-- Where is Rob heading in 1906, and what does he find there?
+- Rob has stepped off the train at Knaresborough, cursed. What year is it, and what does he find at the well?
 - Mother Shipton's representatives: who else works for her, and in which eras? What does she want?
 - How does Jack get by in 627, and does he stay?
 - How does Phil get by in 1890, and how did he get his sign to Rob?
@@ -143,4 +146,5 @@ Things a later chapter can pick up. Close them by moving them to "Closed threads
 - Where did Phil land? Whitby, August 1890 (Chapter 1).
 - Where did Jack land? Goodmanham, AD 627 (Chapter 2).
 - Where did Rob land? Hull, January 1906 (Chapter 3).
+- Where is Rob heading? Knaresborough, by train (Chapter 4).
 - Rob's soapbox: did it travel with him? Yes, and it didn't survive the landing (Chapter 3).

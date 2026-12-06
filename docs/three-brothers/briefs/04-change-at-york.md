@@ -45,4 +45,4 @@ Aboard is a music hall act on its way to its next booking, and a representative 
 - **Avoid:** links to other eras; quoting the monologue at length.
 - **Scenes:** about six carriages, chosen by Claude. For example, third-class and first-class compartments, the guard's van, a luggage van, the music hall act's compartment, and the engine's footplate.
 - **Review:** Rob won't see the brief or the chapter before playing.
-- **Testing:** six rounds of AI playtests, two fresh testers per round, including the Comedy Editor.
+- **Testing:** six rounds of AI playtests, two fresh testers per round, including the Comedy Editor. Done: see `playtests/04-change-at-york.md`. Two extra red herrings were added at Jack's request after round 4.

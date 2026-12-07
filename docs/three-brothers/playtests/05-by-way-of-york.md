@@ -19,6 +19,10 @@ Two fresh testers per round, fixes between rounds.
 
 **On difficulty:** it now lands at 3 to 4 out of 5, against a target of 3.5 to 4, with two testers in round 6 near or at the top of that. The round 6 fixes were checked automatically (finishable, no dead ends, every needed tap reachable) but not replayed by AI testers.
 
+## After Jack's playtest (2026-12-07)
+
+Reworked from Jack's notes: the monologue puzzle now needs props from two scenes, the window shows why the door matters, an item can't be lifted before someone asks, and the ending plays where it happens. One more carriage was added with new red herrings, and the outside of the train is now split into two halves. Fewest possible moves: 48.
+
 ## Human playtests
 
 Add your notes under your name after playing. Short is fine: where you got stuck, what felt cheap, what made you laugh, what you expected to work.

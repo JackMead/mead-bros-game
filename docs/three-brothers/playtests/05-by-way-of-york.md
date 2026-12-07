@@ -1,6 +1,6 @@
-# Chapter 5, Change at York: playtests
+# Chapter 5, By Way of York: playtests
 
-Spoiler-free. Full AI walkthroughs are in `spoilers/05-change-at-york-ai-playtest.md`: don't open it until you've played.
+Spoiler-free. Full AI walkthroughs are in `spoilers/05-by-way-of-york-ai-playtest.md`: don't open it until you've played.
 
 Brief asked for: 8 to 10 puzzles, harder than Chapter 3 (3.5 to 4 out of 5), 30 to 40 minutes, more red herrings. Built with 11 puzzles across 7 scenes. Fewest possible moves: 39.
 

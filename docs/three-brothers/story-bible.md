@@ -113,7 +113,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | 2 | The Mead Hall | Rob | AD 627, Goodmanham on the Yorkshire Wolds | Jack | Jack, fed and warm in King Edwin's mead hall, wonders where Rob has ended up |
 | 3 | Deliver Us From Hull | Jack | January 1906, Hull | Rob | Rob, ticket in hand at Paragon Station, sets off by train, by way of York |
 | 4 | All Change at Whitby | Rob | Late August 1890, Whitby | Phil | Phil, boarding the train for York, is flung out of 1890 by Shipton's representative |
-| 5 | Change at York | Jack | January 1906, the York to Knaresborough train | Rob | Rob steps off at Knaresborough, cursed, not knowing what year it is |
+| 5 | By Way of York | Jack | January 1906, the York to Knaresborough train | Rob | Rob steps off at Knaresborough, cursed, not knowing what year it is |
 
 ## Lore established
 

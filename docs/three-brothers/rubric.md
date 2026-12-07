@@ -112,7 +112,7 @@ Add a dated line after each chapter's playtests: what worked, what didn't, what 
   - **The red herring worked, the twist was still guessed.** Testers called the reveal earned but saw it coming; hints for a hidden villain should be fewer than feels necessary.
   - **The text version now describes each place on arrival.** Testers were spending a sixth of their commands typing "look".
 
-- *2026-12-06, Chapter 5, Change at York (six AI rounds, aiming for 3.5 to 4):* went from 2.5 to 3 to 4 out of 5 with the testers; humour 7 to 8 out of 10.
+- *2026-12-06, Chapter 5, By Way of York (six AI rounds, aiming for 3.5 to 4):* went from 2.5 to 3 to 4 out of 5 with the testers; humour 7 to 8 out of 10.
   - **Trimming clues wasn't enough to reach Hard.** What moved the rating was a new step that reused an item (needed twice, for different jobs) and a need revealed one stage at a time instead of listed up front.
   - **Blanket refusals near the last puzzle read as walls.** When every use of the key item gives the same line, players decide it's used up. At least one reaction near the obstacle should point at the mechanism, without naming it.
   - **Red herrings that don't change state are cheap.** People and scenery with good reactions add play without slowing the solver. Items that stay in the inventory multiply its work; let used items leave.

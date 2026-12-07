@@ -41,7 +41,7 @@ const zaraChoices: Choice[] = [
 export const york: Chapter = {
   id: 'york',
   number: 5,
-  title: 'Change at York',
+  title: 'By Way of York',
   author: 'Jack (story) and Claude (puzzles)',
   era: 'January 1906',
   place: 'The York to Knaresborough train',
@@ -65,7 +65,9 @@ export const york: Chapter = {
     fireman: { name: 'Fireman', colour: '#7fd9b8', at: { x: 735, y: 150 } },
   },
   intro: [
-    'York station, January 1906. Rob changes trains. He does not go looking for his house.',
+    'Paragon Station, Hull. Rob climbs aboard the York train with his ticket in one hand and a yellow book in the other.',
+    'An hour and a half later, the train limps into York, late and freezing. A porter is shouting for the Knaresborough train.',
+    'Rob changes trains. He does not go looking for his house.',
     'The little train for Knaresborough is already moving. Rob runs, wrenches open the nearest door, folds himself in, and the door slams behind him.',
     '[shake 1]',
     'Two women look up at him. Above the seat opposite, a brass plate says LADIES ONLY.',

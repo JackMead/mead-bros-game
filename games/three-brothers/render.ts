@@ -475,7 +475,7 @@ function drawBar(ui: Ui, ctx: CanvasRenderingContext2D): void {
     const selected = ui.selected === item;
     roundRect(ctx, r, 8, selected ? 'rgba(244,197,66,0.3)' : 'rgba(0,0,0,0.3)', selected ? colours.highlight : 'rgba(255,255,255,0.18)', selected ? 3 : 1);
     const def = chapter.items[item];
-    const pic = art(`item-${item}.png`);
+    const pic = art(def.picture ?? `item-${item}.png`);
     const icon = def.icon ? ICONS[def.icon] : undefined;
     if (pic) ctx.drawImage(pic, r.x + 4, r.y + 4, r.w - 8, r.h - 8);
     else if (icon) icon(ctx, r, ui.time);

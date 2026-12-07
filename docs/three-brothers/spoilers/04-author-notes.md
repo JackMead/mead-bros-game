@@ -29,3 +29,14 @@ Story beats from Rob that would spoil the chapter if they sat in the public brie
 - Close: how Phil got his sign to Rob (Chapter 1, confirmed in Chapter 4 if there's a nod).
 - Open: where Phil is now; why York; how Jack knew (possibly a guess, as Rob lives there).
 - Cast: Philippa Fawcett, the medium, the representative.
+
+## Rob's playtest (2026-12-07): what changed
+
+Rob finished. Jokes great, puzzles good; stuck at the back room (needed the inspector idea, then the clipboard, then the cat). Fixes:
+
+- **Need before solution:**
+  - Mrs Gaunt's fish supper: Phil turns it down until he's met the hungry guard. Rob had picked it up first, and then the guard's need was obvious.
+  - The guard, Madame Ostrova and Mr Hird all make their offers before York is decoded, but Phil turns them down ("I sign for things"); they pay only once he knows he needs the fare. The offers plant the answers for later.
+  - A new Phil thought after the back room door turns him away: nobody stops a man who looks like he's meant to be there, with something official in his hand.
+- **Words and pictures:** the ring is no longer on a table in the main room "in the back room": Mr Hird brings it and the letter out to the lamp once Phil is the inspector, and the window shows only a glint. The ring and letter are drawn smaller. No bather in the sea. The fed cat now sits at Nell's feet. Phil no longer stands in front of the ice box or the guard's tin.
+- **Ending:** Nell and the cat appear on the platform once Phil has his ticket (Nell has a line; the cat stares). The ending happens on the platform: Phil has one foot on the step, steps back down for Nell, and is pulled away there. The vortex is on him.

@@ -31,6 +31,9 @@ Add or tweak profiles here as we learn what's useful.
    - Don't edit the chapter while a round is playing. Commit between rounds, so a crash loses nothing.
    - Flags that only change wording (a second visit's line) multiply the solver's work. Keep them few, and check `npm test` still runs in reasonable time.
 6. Play the chapter once through the real screen in a headless browser (Playwright), tapping things where a player would, to catch anything hidden or untappable. Keep the screenshots private: they show solutions.
+7. **Before the first AI round, and again before shipping** (added after Rob's Chapter 4 playtest):
+   - **Need map.** In `spoilers/<chapter>-author-notes.md`, list every puzzle with two moments: when the player first learns of the need, and the earliest the answer can be picked up or used. Where the answer comes first, gate it (the brother turns it down until he has a reason) or move the need earlier. Also check Phil's (or whoever's) portrait thoughts point at the next need at every stage.
+   - **Picture check.** Render every scene in every state it can be in (privately), and read every look, line and ending beat that can be shown there against the picture: anything mentioned must be visible, in the place the line says, at that moment. Fix the words or the art. AI testers can't do this: they never see the pictures.
 
 ## Human playtests
 

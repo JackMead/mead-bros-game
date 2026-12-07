@@ -28,6 +28,14 @@ Add your notes under your name after playing. Short is fine: where you got stuck
 
 ### Rob
 
+*2026-12-07, finished.* The jokes are great and the puzzles are good. Got stuck once, at the step everything hangs off (needed three nudges). Problems, all since fixed (kinds and counts only):
+
+- **The story didn't track what was needed.** Answers could be picked up long before anyone needed them, so the order felt random and the late needs felt obvious. 4 answers are now turned down (with a joke) until Phil has a reason for them, and Phil's thoughts gained a step at the point where Rob was stuck.
+- **Lines didn't match the scenes.** After two passes before this playtest, a line-by-line check found 5 more: 3 lines reworded, 2 things moved in the picture, and 2 places where Phil stood in front of something the text mentions.
+- **The ending** now happens on the platform, with the people it needs there to see it, rather than with Phil already inside the train.
+
+Sticker off: this was a brother's playtest.
+
 ### Jack
 
 ### Phil

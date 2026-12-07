@@ -16,6 +16,8 @@ No chapter's author can opt out of these.
 7. **Every answer has a reason in the world, then a joke.** Logic first: the joke rides on top, never replaces it.
 8. **The brothers' traits matter.** At least one puzzle per chapter depends on a brother's strength or weakness (`story-bible.md`), so the characters aren't just skins.
 9. **Spoiler-free outside the chapter file.** Claude never describes solutions in chat, commits or PRs.
+10. **Need before solution.** The player meets an obstacle, or hears of a need, before the thing that solves it is on offer or worth taking. If the answer can be picked up first, the brother turns it down until he has a reason (and the refusal is a joke). Otherwise the order feels random and the eventual need feels obvious.
+11. **The words match the picture, in every state.** Every person, thing and place a line mentions is visible where the line says it is, at the moment the line is shown. Checked by hand, scene by scene and state by state (`playtesting.md`, step 7).
 
 ## 2. Author's choices (set in each chapter's brief)
 
@@ -105,6 +107,7 @@ Add a dated line after each chapter's playtests: what worked, what didn't, what 
   - **Vary repeat lines.** A joke that's perfect once is stale by the third visit. Give a second visit its own line, or drop the joke.
   - **Seasoning, not the main course.** A brother's interests work best one or two at a time, woven into the puzzles, not a checklist of all of them.
 - *2026-12-05, direction from Rob for Chapter 4 on:* what made the classic point-and-clicks work, and we haven't done yet: **a full pocket** (lots of items, several useless but each with its own jokes), **items combined in the inventory**, and **people worth talking to** (conversation menus picked for the laughs). All three raise difficulty by making the player less sure what to try, which is what the AI testers measure.
+- *2026-12-07, Chapter 4 (Rob's playtest):* finished; jokes great, puzzles good. But **the narrative didn't track what was needed**: answers could be collected long before their need appeared, so the order felt random and the late needs felt obvious. And **lines didn't match the pictures**: things mentioned weren't painted, or were somewhere else. New fixed rules 10 and 11, and a need map plus a line-by-line picture check before any AI round (`playtesting.md`). AI testers never caught either: they can't see the pictures and they don't mind collecting things early.
 - *2026-12-06, Chapter 4 (AI rounds 1 to 4):* aimed at Hard (4/5); landed around 3 (3, 3, 3; 2.5 to 3, 3; 3.5, 3; 2.5). Humour 7 then 8 out of 10.
   - **A full pocket alone doesn't make it hard.** 29 items and 7 decoys, but testers rated each trade by how many people could plausibly want the item. One item, one taker, reads as 1/5 however many items are in the pocket.
   - **Make every listed puzzle compulsory.** A tester finished without solving the opener. The solver checks puzzles are reachable, not required; check by hand that the goal needs each one.

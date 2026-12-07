@@ -8,7 +8,7 @@ describe('all-change', () => {
     expect(analyse(allChange).shortest).toBeGreaterThanOrEqual(34);
   }, 120_000);
 
-  it('is marked in development until a brother has played it', () => {
-    expect(allChange.inDevelopment).toBe(true);
+  it('has been playtested by a brother, so carries no in-development sticker', () => {
+    expect(allChange.inDevelopment).toBeFalsy();
   });
 });

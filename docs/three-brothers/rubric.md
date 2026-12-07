@@ -104,7 +104,15 @@ Add a dated line after each chapter's playtests: what worked, what didn't, what 
   - **An item you have to fetch back hides itself.** Testers stalled when a needed item was sitting in the world after an earlier use. Make the item there react when the player tries the right thing near it.
   - **Vary repeat lines.** A joke that's perfect once is stale by the third visit. Give a second visit its own line, or drop the joke.
   - **Seasoning, not the main course.** A brother's interests work best one or two at a time, woven into the puzzles, not a checklist of all of them.
-- *2026-12-06, Chapter 4 (six AI rounds, aiming for 3.5 to 4):* went from 2.5 to 3 to 4 out of 5 with the testers; humour 7 to 8 out of 10.
+- *2026-12-05, direction from Rob for Chapter 4 on:* what made the classic point-and-clicks work, and we haven't done yet: **a full pocket** (lots of items, several useless but each with its own jokes), **items combined in the inventory**, and **people worth talking to** (conversation menus picked for the laughs). All three raise difficulty by making the player less sure what to try, which is what the AI testers measure.
+- *2026-12-06, Chapter 4 (AI rounds 1 to 4):* aimed at Hard (4/5); landed around 3 (3, 3, 3; 2.5 to 3, 3; 3.5, 3; 2.5). Humour 7 then 8 out of 10.
+  - **A full pocket alone doesn't make it hard.** 29 items and 7 decoys, but testers rated each trade by how many people could plausibly want the item. One item, one taker, reads as 1/5 however many items are in the pocket.
+  - **Make every listed puzzle compulsory.** A tester finished without solving the opener. The solver checks puzzles are reachable, not required; check by hand that the goal needs each one.
+  - **The best-rated steps were combinations whose need was implied** (a refusal that says what's wrong with each half), and a clue whose two halves sit in different scenes.
+  - **The red herring worked, the twist was still guessed.** Testers called the reveal earned but saw it coming; hints for a hidden villain should be fewer than feels necessary.
+  - **The text version now describes each place on arrival.** Testers were spending a sixth of their commands typing "look".
+
+- *2026-12-06, Chapter 5, Change at York (six AI rounds, aiming for 3.5 to 4):* went from 2.5 to 3 to 4 out of 5 with the testers; humour 7 to 8 out of 10.
   - **Trimming clues wasn't enough to reach Hard.** What moved the rating was a new step that reused an item (needed twice, for different jobs) and a need revealed one stage at a time instead of listed up front.
   - **Blanket refusals near the last puzzle read as walls.** When every use of the key item gives the same line, players decide it's used up. At least one reaction near the obstacle should point at the mechanism, without naming it.
   - **Red herrings that don't change state are cheap.** People and scenery with good reactions add play without slowing the solver. Items that stay in the inventory multiply its work; let used items leave.

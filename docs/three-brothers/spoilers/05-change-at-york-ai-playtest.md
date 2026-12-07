@@ -1,4 +1,4 @@
-# Chapter 4 AI playtest walkthrough
+# Chapter 5 AI playtest walkthrough
 
 **SPOILERS. Play the chapter first.**
 

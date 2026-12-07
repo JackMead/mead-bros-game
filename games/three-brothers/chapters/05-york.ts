@@ -2,7 +2,7 @@ import type { Chapter, Choice } from '../types';
 
 /**
  * SPOILERS: this file is the puzzle solutions.
- * If you haven't played Chapter 4 yet, play it first.
+ * If you haven't played Chapter 5 yet, play it first.
  */
 
 /** The three things the driver needs before he'll move. */
@@ -40,7 +40,7 @@ const zaraChoices: Choice[] = [
 
 export const york: Chapter = {
   id: 'york',
-  number: 4,
+  number: 5,
   title: 'Change at York',
   author: 'Jack (story) and Claude (puzzles)',
   era: 'January 1906',

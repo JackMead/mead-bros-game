@@ -4,7 +4,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cast } from './cast';
 import { chapters } from './chapters';
-import type { ByBrother, Chapter } from './types';
+import type { ByBrother, Chapter, Choice } from './types';
 
 // Guardrail: public docs must not quote the game's lines. Descriptions, refusals and
 // dialogue are clues; only the intro and ending (story everyone sees) may be quoted.
@@ -41,10 +41,13 @@ function secretSentences(chapter: Chapter): string[] {
   };
   for (const r of chapter.rules) {
     r.say?.forEach(add);
-    r.choices?.forEach((c) => {
-      add(c.label);
-      c.say?.forEach(add);
-    });
+    const walk = (choices: Choice[] | undefined) =>
+      choices?.forEach((c) => {
+        add(c.label);
+        c.say?.forEach(add);
+        walk(c.choices);
+      });
+    walk(r.choices);
   }
   Object.values(chapter.items).forEach((i) => add(i.look));
   Object.values(chapter.scenes).forEach((s) => s.hotspots.forEach((h) => add(h.look)));

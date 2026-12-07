@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { analyse } from '../solver';
-import { york } from './04-york';
+import { allChange } from './04-all-change';
 
 // Deliberately prints no solutions: the output is safe for authors to read.
-describe('york', () => {
+describe('all-change', () => {
   it('takes more than a stroll to finish', () => {
-    expect(analyse(york).shortest).toBeGreaterThanOrEqual(30);
+    expect(analyse(allChange).shortest).toBeGreaterThanOrEqual(34);
   }, 120_000);
 
   it('is marked in development until a brother has played it', () => {
-    expect(york.inDevelopment).toBe(true);
+    expect(allChange.inDevelopment).toBe(true);
   });
 });

@@ -1,4 +1,4 @@
-# Chapter 4: Change at York
+# Chapter 5: Change at York
 
 **Author:** Jack
 **Era and place:** January 1906, aboard the stopping train from York to Knaresborough (North Eastern Railway)
@@ -6,7 +6,7 @@
 
 ## What happens
 
-After Chapter 3, Rob changes at York and boards the local train for Knaresborough. It may not end up as Chapter 4 in the running order, but nothing happens to Rob in between, so the story runs straight on from Chapter 3. The whole chapter happens on the train, over about six carriages.
+After Chapter 3, Rob changes at York and boards the local train for Knaresborough. It became Chapter 5 when Phil's Chapter 4 arrived first. Nothing happens to Rob in between, so the story runs straight on from Chapter 3. The whole chapter happens on the train, over about six carriages.
 
 It's an old-fashioned compartment train: no corridor, so getting from one carriage to the next is awkward, by the door, the window or the running board outside, and that's fair game for jokes about a very tall man.
 
@@ -45,4 +45,4 @@ Aboard is a music hall act on its way to its next booking, and a representative 
 - **Avoid:** links to other eras; quoting the monologue at length.
 - **Scenes:** about six carriages, chosen by Claude. For example, third-class and first-class compartments, the guard's van, a luggage van, the music hall act's compartment, and the engine's footplate.
 - **Review:** Rob won't see the brief or the chapter before playing.
-- **Testing:** six rounds of AI playtests, two fresh testers per round, including the Comedy Editor. Done: see `playtests/04-change-at-york.md`. Two extra red herrings were added at Jack's request after round 4.
+- **Testing:** six rounds of AI playtests, two fresh testers per round, including the Comedy Editor. Done: see `playtests/05-change-at-york.md`. Two extra red herrings were added at Jack's request after round 4.

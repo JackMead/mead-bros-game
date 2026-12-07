@@ -5,7 +5,7 @@ import { config } from './config';
 import { speakerInfo, visibleHotspots, type Line } from './engine';
 import { ICONS, PROPS } from './props';
 import { BROTHERS, type BrotherId, type Hotspot, type Rect } from './types';
-import { inCinematic, layout, shown, standFor, status, type Ui } from './ui';
+import { inCinematic, inventoryPage, layout, shown, slotCount, standFor, status, titleScrollMax, type Ui } from './ui';
 
 /** Drawing only: reads the UI and game state, never changes them. */
 
@@ -80,29 +80,44 @@ function drawTitle(ui: Ui, ctx: CanvasRenderingContext2D): void {
   outlined(ctx, 'of Yorkshire', 40, 122, { size: 34, colour: '#f3ead8' });
   text(ctx, 'Scattered through time. Stuck in Yorkshire. Together again?', 42, 156, { size: 16, colour: '#f3ead8', shadow: true });
 
+  const list = layout.titleList();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(list.x, list.y, list.w, list.h);
+  ctx.clip();
   ui.chapters.forEach((c, i) => {
-    const r = layout.chapterCard(i);
+    const r = layout.chapterCard(i, ui.titleScroll);
     roundRect(ctx, r, 12, 'rgba(20,14,10,0.72)', 'rgba(244,197,66,0.6)', 2);
     const label = c.number === 0 ? 'Prologue' : `Chapter ${c.number}`;
-    text(ctx, `${label}: ${c.title}`, r.x + 18, r.y + 22, { size: 20, colour: colours.text, bold: true });
+    text(ctx, `${label}: ${c.title}`, r.x + 18, r.y + 30, { size: 22, colour: colours.text, bold: true });
     const progress = { new: 'Tap to play', started: 'In progress: tap to carry on', done: 'Finished: tap to replay' }[ui.progress[i]];
-    text(ctx, `${c.era}, ${c.place}`, r.x + 18, r.y + 39, { size: 13, colour: colours.narration });
-    text(ctx, progress, r.x + 18, r.y + 54, { size: 13, colour: colours.highlight });
+    text(ctx, `${c.era}, ${c.place}`, r.x + 18, r.y + 52, { size: 13, colour: colours.narration });
+    text(ctx, progress, r.x + 18, r.y + 70, { size: 13, colour: colours.highlight });
     if (c.inDevelopment) drawSticker(ctx, 'In development', r.x + r.w - 78, r.y + 6);
     if (ui.progress[i] === 'started') {
-      const b = layout.restartButton(i);
+      const b = layout.restartButton(i, ui.titleScroll);
       roundRect(ctx, b, 8, 'rgba(0,0,0,0.3)', 'rgba(255,255,255,0.3)');
-      text(ctx, 'Start again', b.x + b.w / 2, b.y + 23, { size: 14, colour: colours.text, align: 'center' });
+      text(ctx, 'Start again', b.x + b.w / 2, b.y + 24, { size: 14, colour: colours.text, align: 'center' });
     }
   });
   if (ui.chapters.some((c) => c.inDevelopment)) {
-    const below = layout.chapterCard(ui.chapters.length - 1);
-    text(ctx, "In development: not playtested by any of us yet. Expect rough edges.", below.x + 2, below.y + below.h + 22, {
+    const below = layout.chapterCard(ui.chapters.length - 1, ui.titleScroll);
+    text(ctx, "In development: not playtested by any of us yet. Expect rough edges.", below.x + 2, below.y + below.h + 24, {
       size: 14,
       colour: '#f3ead8',
       shadow: true,
     });
   }
+  ctx.restore();
+  // More chapters below (or above): a nudge to scroll.
+  const max = titleScrollMax(ui);
+  const nudge = (label: string, y: number) => {
+    const r = { x: list.x + 310 - 80, y, w: 160, h: 26 };
+    roundRect(ctx, r, 13, 'rgba(20,14,10,0.9)', 'rgba(244,197,66,0.8)', 2);
+    text(ctx, label, r.x + r.w / 2, r.y + 18, { size: 14, colour: colours.highlight, align: 'center', bold: true });
+  };
+  if (max > 0 && ui.titleScroll < max - 2) nudge('\u25BC  Scroll for more', height - 32);
+  if (ui.titleScroll > 2) nudge('\u25B2  More above', list.y - 2);
 
   // Carry on in another browser.
   const sb = layout.shareButton();
@@ -448,8 +463,15 @@ function drawBar(ui: Ui, ctx: CanvasRenderingContext2D): void {
   drawEye(ctx, l.x + l.w / 2, l.y + l.h / 2 - 8, ui.lookMode ? '#10202a' : colours.text);
   text(ctx, 'Look', l.x + l.w / 2, l.y + l.h - 10, { size: 13, colour: ui.lookMode ? '#10202a' : colours.text, align: 'center' });
 
-  game.inventory[game.active].forEach((item, i, held) => {
-    const r = layout.slot(i, held.length);
+  const inv = inventoryPage(game.inventory[game.active], ui.invPage);
+  if (inv.pages > 1) {
+    const r = layout.slot(slotCount - 1);
+    roundRect(ctx, r, 8, 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.25)');
+    text(ctx, '\u25B6', r.x + r.w / 2, r.y + r.h / 2 + 2, { size: 22, colour: colours.text, align: 'center' });
+    text(ctx, `${inv.page + 1}/${inv.pages}`, r.x + r.w / 2, r.y + r.h - 8, { size: 12, colour: colours.text, align: 'center' });
+  }
+  inv.items.forEach((item, i) => {
+    const r = layout.slot(i);
     const selected = ui.selected === item;
     roundRect(ctx, r, 8, selected ? 'rgba(244,197,66,0.3)' : 'rgba(0,0,0,0.3)', selected ? colours.highlight : 'rgba(255,255,255,0.18)', selected ? 3 : 1);
     const def = chapter.items[item];

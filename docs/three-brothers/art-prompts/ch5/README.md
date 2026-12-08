@@ -9,4 +9,4 @@ Use separate chats so each set stays consistent: props (01-12), people, inventor
 - Inventory icons: 22 files, `tb5-item-*`: square, one per item.
 - Backgrounds: 9 files, `train-*`.
 
-The source of truth is the Chapter 5 section of `../../art-style.md`.
+The source of truth is the Chapter 5 section of `../../art-style.md`. The generated pictures are in `../../art-source/ch5/`.

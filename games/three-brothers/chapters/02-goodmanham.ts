@@ -24,7 +24,6 @@ export const goodmanham: Chapter = {
   era: 'AD 627',
   place: 'Goodmanham, on the Yorkshire Wolds',
   brothers: ['jack'],
-  inDevelopment: true,
   start: {
     scene: 'wolds',
     brother: 'jack',

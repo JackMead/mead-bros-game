@@ -8,7 +8,7 @@ describe('hull', () => {
     expect(analyse(hull).shortest).toBeGreaterThanOrEqual(28);
   }, 60_000);
 
-  it('is marked in development until a brother has played it', () => {
-    expect(hull.inDevelopment).toBe(true);
+  it('has been playtested by a brother, so carries no in-development sticker', () => {
+    expect(hull.inDevelopment).toBeFalsy();
   });
 });

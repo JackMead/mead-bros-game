@@ -107,7 +107,6 @@ export const hull: Chapter = {
   era: 'January 1906',
   place: 'Hull',
   brothers: ['rob'],
-  inDevelopment: true,
   start: {
     scene: 'market',
     brother: 'rob',

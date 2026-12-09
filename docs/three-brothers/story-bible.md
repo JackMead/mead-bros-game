@@ -101,6 +101,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | Philippa Fawcett | 4 | The real mathematician, who in June 1890 came top in the Cambridge exams, above every man. On holiday in Whitby (our invention). Doesn't care to be called "young man". |
 | Madame Ostrova | 4 | A medium holding séances at the Spa, in a purple turban. |
 | Whitby locals, 1890 (again) | 4 | A bathing-machine girl and her black cat, the museum curator, the woman who runs Whitby's first fried fish stall, the telegraph clerk, a booking clerk and a guard at Whitby Town station. Algy and Bram Stoker return. Which of them is Shipton's 1890 representative is in `spoilers/04-all-change-ai-playtest.md`: play Chapter 4 first. |
+| Aboard the Knaresborough train | 5 | Mrs Pickersgill, a temperance campaigner; Ackroyd's Comedy Company (Wilf Ackroyd, the Laughing Tyke, and Madame Zara, Mentalist); a first-class gentleman; a curate; the guard, driver and fireman; a porter at Poppleton. One of the passengers is Mother Shipton's representative: who, is in the chapter file and `spoilers/`. |
 | Ecca, Wulf, Hunna, the groom | 2 | A shepherd boy who thinks Jack is an elf; the hall's door-ward; the cook; the king's groom. |
 
 ## Chapters so far
@@ -112,6 +113,7 @@ Who's written for whom: Rob wrote Phil's chapter (1) and Jack's (2). Jack wrote 
 | 2 | The Mead Hall | Rob | AD 627, Goodmanham on the Yorkshire Wolds | Jack | Jack, fed and warm in King Edwin's mead hall, wonders where Rob has ended up |
 | 3 | Deliver Us From Hull | Jack | January 1906, Hull | Rob | Rob, ticket in hand at Paragon Station, sets off by train, by way of York |
 | 4 | All Change at Whitby | Rob | Late August 1890, Whitby | Phil | Phil, boarding the train for York, is flung out of 1890 by Shipton's representative |
+| 5 | By Way of York | Jack | January 1906, the York to Knaresborough train | Rob | Rob steps off at Knaresborough, cursed, not knowing what year it is |
 
 ## Lore established
 
@@ -135,12 +137,13 @@ Facts later chapters must respect.
 - **Jack left his brothers a message in AD 627**, and it reached Phil in Whitby in 1890. It points to **York**. How, and who sent it, are in `spoilers/04-all-change-ai-playtest.md`: play Chapter 4 first.
 - **Mother Shipton doesn't want the brothers meeting in York.** Her 1890 representative said so.
 - **Phil is the first brother moved to another era**, by Shipton's representative, as he boarded the York train at Whitby Town station in late August 1890. Where and when he landed is unknown.
+- **Rob took the York to Knaresborough train in January 1906.** It broke down on Marston Moor and he helped get it going. As it pulled into Knaresborough, Mother Shipton's representative on board cursed him in rhyme: he steps down near the well, but not in his own year. When he has arrived is for the next chapter.
 
 ## Open threads
 
 Things a later chapter can pick up. Close them by moving them to "Closed threads" with the chapter that did it. Part of the fun is learning which to close and which to leave open.
 
-- Where is Rob heading in 1906, and what does he find there?
+- Rob has stepped off the train at Knaresborough, cursed. What year is it, and what does he find at the well?
 - Mother Shipton's representatives: who else works for her, and in which eras? What does she want?
 - How does Jack get by in 627, and does he stay?
 - Where (and when) did Phil land after Whitby?
@@ -155,5 +158,6 @@ Things a later chapter can pick up. Close them by moving them to "Closed threads
 - Where did Phil land? Whitby, August 1890 (Chapter 1).
 - Where did Jack land? Goodmanham, AD 627 (Chapter 2).
 - Where did Rob land? Hull, January 1906 (Chapter 3).
+- Where is Rob heading? Knaresborough, by train (Chapter 5).
 - Rob's soapbox: did it travel with him? Yes, and it didn't survive the landing (Chapter 3).
 - How does Phil get by in 1890, and how did he get his sign to Rob? As Algy's guest; the sign is in Chapter 1, and Bram Stoker is still turning it over (Chapter 4).

@@ -39,12 +39,9 @@ export type ByBrother = string | ({ any?: string } & Partial<Record<BrotherId, s
 export interface ItemDef {
   name: string;
   look: ByBrother;
-  /** A built-in icon from `props.ts` (e.g. "tea"), until there's an `item-<id>.png` in art/. */
+  /** A built-in icon from `props.ts` (e.g. "tea"), until there's an `item-<id>.png` (or `picture`) in art/. */
   icon?: string;
-  /**
-   * Inventory picture in `art/`, when its file name shouldn't be the item's id (ids can give
-   * things away). Defaults to `item-<id>.png`.
-   */
+  /** The inventory picture's file in art/, when it shouldn't be `item-<id>.png` (a neutral name gives nothing away). */
   picture?: string;
   /** A picture in art/ drawn walking beside whoever carries this item (a horse on a rope, say). */
   follower?: string;

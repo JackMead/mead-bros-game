@@ -104,7 +104,7 @@ Put images in `games/three-brothers/art/`. The game picks them up by name:
 | `<scene background>`, e.g. `prologue-well.png` | Scene background (named in the chapter's `background`) |
 | `rob.png`, `jack.png`, `phil.png` | Brothers in the scene, full body, transparent background |
 | `rob-portrait.png` etc. | Square faces for the bottom bar |
-| `item-<id>.png`, e.g. `item-tea.png` | Inventory icons, square, transparent |
+| `item-<id>.png`, e.g. `item-tea.png`, or any name set in the item's `picture` | Inventory icons, square, transparent. Use `picture` with a neutral name (`tb4-item-07.png`) when the id would give something away |
 | Hotspot `sprite`, e.g. `dog.png` | Things that come and go, drawn over the background |
 
 Scenes are laid out on a 960x540 grid (the bottom 84 pixels are the toolbar). Paint backgrounds at 1920x1080 so they stay sharp. Once a painting is in, the tappable areas in the chapter file (`rect`) may need nudging to match where things ended up.

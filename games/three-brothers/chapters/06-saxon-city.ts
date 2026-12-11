@@ -47,7 +47,7 @@ export const saxonCity: Chapter = {
     pass: {
       name: 'Work pass',
       icon: 'card-blue',
-      look: "Jack's pass for the bank, on a lanyard. A photo of him looking like a hostage, a logo, a chip. It opens four sets of glass barriers in London. He has never once seen anyone look at it.",
+      look: "Jack's pass for the bank, on a lanyard. A photo of him looking like a hostage, a logo, a chip. It opens four sets of glass barriers in London, and none of them has ever cared who he is.",
     },
     coin: {
       name: 'Two-pound coin',
@@ -80,7 +80,7 @@ export const saxonCity: Chapter = {
       look: "An eel, wrapped in a dock leaf. It's dead. Jack keeps checking. He doesn't eat eel. He doesn't eat most things, officially.",
     },
     hook: {
-      name: 'Eel hook',
+      name: 'Iron hook',
       icon: 'tb6-2',
       look: 'A hook of bent iron, barbed, as long as his finger. No line on it. A hook on its own is just a very small threat.',
     },
@@ -567,7 +567,7 @@ export const saxonCity: Chapter = {
     { on: 'forge', item: 'rushes', say: ['Jack holds the rushes to the forge. They flare up and are gone in a puff of black smoke.', 'Me: Too dry. They need something in them to burn slowly. Luckily I picked a lot.'] },
     { on: 'forge', item: 'charcoal', say: ["Me: Bringing charcoal to a forge. That's coals to Newcastle, eight hundred years before Newcastle."] },
     { on: 'forge', say: ["Me: Punches, files, gravers. Little points that'll cut a line in gold. He's not going to lend one to a stranger. Nobody lends anything to a stranger."] },
-    { on: 'anvil_work', item: 'coin', say: ['Jack sets the coin down next to the two rings. Brass round silver. Gold round silver. Eadric isn\'t looking. He should be looking.'] },
+    { on: 'anvil_work', item: 'coin', say: ['Jack sets the coin down next to the two rings, compares them, and pockets it again before Eadric can swear at him for touching his anvil.'] },
     { on: 'anvil_work', say: ['Me: One inside the other. Two metals, holding together. That\'s hard, apparently. Who knew. Wales knew.'] },
     {
       on: 'hunna',
@@ -678,6 +678,7 @@ export const saxonCity: Chapter = {
     { on: 'well', item: 'sparrow', say: ["Me: Put it back? It's the only interesting thing to happen to me in six weeks."] },
     { on: 'well', item: 'bottle', say: ["Me: Fill it from the holy well? Paulinus would never forgive me. Mum would never forgive me. Mum would ask for a bottle."] },
     { on: 'well', if: 'got_sparrow', say: ["Me: It comes up here as well. Under York. I'm not sure what that means, but she didn't like me knowing."] },
+    { look: 'well', if: '!seen_glint', do: ['set:seen_glint'], say: ['The holy well, ringed with new-cut stone. The water is very clear and very cold, and the rim has a grey crust on it, like the inside of an old kettle.', 'Ten feet down, on a ledge in the stone, something small and pale and lumpy.', "Me: Ten feet down. My arms are long, but they're not that long. And the builders have pinched the bucket."] },
     { on: 'well', do: ['set:seen_glint'], say: ['Jack leans over the holy well. The water is very clear. Ten feet down, on a ledge in the stone, something small and pale and lumpy.', "Me: Ten feet down. My arms are long, but they're not that long. And the builders have pinched the bucket."] },
     { on: 'candle', item: 'rushlight', say: ['Paulinus: Do NOT touch the Easter candle.', 'Me: I wasn\'t going to touch it. I was going to borrow its fire.', "Paulinus: It is not lit until the vigil. And then it is not for your mutton."] },
     { on: 'candle', say: ["Me: The Easter candle. Mum's church had one like this. Smaller. Battery-operated, in the end, after the curtains."] },
@@ -796,6 +797,11 @@ export const saxonCity: Chapter = {
     { on: 'hearth', say: ['Me: Cold. Tomorrow: lamb. I\'m going to have a moral position about it, and then seconds.'] },
     { on: 'hall_door_inside', say: ['Through the crack, Wulf hums something that might be a hymn and might be about a woman in Driffield.'] },
 
+    { on: 'boat', item: 'bottle', say: ['Jack scoops a bottleful out of Snell\'s boat and pours it over the side. The river comes straight back in.', 'Snell: Ta. Do that four thousand more times.'] },
+    { on: 'drain', item: 'bottle', say: ["Me: Flush it? With a bottle? Week two: water finds the gap. There isn't a gap."] },
+    { on: 'cauldron', item: 'bottle', say: ["Hunna: Not in a bottle, lovey. You'd never get it out once it set."] },
+    { on: 'snell', item: 'pebbles', say: ['Snell: Stones? In my boat? I\'m sinking fast enough, thanks.'] },
+    { on: 'well', item: 'pebbles', say: ['Jack drops a pebble in. Plop. Ten feet down, it bounces off something on a ledge and keeps going.'] },
     // ---- Putting things together
     { on: 'hook', item: 'pass', do: ['take:pass', 'take:hook', 'give:line'], say: ['Jack unclips his pass and ties the eel hook to the end of the lanyard, with a knot the bank would describe as non-compliant.'] },
     { on: 'pass', item: 'hook', do: ['take:pass', 'take:hook', 'give:line'], say: ['Jack unclips his pass and ties the eel hook to the end of the lanyard, with a knot the bank would describe as non-compliant.'] },
@@ -815,7 +821,7 @@ export const saxonCity: Chapter = {
     { on: '*', item: 'pass', say: ['Jack holds up his pass. Nothing beeps. Nothing opens. It is the most normal his job has felt in weeks.'] },
     { on: '*', item: 'coin', say: ["Me: My last two pounds. In 627, the only two pounds. I'm not spending it on that."] },
     { on: '*', item: 'bottle', say: ["Me: An empty bottle. It's a bottle. It wants something to do. So do I."] },
-    { on: '*', item: 'charm', say: ["Me: Leave it there? She'd know within the hour."] },
+    { on: '*', item: 'charm', say: ["Me: Not there. She'd know within the hour."] },
     { on: '*', item: 'photo', say: ['Jack looks at the photo instead. Pan, Merlin, his wife. Somebody is feeding the cats. Somebody had better be feeding the cats.'] },
     { on: '*', item: 'wallet', say: ["Me: Nine stamps out of ten. One more coffee and it's free. That coffee is thirteen hundred years away, and I'm going to have it."] },
     { on: '*', item: 'eel', say: ['Jack offers the eel. Nobody here wants it, which is fair. Jack doesn\'t want it either.'] },

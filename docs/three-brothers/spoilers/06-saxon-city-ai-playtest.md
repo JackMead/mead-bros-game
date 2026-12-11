@@ -15,3 +15,14 @@ Neither finished: both hit the command cap. The Veteran was stuck at the drain a
 **Fixed:** all of the above. Method lines now describe the problem only (out of reach; it just lies there; packed it tighter; she'd know within the hour). Coin description no longer mirrors the smith's problem. The item is now "Lanyard hook". Lambs and Ecca both say "all summer". Wulf's two options replaced by one, with the AI joke given a straight man. One vegetarian line cut.
 
 **Not changed yet:** testers suggested stacking dependencies so early puzzles can't be cleared the moment they're seen, and shortening the walking. Revisit after round 2 reaches the late puzzles.
+
+## Round 2 (2026-12-11): Veteran, Button-Masher
+
+Neither finished. Veteran 216 of 220 commands, 3.5/5, humour 8: stuck about 90 commands because the something-on-a-ledge reveal only fired on *using* the well, not *looking*. Button-Masher 120 commands, 4/5, humour 8: only the gate fell to mashing; never found the goal.
+
+- **Bugs:** "Eel hook" and "Eel" collided in the parser (look at Eel showed the hook). Look and use disagreed on the well. "Eadric isn't looking. He should be looking." read as a hidden trigger. Charm on a person said "Leave it there?".
+- **Near misses all got the same generic line:** bottle on the boat, drain and cauldron; pebbles on Snell and the well.
+- **Gate:** still first-try (it's the opener, gentle on purpose). Pass description softened.
+- **Masher:** no sense of the chapter's goal before the sparrow reaches Gytha. Left as is for now: the opening thoughts point to the well, and the goal arriving mid-chapter is the story. Revisit if round 3 agrees.
+
+**Fixed:** looking at the well now reveals the ledge; hook renamed "Iron hook"; anvil line no longer hints; charm refusal reads for people; five bespoke near-miss lines.

@@ -52,7 +52,7 @@ export const saxonCity: Chapter = {
     coin: {
       name: 'Two-pound coin',
       icon: 'coin',
-      look: "A two-pound coin: a ring of gold-coloured brass round a silver-coloured middle, two metals that somehow hold together, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
+      look: "A two-pound coin, gold-coloured round the edge, silver-coloured in the middle, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
     },
     bottle: {
       name: 'Water bottle (empty)',
@@ -85,7 +85,7 @@ export const saxonCity: Chapter = {
       look: 'A hook of bent iron, barbed, as long as his finger. No line on it. A hook on its own is just a very small threat.',
     },
     line: {
-      name: 'Hook on a lanyard',
+      name: 'Lanyard hook',
       icon: 'tb6-3',
       look: "Snell's eel hook, tied to the end of Jack's work lanyard. The bank's logo, on a fishing line. Compliance would have questions.",
     },
@@ -154,7 +154,7 @@ export const saxonCity: Chapter = {
       stand: { jack: [{ x: 420, y: 440 }] },
       hotspots: [
         { id: 'gate_to_wharf', name: 'Path down to the river', rect: { x: 0, y: 160, w: 90, h: 280 }, exit: 'left', colour: '#9ab0c0', look: 'A muddy path down to the river and the wharf.' },
-        { id: 'lambs', name: 'Lambs', rect: { x: 110, y: 330, w: 150, h: 90 }, if: '!charm_off', colour: '#eeeeee', look: "Ecca's lambs, a dozen of them, milling about and bleating at the walls. Tomorrow they go back up to the Wolds, to eat grass and stand in the rain for a week. Their schedule is clear." },
+        { id: 'lambs', name: 'Lambs', rect: { x: 110, y: 330, w: 150, h: 90 }, if: '!charm_off', colour: '#eeeeee', look: "Ecca's lambs, a dozen of them, milling about and bleating at the walls. Tomorrow they go back up to the Wolds, to eat grass and stand in the rain all summer. Their schedule is clear." },
         { id: 'ecca', name: 'Ecca', rect: { x: 230, y: 250, w: 60, h: 160 }, if: '!charm_off', sprite: 'ecca.png', colour: '#7a8a4a', look: "Ecca, the shepherd boy from Goodmanham. He still thinks Jack is an elf. Jack has stopped correcting him; it's the most anyone has ever thought of him." },
         { id: 'tafl', name: 'Gaming board', rect: { x: 300, y: 330, w: 90, h: 50 }, colour: '#a0804a', look: "A wooden gaming board on an upturned barrel: the old game where the king hides in the middle and everyone else tries to trap him. Jack counts the squares out of habit. Eleven by eleven." },
         { id: 'beorn', name: 'Beorn', rect: { x: 520, y: 240, w: 80, h: 180 }, colour: '#5a4a3a', look: "Beorn, the gate-ward. A stick, a scowl, and a list in his head of everyone in the king's household. Jack is not on it. Jack is never on it." },
@@ -171,7 +171,7 @@ export const saxonCity: Chapter = {
       stand: { jack: [{ x: 300, y: 440 }] },
       hotspots: [
         { id: 'snell', name: 'Snell', rect: { x: 520, y: 260, w: 80, h: 150 }, colour: '#3a4a3a', look: "Snell, the eel man, standing up to his shins in his own boat, bailing it out with his hands. The boat is winning." },
-        { id: 'boat', name: 'Leaky boat', rect: { x: 470, y: 360, w: 220, h: 70 }, colour: '#5a3a2a', look: "A little round boat of hide and wicker, with a split in the bottom and a bailer floating away downstream in two halves." },
+        { id: 'boat', name: 'Leaky boat', rect: { x: 470, y: 360, w: 220, h: 70 }, colour: '#5a3a2a', look: "A little round boat of hide and wicker, with a split in the bottom. Two halves of a wooden scoop are floating away downstream, separately." },
         { id: 'traps', name: 'Eel traps', rect: { x: 720, y: 300, w: 140, h: 110 }, colour: '#8a7a4a', look: "Eel traps of woven willow, stacked on the jetty, and a bundle of spare withies soaking beside them." },
         { id: 'net', name: 'Fishing net', rect: { x: 60, y: 120, w: 200, h: 180 }, colour: '#6a6a5a', look: 'A net hung up to dry. Jack, against his will, counts the squares. They stretch. Every time he gets to twelve, the wind moves the net and they become thirteen.' },
         { id: 'reeds', name: 'Reeds', rect: { x: 280, y: 280, w: 140, h: 130 }, colour: '#6a8a4a', look: 'Reeds and rushes along the bank, tall and brown at the tips.' },
@@ -264,7 +264,7 @@ export const saxonCity: Chapter = {
     { on: 'jack', if: 'gytha_knows has:snakestone', say: ["Me: She's going to send me somewhere. Fine. But I'm choosing where, and she's going to agree. Show your working, Jack."] },
     { on: 'jack', if: 'gytha_knows', say: ["Me: She's going to send me somewhere. If I'm going, I want to choose. Somewhere with nobody to write to and nothing to write on.", "Me: And the well's been turning things to stone since before anyone. If I want to know how it works, I want to go back to where it started."] },
     { on: 'jack', if: 'ring_marked', say: ["Me: Done. Out the way I came, and act normal. It's Easter tomorrow. Everyone will be at the church."] },
-    { on: 'jack', if: 'york_matters !charm_off', say: ["Me: She knew what I said at the well. The charm. 'Keep it close.' She sees what it sees.", "Me: If I just throw it away, she'll know. I need to hang it somewhere boring. Somewhere she'll watch for a week and see nothing but grass."] },
+    { on: 'jack', if: 'york_matters !charm_off', say: ["Me: She knew what I said at the well. The charm. 'Keep it close.' She sees what it sees.", "Me: If I just throw it away, she'll know. I need to hang it somewhere boring. Somewhere she'll watch for months and think nothing of it."] },
     { on: 'jack', if: 'york_matters !sieved', say: ["Me: A message to the future. On something that lasts: gold. In something she can't read: numbers. She counts on her fingers.", "Me: Primes. Y is the twenty-fifth letter, so the twenty-fifth prime. I need every prime up to a hundred, no mistakes. I'm not getting a prime wrong on a king's gold.", "Me: Ten rows of ten, and something to cross out with. Old school."] },
     { on: 'jack', if: 'york_matters !has:graver', say: ["Me: I know what to write. Now I need something harder than gold to write it with. Someone in this town cuts patterns into gold for a living."] },
     { on: 'jack', if: 'york_matters !drain_clear', say: ["Me: The hoard's in the hall. The hall's got Wulf on it. Wulf is a door with a beard.", "Me: But it's a Roman building, and Romans never built anything with only one way in. Or out. Mostly out."] },
@@ -272,7 +272,7 @@ export const saxonCity: Chapter = {
     { on: 'jack', if: 'york_matters', say: ["Me: Down the drain, into the hall, quick scratch, out. What could go wrong. Don't answer that."] },
     { on: 'jack', if: 'got_sparrow', say: ["Me: A stone sparrow, out of a holy well in York. That's not York water. That's Knaresborough water.", "Me: Somebody in this town knows about stone and wells, and she gave me a charm."] },
     { on: 'jack', if: 'seen_glint has:line', say: ['Me: Hook, line, lanyard. Let\'s go fishing.'] },
-    { on: 'jack', if: 'seen_glint', say: ["Me: Something pale on a ledge, down the well. No bucket, the builders have it. I need something on a line that'll snag it."] },
+    { on: 'jack', if: 'seen_glint', say: ["Me: Something pale on a ledge, ten feet down the holy well, and the builders have the bucket. I'm not climbing into a bishop's well the day before Easter."] },
     { on: 'jack', if: 'in_city', say: ["Me: Tomorrow Paulinus baptises the king. Today everyone's busy. Nobody is going to notice one more man looking round.", "Me: Paulinus has built his church round a holy well, apparently. Mum would want me to look."] },
     { on: 'jack', say: ["Me: The whole household walked in past him. He's still got a stick across the gate for me.", "Me: Every security guard in history wants the same thing: to see something official."] },
 
@@ -387,7 +387,7 @@ export const saxonCity: Chapter = {
         },
         {
           label: 'What happens to the lambs?',
-          say: ["Ecca: Counted in, counted out. Tomorrow I take them back up the Wolds for the summer. Nothing but grass and rain and me.", "Me: For a week?", "Ecca: For ever. It's lovely."],
+          say: ["Ecca: Counted in, counted out. Tomorrow I take them back up the Wolds for the summer. Nothing but grass and rain and me.", "Me: All summer?", "Ecca: All summer. It's lovely."],
           then: 'again',
         },
         goodbye,
@@ -400,10 +400,10 @@ export const saxonCity: Chapter = {
       do: ['set:charm_off', 'take:charm'],
       say: [
         'Jack slips the charm off his neck and ties the thong round the woolliest lamb, the one that keeps staring at the wall.',
-        "Me: There you go. Enjoy the Wolds. She can watch you eat grass for a week.",
+        "Me: There you go. Enjoy the Wolds. She can watch you eat grass all summer.",
         'Ecca: Is that elf magic?',
         "Me: It's a sort of security thing. Off you go. Don't hurry back.",
-        'Ecca whistles, and he and the lambs trot off up the road out of Eoforwic, very slowly, towards a very long week of nothing.',
+        'Ecca whistles, and he and the lambs trot off up the road out of Eoforwic, very slowly, towards a very long summer of nothing.',
         '[vanish lambs]',
         '[vanish ecca]',
       ],
@@ -434,7 +434,7 @@ export const saxonCity: Chapter = {
         "Me: ...eel.",
       ],
     },
-    { on: 'snell', item: 'bottle', say: ["Me: He needs it more than I do. But if I give it him, I'll get an eel for it. I don't want an eel. Not yet, anyway. I'll hang on to it till I need something he's got."] },
+    { on: 'snell', item: 'bottle', say: ["Jack holds out the bottle. Snell, bailing, eyes it.", "Snell: What's that, then? What d'you want for it?", "Me: ...Nothing you've got, I don't think. Sorry. As you were."] },
     { on: 'snell', item: 'coin', say: ["Snell: Can't eat it, can't bail with it. Keep it, friend."] },
     { on: 'snell', item: 'eel', say: ['Snell: That one\'s yours, friend. No returns.'] },
     { on: 'snell', item: 'withies', say: ["Snell: Keep 'em. I've hundreds."] },
@@ -443,12 +443,13 @@ export const saxonCity: Chapter = {
       choices: [
         {
           label: 'Need a hand?',
-          say: ["Snell: Bailer's split and gone down the river. I've been bailing with my hands since dawn. I can't let go to fetch a new one, or I sink.", "Me: Have you thought about getting out of the boat?", 'Snell stares at him, then at the jetty a foot away. He stays in the boat. He has his pride.'],
+          if: '!got_hook',
+          say: ["Snell: Since dawn. With my hands. If I stop, I sink. If I don't stop, I sink slower.", "Me: Have you thought about getting out of the boat?", 'Snell stares at him, then at the jetty a foot away. He stays in the boat. He has his pride.'],
           then: 'again',
         },
         {
           label: 'What do you catch?',
-          say: ["Snell: Eels. Eels on hooks, eels in traps. Eels for the king's Easter, once I'm done sinking.", "Me: I'm vegetarian.", 'Snell: Eel\'s not meat.', "Me: That's what they all say."],
+          say: ["Snell: Eels. Eels on hooks, eels in traps. Eels for the king's Easter, once I'm done sinking.", 'Snell: Eel\'s not meat, before you start. Eel\'s eel.'],
           then: 'again',
         },
         goodbye,
@@ -537,7 +538,7 @@ export const saxonCity: Chapter = {
         "Me: Just the old one, thanks.",
       ],
     },
-    { on: 'eadric', item: 'coin', say: ["Eadric stares at the coin, then grabs for it. Jack is faster.", "Eadric: Two metals! One in the other! Give it here!", "Me: It's the only thing I own that's worth anything here. I'll hang on to it till I need something."] },
+    { on: 'eadric', item: 'coin', say: ["Eadric stares at the coin, then grabs for it. Jack is faster.", "Eadric: Two metals! One in the other! Give it here!", "Me: Hands off. That's my last two pounds. And it's got sentimental value. Mostly the two pounds."] },
     { on: 'eadric', item: 'charcoal', say: ['Eadric: Charcoal? I\'ve a forge full. Take it away.'] },
     { on: 'eadric', item: 'eel', say: ['Eadric: Get that off my anvil.'] },
     { on: 'eadric', item: 'graver', say: ["Eadric: That's yours now. Keep it sharp. Don't do anything I wouldn't."] },
@@ -593,7 +594,7 @@ export const saxonCity: Chapter = {
         },
         {
           label: 'What do you do with all that fat?',
-          say: ["Hunna: Some for the cooking. The rest for rushlights. Dip the rushes, let them set, there's your light all winter.", "Me: Like a candle?", "Hunna: Like a candle for people who can't afford candles, lovey."],
+          say: ["Hunna: Some for the cooking. The rest for the winter, for them as can't afford wax.", "Me: What do they do with it?", "Hunna: Same as anyone, lovey. Make do."],
           then: 'again',
         },
         goodbye,
@@ -610,13 +611,8 @@ export const saxonCity: Chapter = {
           then: 'again',
         },
         {
-          label: "You'll be at the stag do, then?",
-          say: ["Wulf: The what?", "Me: Night before my brother's wedding. A weekend away. Some activities.", "Wulf: Activities.", "Me: Paintballing. Go-karts.", 'Wulf: Never heard of them. Count me in.'],
-          then: 'again',
-        },
-        {
-          label: 'Do you ever just... talk to someone?',
-          say: ["Wulf: About what?", "Me: Anything. At home my brother talks about this thing, AI, every two minutes. Every two minutes. It's quite peaceful here, actually.", "Wulf: What's AI?", "Me: Never mind. Please. I'm on holiday."],
+          label: "Bored?",
+          say: ["Wulf: Guarding an empty hall while everyone's at church learning their prayers? No. I love it. Nobody talks to me.", "Me: Where I'm from, my brother talks about AI every two minutes.", "Wulf: What's AI?", "Me: Exactly. Exactly. Can I stand here with you for a bit?"],
           then: 'again',
         },
         goodbye,
@@ -656,13 +652,13 @@ export const saxonCity: Chapter = {
       "Me: That's what the Romans used instead of toilet paper. That's what's been in the drain. That's what I've been pulling on, with my lanyard.",
       'The rod comes apart in his hands. The withies, the lanyard and the hook go in the builders\' brazier. Some things you don\'t keep.',
     ] },
-    { on: 'drain', item: 'line', say: ['Jack dangles the hook into the drain. It flops about at the bottom, nowhere near the blockage.', 'Me: Too floppy. I need to push something stiff a long way round a corner, and then hook it.'] },
-    { on: 'drain', item: 'withies', say: ['Jack pushes the withies into the drain. They bend round the corner and prod something soft. It doesn\'t budge.', 'Me: Pushing it just packs it tighter. I need to grab it and pull.'] },
+    { on: 'drain', item: 'line', say: ['Jack dangles the hook into the drain. It flops about at the bottom, nowhere near the blockage.', 'Me: It just lies there in the muck. Well done, hook.'] },
+    { on: 'drain', item: 'withies', say: ['Jack pushes the withies into the drain. They bend round the corner and prod something soft. It doesn\'t budge.', 'Me: Packed it in tighter. Week three would have covered this. Probably.'] },
     { on: 'drain', item: 'rushlight_lit', if: 'drain_clear', do: ['goto:hall'], say: ['Jack holds the rushlight in his teeth, which is a mistake, and crawls down the drain, under the street, under the wall, until a loose flagstone lifts over his head.'] },
     { on: 'drain', item: 'rushlight', if: 'drain_clear', say: ["Me: It's a rushlight. It's not lit. In there, that makes it a stick."] },
     { on: 'drain', if: 'drain_clear has:rushlight_lit', do: ['goto:hall'], say: ['Jack holds the rushlight in his teeth, which is a mistake, and crawls down the drain, under the street, under the wall, until a loose flagstone lifts over his head.'] },
     { on: 'drain', if: 'drain_clear', say: ["Jack peers down the drain. It's clear now: he can hear it running. He can't see a thing.", "Me: Black as a cupboard. I'm not crawling under a city in the dark."] },
-    { on: 'drain', do: ['set:drain_seen'], say: ['Jack crawls a little way down the drain, and stops. A few feet in, round a bend, it is packed solid with two hundred years of something.', "Me: Blocked. Week three of the plumbing course: you rod it. I missed week three. Everyone says week three is the important one."] },
+    { on: 'drain', do: ['set:drain_seen'], say: ['Jack crawls a little way down the drain, and stops. A few feet in, round a bend, it is packed solid with two hundred years of something.', "Me: Blocked. Week three of the plumbing course covered blockages. I missed week three. Everyone says week three is the important one."] },
 
     // ---- The church
     {
@@ -682,7 +678,7 @@ export const saxonCity: Chapter = {
     { on: 'well', item: 'sparrow', say: ["Me: Put it back? It's the only interesting thing to happen to me in six weeks."] },
     { on: 'well', item: 'bottle', say: ["Me: Fill it from the holy well? Paulinus would never forgive me. Mum would never forgive me. Mum would ask for a bottle."] },
     { on: 'well', if: 'got_sparrow', say: ["Me: It comes up here as well. Under York. I'm not sure what that means, but she didn't like me knowing."] },
-    { on: 'well', do: ['set:seen_glint'], say: ['Jack leans over the holy well. The water is very clear. Ten feet down, on a ledge in the stone, something small and pale and lumpy.', "Me: No bucket. Builders have got it. I need something on a line that'll snag it."] },
+    { on: 'well', do: ['set:seen_glint'], say: ['Jack leans over the holy well. The water is very clear. Ten feet down, on a ledge in the stone, something small and pale and lumpy.', "Me: Ten feet down. My arms are long, but they're not that long. And the builders have pinched the bucket."] },
     { on: 'candle', item: 'rushlight', say: ['Paulinus: Do NOT touch the Easter candle.', 'Me: I wasn\'t going to touch it. I was going to borrow its fire.', "Paulinus: It is not lit until the vigil. And then it is not for your mutton."] },
     { on: 'candle', say: ["Me: The Easter candle. Mum's church had one like this. Smaller. Battery-operated, in the end, after the curtains."] },
     {
@@ -819,7 +815,7 @@ export const saxonCity: Chapter = {
     { on: '*', item: 'pass', say: ['Jack holds up his pass. Nothing beeps. Nothing opens. It is the most normal his job has felt in weeks.'] },
     { on: '*', item: 'coin', say: ["Me: My last two pounds. In 627, the only two pounds. I'm not spending it on that."] },
     { on: '*', item: 'bottle', say: ["Me: An empty bottle. It's a bottle. It wants something to do. So do I."] },
-    { on: '*', item: 'charm', say: ["Me: If I leave it lying about, she'll see a ceiling or a gutter and know I've ditched it. It needs to go somewhere boring, where she'll think nothing of it for a long time."] },
+    { on: '*', item: 'charm', say: ["Me: Leave it there? She'd know within the hour."] },
     { on: '*', item: 'photo', say: ['Jack looks at the photo instead. Pan, Merlin, his wife. Somebody is feeding the cats. Somebody had better be feeding the cats.'] },
     { on: '*', item: 'wallet', say: ["Me: Nine stamps out of ten. One more coffee and it's free. That coffee is thirteen hundred years away, and I'm going to have it."] },
     { on: '*', item: 'eel', say: ['Jack offers the eel. Nobody here wants it, which is fair. Jack doesn\'t want it either.'] },

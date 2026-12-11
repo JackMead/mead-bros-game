@@ -23,7 +23,7 @@ Story beats from Rob that would spoil the chapter if they sat in the public brie
 
 ## The source of the well
 
-- Something in this chapter points Jack back to the beginning. A **snakestone** (an ammonite) turns up in 627, perhaps in young Hilda's hands (she grows up to found Whitby Abbey, and the legend says she turned Whitby's snakes to stone) or among Gytha's charms.
+- Something in this chapter points Jack back to the beginning. A **snakestone** (an ammonite) turns up in 627 in young Hilda's hands (agreed by Rob; she grows up to found Whitby Abbey, and the legend says she turned Whitby's snakes to stone).
 - Jack, the pattern-spotter, sees it: the well's stone-making is older than any person. If you want to understand the well, go to its source, at the start.
 
 ## The ending

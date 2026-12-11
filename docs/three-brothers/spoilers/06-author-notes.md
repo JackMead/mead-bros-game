@@ -29,9 +29,11 @@ Story beats from Rob that would spoil the chapter if they sat in the public brie
 ## The ending
 
 - At the wooden church, on Easter Day, Gytha realises Jack has got the message out to the future, too late to stop it. The player must **see** her realise; it isn't narrated.
-- She needs him gone. Jack talks her into it: "Send me somewhere with no people, no kings and nobody to leave messages for. I can't meddle with anything." It sounds like exactly what she wants.
-- It's a con. The beginning is where he needs to go, and she sends him there herself. He senses it's time to move on, and makes her think it was her idea.
-- Different in shape from Chapter 4 (an ambush) and Chapter 5: Jack chooses to go.
+- She needs him gone. Jack pitches it: "Send me somewhere with no people, no kings and nobody to leave messages for. I can't meddle with anything."
+- **She knows it's a con, and lets him go anyway, because she's beaten.** Jack has boxed her in, and he lays it out like a proof: anywhere with people in it, he leaves another message; keep him here, he leaves another; the only place he can't is the one he's asking for. Every move she has is the one he picked.
+- **Jack comes out with the credit.** The player sees he forced it, step by step, not that he got lucky. Gytha concedes it out loud, sourly, with grudging respect (a rare thing for the overlooked middle child: someone admitting he won). Darker in tone: she isn't fooled, she's beaten, and she makes it clear this isn't over.
+- He senses it's time to move on. The beginning is where he needs to go, and she has no choice but to send him there.
+- Different in shape from Chapter 4 (an ambush) and Chapter 5: Jack chooses to go, and wins the argument to do it.
 
 ## Leaves open
 
@@ -41,7 +43,7 @@ Story beats from Rob that would spoil the chapter if they sat in the public brie
 
 ## For the story bible after the build
 
-- Lore: Jack left the message on Edwin's arm ring in 627 (spoiler link to this file and Chapter 4's); York and the well are connected; Jack is the second brother moved on, at his own suggestion.
+- Lore: Jack left the message on Edwin's arm ring in 627 (spoiler link to this file and Chapter 4's); York and the well are connected; Jack is the second brother moved on: he out-argued Gytha into sending him where he wanted.
 - Close: how Jack knew to leave a message, and why York.
 - Open: where Jack is now; what links York and the well.
 - Cast: Hilda, plus whoever Claude adds in York. Gytha returns.

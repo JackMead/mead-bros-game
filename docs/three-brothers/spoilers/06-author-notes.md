@@ -48,3 +48,26 @@ Story beats from Rob that would spoil the chapter if they sat in the public brie
 - Open: where Jack is now; what links York and the well.
 - Cast: Hilda, plus whoever Claude adds in York. Gytha returns.
 - Jack: plumbing course, just got good at driving, organising Phil's stag do (from Rob).
+
+## Need map (before AI round 1)
+
+When the player first learns of each need, and the earliest the answer can be taken or used. Built by Claude.
+
+| Puzzle | Need appears | Answer available |
+| --- | --- | --- |
+| 1 Gate | Start: Beorn blocks the gate | Work pass, held from the start (Jack's own) |
+| 2 Hook | Looking into the holy well (something on a ledge) | Bottle to Snell refused until then |
+| 3 Stone sparrow | Same moment | Hook + lanyard, only once the hook is held |
+| 4 Why York | Jack's thought after the sparrow points to the woman with the charm | Sparrow to Gytha |
+| 5 Charm | Gytha quotes what Jack said alone at the well | Lambs refuse the charm until then; Ecca's "a week of nothing" is a clue only |
+| 6 Primes | Thought after Puzzle 4 (ten rows of ten, something to cross out with) | Charcoal can only be taken after Puzzle 4 |
+| 7 Graver | Thought after Puzzle 4 (something harder than gold) | Smith grabs for the coin earlier; Jack keeps it until Puzzle 4 |
+| 8 Drain | Thought after Puzzle 4 (Romans never built one way in); the blockage can be seen earlier | Withies only after Puzzle 4 and seeing the blockage |
+| 9 Fat | Dark drain after Puzzle 8 | Hunna's swap refused until then. **Known gap:** the eel arrives early, forced on Jack with the hook |
+| 10 Rushlight | Same | Rushes only after Puzzle 8 |
+| 11 Light it | Same | Forge |
+| 12 Mark the ring | Needs 5, 6, 7 and the hall | Refusals name what's missing |
+| 13 Snakestone | Gytha's threat after the baptism | Hilda's swap refused until then; her stones described earlier as a clue |
+| 14 The pitch | Same | Snakestone to Gytha |
+
+Every puzzle is on the only path to the ending. Picture check: not possible until the art exists; do it scene by scene when it lands.

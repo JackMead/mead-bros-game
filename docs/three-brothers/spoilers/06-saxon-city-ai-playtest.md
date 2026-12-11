@@ -26,3 +26,21 @@ Neither finished. Veteran 216 of 220 commands, 3.5/5, humour 8: stuck about 90 c
 - **Masher:** no sense of the chapter's goal before the sparrow reaches Gytha. Left as is for now: the opening thoughts point to the well, and the goal arriving mid-chapter is the story. Revisit if round 3 agrees.
 
 **Fixed:** looking at the well now reveals the ledge; hook renamed "Iron hook"; anvil line no longer hints; charm refusal reads for people; five bespoke near-miss lines.
+
+## Round 3 (2026-12-11): Veteran, Comedy Editor
+
+Both finished (238 and 222 commands). Difficulty 2.5 and 3; humour 8 and 7. Both: the ending lands and Jack comes out clever; the baptism reveal ("Two little cats", "You've posted a letter") is the best sequence.
+
+- **Still too easy:** gate; rushlight chain stated ("Rush, fat, fire"); drain rod half stated ("Drain rods"); the sieve does the clever bit for the player. Best puzzles: the charm (3.5 to 4) and the ending pitch.
+- **Plausibility:** an 18-inch lanyard reaching ten feet down the well.
+- **Misleading:** bottle on the boat ("Do that four thousand more times") steered the Veteran away from giving it.
+- **Snakestone leap** not set up in the moment.
+- **Comedy:** stock gags (turning it off and on, "take my wife", hostage photo, "He has his pride", Spam structure), Jack stating his own traits at the climax, vegetarian beat about six times, "Mum" five, "week three" four, "which is a mistake" verbatim on every crawl. Continuity: hill start years, Phil's cold feet (hands). Stale scene text after Easter morning.
+
+**Fixed:**
+- The well now needs ten feet of line: twine from the frayed net (only after seeing the ledge), tied to the hook; the lanyard alone is too short (three-step combination, two routes). The drain rod uses the long line.
+- The king's ring is now its own thing on a stand; the heap refuses ("most of this gets handed out"). Wulf's new option says the king will be buried in his. The player now decides which gold.
+- Stated-method lines cut; primes thought no longer names the grid.
+- Two charm decoys (the Frisian boat, the cat) with refusals.
+- One cutscene line nods at Hilda's stones before the pitch.
+- The Comedy Editor's rewrites, mostly as given; vegetarian lines cut to three; continuity and stale descriptions fixed.

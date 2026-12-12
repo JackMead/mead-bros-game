@@ -85,3 +85,16 @@ The sieve stays a cutscene and still prints the 25 primes. Turning the sieve its
 - The player has to see that 29 is 10th on the list and J is the 10th letter, and that 25 primes cover A to Y.
 - Looking at the mosaic repeats the list and both hints.
 - The pad's 4 boxes and its "{n} right" feedback let the player test a theory.
+
+## Set dressing check (before art, 2026-12-12)
+
+The background prompts include everything the text puts in each scene:
+- **Gate:** the tafl board (11x11), the bucket seat, the lambs' hurdle. The lambs are a prop, since they leave.
+- **Wharf:** the net's loose tail of twine, the reeds, the split hide boat, eel traps with spare withies, and the Frisian ship with sleeping traders painted in. The pebbles are a prop, since they get taken.
+- **Hut:** the eye-carved charms and the hearth.
+- **Street:** the forge and bellows, the anvil with the two rings, Hunna's cauldron with its pot of rushes, the lane to the ruins, the hall door.
+- **Ruins:** the columns, the 10x10 mosaic (plain tiles; the numbers live in the text), the brazier, the drain grating.
+- **Church:** the unfinished timber, the well's grey crust, the Easter candle, Hilda's bench. The roofers mentioned in Cuthwine's line aren't shown: they're "on the roof".
+- **Hall:** the drain, the high seat, the arm ring on a stand beside it, the hearth, the hoard, the barred door.
+
+After the art arrives, check that each painting matches these lists. Edwin's new cut-out is the post-baptism, wet version; his Chapter 2 picture isn't used here. The arm ring is painted plain: the carving lives in the text.

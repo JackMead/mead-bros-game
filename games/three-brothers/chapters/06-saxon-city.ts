@@ -74,89 +74,89 @@ export const saxonCity: Chapter = {
       icon: 'wallet',
       look: "Jack's wallet. A coffee card with nine stamps out of ten. A driving licence, brand new: he passed in the autumn, and had just stopped stalling on hills. Fourteen hundred years from the nearest hill start.",
     },
-    eel: {
+    eel: { picture: 'tb6-item-1.png',
       name: 'Eel',
       icon: 'tb6-1',
       look: "An eel, wrapped in a dock leaf. It's dead. Jack keeps checking.",
     },
-    hook: {
+    hook: { picture: 'tb6-item-2.png',
       name: 'Iron hook',
       icon: 'tb6-2',
       look: 'A hook of bent iron, barbed, as long as his finger. No line on it. A hook on its own is just a very small threat.',
     },
-    line: {
+    line: { picture: 'tb6-item-3.png',
       name: 'Lanyard hook',
       icon: 'tb6-3',
       look: "Snell's eel hook, tied to the end of Jack's work lanyard. The bank's logo, on a fishing line. Compliance would have questions.",
     },
-    twine: {
+    twine: { picture: 'tb6-item-4.png',
       name: 'Twine',
       icon: 'tb6-5',
       look: "A long length of tarred twine off the end of Snell's net. Thin, strong, and it smells of eel. Everything here smells of eel.",
     },
-    longline: {
+    longline: { picture: 'tb6-item-5.png',
       name: 'Long fishing line',
       icon: 'tb6-3',
       look: "The iron hook on a good ten feet of tarred twine. A proper fishing line. Jack has never been fishing. He has seen it on television.",
     },
-    sparrow: {
+    sparrow: { picture: 'tb6-item-6.png',
       name: 'Stone sparrow',
       icon: 'tb6-4',
       look: "A sparrow, turned to stone. Every feather, grey and crusted, as if it fell asleep in a dripping cave and kept on sleeping. Jack has seen this before: hats, teddy bears, a kettle. On a school trip, in Knaresborough. Somebody round here knows exactly how a sparrow ends up like this.",
     },
-    pebbles: {
+    pebbles: { picture: 'tb6-item-7.png',
       name: 'River pebbles',
       icon: 'tb6-5',
       look: 'A pocketful of smooth grey pebbles from the Ouse. Round, pleasing, no use. He picked them up because they were there, and now they are in his pocket because he picked them up.',
     },
-    charcoal: {
+    charcoal: { picture: 'tb6-item-8.png',
       name: 'Charcoal',
       icon: 'tb6-6',
       look: "A stick of charcoal from the builders' brazier. Black fingers already. It writes on anything pale.",
     },
-    graver: {
+    graver: { picture: 'tb6-item-9.png',
       name: "Smith's graver",
       icon: 'tb6-7',
       look: "Eadric's old graver: a little hardened steel point in a bone handle, for cutting lines in gold. The tip is sharp enough that Jack holds it the way you hold someone else's baby.",
     },
-    withies: {
+    withies: { picture: 'tb6-item-10.png',
       name: 'Bundle of withies',
       icon: 'tb6-8',
       look: 'Long, whippy willow rods, soaked so they bend without snapping. Snell makes eel traps from them. They are springy and annoyingly long.',
     },
-    rod: {
+    rod: { picture: 'tb6-item-11.png',
       name: 'Drain rod',
       icon: 'tb6-9',
       look: "The withies, bound end to end with twine, with the iron hook on the business end. Week three of the plumbing course: drain rods. He missed week three. He's improvising.",
     },
-    rushes: {
+    rushes: { picture: 'tb6-item-12.png',
       name: 'Rushes',
       icon: 'tb6-10',
       look: 'A handful of rushes from the riverbank. Peeled, the pith inside is white and spongy, like a wick waiting for something to soak up.',
     },
-    fat: {
+    fat: { picture: 'tb6-item-13.png',
       name: 'Pot of mutton fat',
       icon: 'tb6-11',
       look: "A little pot of warm mutton fat from Hunna. It smells exactly like what it is. A vegetarian shouldn't be carrying this. A vegetarian shouldn't have had seconds at Goodmanham, either.",
     },
-    rushlight: {
+    rushlight: { picture: 'tb6-item-14.png',
       name: 'Rushlight',
       icon: 'tb6-12',
       look: "Rushes dipped in mutton fat: a rushlight, the candle of people who can't afford candles. Unlit. Smells of Sunday lunch.",
     },
-    rushlight_lit: {
+    rushlight_lit: { picture: 'tb6-item-15.png',
       name: 'Lit rushlight',
       icon: 'tb6-13',
       look: 'The rushlight, burning: a small, smoky, mutton-scented flame. About as bright as a phone on its lowest setting, and it lasts about as long.',
     },
-    snakestone: {
+    snakestone: { picture: 'tb6-item-16.png',
       name: 'Snakestone',
       icon: 'tb6-14',
       look: "Hilda's snakestone: a stone coiled like a sleeping snake, ribbed, perfect. From the cliffs up the coast, where they fall out of the rock. Older than the cliffs' grandparents. Older than anything with a name.",
     },
   },
   scenes: {
-    gate: {
+    gate: { background: 'york-1.webp',
       name: 'The Roman gate',
       description:
         "The great Roman gate of Eoforwic: grey stone walls, older than anyone's grandfather's grandfather, patched with timber where the stone gave up. Carts, cattle, and a gate-ward with a stick.",
@@ -164,33 +164,33 @@ export const saxonCity: Chapter = {
       stand: { jack: [{ x: 420, y: 440 }] },
       hotspots: [
         { id: 'gate_to_wharf', name: 'Path down to the river', rect: { x: 0, y: 160, w: 90, h: 280 }, exit: 'left', colour: '#9ab0c0', look: 'A muddy path down to the river and the wharf.' },
-        { id: 'lambs', name: 'Lambs', rect: { x: 110, y: 330, w: 150, h: 90 }, if: '!charm_off', colour: '#eeeeee', look: "Ecca's lambs, a dozen of them, milling about and bleating at the walls. Tomorrow they go back up to the Wolds, to eat grass and stand in the rain all summer. Their schedule is clear." },
+        { sprite: 'tb6-prop-2.png', id: 'lambs', name: 'Lambs', rect: { x: 110, y: 330, w: 150, h: 90 }, if: '!charm_off', colour: '#eeeeee', look: "Ecca's lambs, a dozen of them, milling about and bleating at the walls. Tomorrow they go back up to the Wolds, to eat grass and stand in the rain all summer. Their schedule is clear." },
         { id: 'ecca', name: 'Ecca', rect: { x: 230, y: 250, w: 60, h: 160 }, if: '!charm_off', sprite: 'ecca.png', colour: '#7a8a4a', look: "Ecca, the shepherd boy from Goodmanham. He still thinks Jack is an elf. Jack has stopped correcting him; it's the most anyone has ever thought of him." },
         { id: 'tafl', name: 'Gaming board', rect: { x: 300, y: 330, w: 90, h: 50 }, colour: '#a0804a', look: "A wooden gaming board on an upturned barrel: the old game where the king hides in the middle and everyone else tries to trap him. Jack counts the squares out of habit. Eleven by eleven." },
-        { id: 'beorn', name: 'Beorn', rect: { x: 520, y: 240, w: 80, h: 180 }, colour: '#5a4a3a', look: "Beorn, the gate-ward. A stick, a scowl, and a list in his head of everyone in the king's household. Jack is not on it." },
+        { sprite: 'tb6-person-1.png', id: 'beorn', name: 'Beorn', rect: { x: 520, y: 240, w: 80, h: 180 }, colour: '#5a4a3a', look: "Beorn, the gate-ward. A stick, a scowl, and a list in his head of everyone in the king's household. Jack is not on it." },
         { id: 'gate', name: 'The gate', rect: { x: 610, y: 90, w: 200, h: 300 }, colour: '#7a7a80', look: 'The gate into the city, under a Roman arch with half its letters missing. Through it: thatch, smoke, and the noise of a town getting ready for a party.' },
         { id: 'gate_to_street', name: 'Into the city', rect: { x: 870, y: 120, w: 90, h: 300 }, exit: 'right', colour: '#9ab0c0', look: 'Through the gate, into Eoforwic.' },
         { id: 'gate_to_hut', name: 'Track along the walls', rect: { x: 380, y: 400, w: 200, h: 40 }, exit: 'down', colour: '#9ab0c0', look: 'A track along the outside of the walls, towards the marshes and a thin line of smoke.' },
       ],
     },
-    wharf: {
+    wharf: { background: 'york-2.webp',
       name: 'The wharf',
       description:
         "The wharf on the Ouse: timber jetties, a long low boat full of pots from somewhere warmer, nets drying, and an eel man in a very small boat.",
       placeholder: { top: '#7a9aaa', bottom: '#4a5a4a' },
       stand: { jack: [{ x: 300, y: 440 }] },
       hotspots: [
-        { id: 'snell', name: 'Snell', rect: { x: 520, y: 260, w: 80, h: 150 }, colour: '#3a4a3a', look: "Snell, the eel man, standing up to his shins in his own boat, bailing it out with his hands. The boat is winning." },
+        { sprite: 'tb6-person-2.png', id: 'snell', name: 'Snell', rect: { x: 520, y: 260, w: 80, h: 150 }, colour: '#3a4a3a', look: "Snell, the eel man, standing up to his shins in his own boat, bailing it out with his hands. The boat is winning." },
         { id: 'boat', name: 'Leaky boat', rect: { x: 470, y: 360, w: 220, h: 70 }, colour: '#5a3a2a', look: "A little round boat of hide and wicker, with a split in the bottom. Two halves of a wooden scoop are floating away downstream, separately." },
         { id: 'traps', name: 'Eel traps', rect: { x: 720, y: 300, w: 140, h: 110 }, colour: '#8a7a4a', look: "Eel traps of woven willow, stacked on the jetty, and a bundle of spare withies soaking beside them." },
         { id: 'net', name: 'Fishing net', rect: { x: 60, y: 120, w: 200, h: 180 }, colour: '#6a6a5a', look: 'A net hung up to dry, frayed at one corner, with a long tail of loose twine. Jack, against his will, counts the squares. They stretch. Every time he gets to twelve, the wind moves the net and they become thirteen.' },
         { id: 'reeds', name: 'Reeds', rect: { x: 280, y: 280, w: 140, h: 130 }, colour: '#6a8a4a', look: 'Reeds and rushes along the bank, tall and brown at the tips.' },
-        { id: 'pebbles', name: 'Pebbles', rect: { x: 120, y: 400, w: 120, h: 40 }, if: '!got_pebbles', colour: '#9a9a90', look: 'Smooth grey pebbles at the water\'s edge.' },
+        { sprite: 'tb6-prop-1.png', id: 'pebbles', name: 'Pebbles', rect: { x: 120, y: 400, w: 120, h: 40 }, if: '!got_pebbles', colour: '#9a9a90', look: 'Smooth grey pebbles at the water\'s edge.' },
         { id: 'trader', name: 'Trading boat', rect: { x: 640, y: 150, w: 300, h: 130 }, colour: '#7a5a3a', look: "A long low trading boat from Frisia, piled with pots, whetstones and wine. Its crew are asleep on the cargo. They have the look of men who sold everything yesterday and drank the profit." },
         { id: 'wharf_to_gate', name: 'Back up to the gate', rect: { x: 870, y: 260, w: 90, h: 170 }, exit: 'right', colour: '#9ab0c0', look: 'Back up the path to the gate.' },
       ],
     },
-    hut: {
+    hut: { background: 'york-3.webp',
       name: "Gytha's hut",
       description:
         "A hut on the edge of the Foss marshes, outside the walls, with smoke leaking out of every gap. Bunches of herbs, little bone charms, and a black cat on the doorstep.",
@@ -204,7 +204,7 @@ export const saxonCity: Chapter = {
         { id: 'fire', name: 'Cooking fire', rect: { x: 640, y: 380, w: 120, h: 60 }, colour: '#c0502a', look: "Gytha's cooking fire, and a pot on it that smells of nettles and something Jack decides not to ask about." },
       ],
     },
-    street: {
+    street: { background: 'york-4.webp',
       name: 'The street of workshops',
       description:
         'A street of workshops inside the walls, running between Roman ruins: a smithy, a cook at a cauldron, and at the end, the timber hall where the king stays when he is in Eoforwic, with a big man in front of it.',
@@ -212,7 +212,7 @@ export const saxonCity: Chapter = {
       stand: { jack: [{ x: 420, y: 440 }] },
       hotspots: [
         { id: 'street_to_gate', name: 'Back to the gate', rect: { x: 0, y: 140, w: 90, h: 300 }, exit: 'left', colour: '#9ab0c0', look: 'Back out through the gate.' },
-        { id: 'eadric', name: 'Eadric', rect: { x: 200, y: 250, w: 80, h: 170 }, colour: '#4a3a2a', look: "Eadric the smith: arms like hams, eyebrows singed off, swearing quietly at something very small on his anvil." },
+        { sprite: 'tb6-person-3.png', id: 'eadric', name: 'Eadric', rect: { x: 200, y: 250, w: 80, h: 170 }, colour: '#4a3a2a', look: "Eadric the smith: arms like hams, eyebrows singed off, swearing quietly at something very small on his anvil." },
         { id: 'forge', name: 'Forge', rect: { x: 100, y: 230, w: 100, h: 130 }, colour: '#c0502a', look: "The forge, glowing orange. On the bench beside it, a roll of leather holding Eadric's tools: punches, files, and gravers for cutting patterns into gold." },
         { id: 'anvil_work', name: "Eadric's work", rect: { x: 290, y: 330, w: 80, h: 40 }, colour: '#e8c040', look: "On the anvil: a gold ring and a silver one, for the queen's Easter gift to the king. One is meant to sit inside the other. It won't. Eadric has been trying since dawn." },
         { id: 'hunna', name: 'Hunna', rect: { x: 480, y: 240, w: 80, h: 180 }, sprite: 'cook.png', colour: '#7a3a2a', look: "Hunna, the king's cook, from Goodmanham, stirring a cauldron of mutton fat for the Easter feast and for rushlights. She waved at Jack. She is the first person in Eoforwic to recognise him." },
@@ -222,7 +222,7 @@ export const saxonCity: Chapter = {
         { id: 'street_to_ruins', name: 'Up to the ruins', rect: { x: 600, y: 80, w: 130, h: 120 }, exit: 'up', colour: '#9ab0c0', look: 'An alley up to the ruins of the old Roman headquarters, where the church is going up.' },
       ],
     },
-    ruins: {
+    ruins: { background: 'york-5.webp',
       name: 'The Roman ruins',
       description:
         "The ruins of the Roman headquarters: broken columns, a courtyard of weeds, a floor of little tiles, and the builders' rubbish from the church next door.",
@@ -237,7 +237,7 @@ export const saxonCity: Chapter = {
         { id: 'ruins_to_church', name: 'To the church', rect: { x: 870, y: 120, w: 90, h: 300 }, exit: 'right', colour: '#9ab0c0', look: 'Through a gap in the old wall, to the new wooden church.' },
       ],
     },
-    church: {
+    church: { background: 'york-6.webp',
       name: 'The wooden church',
       description:
         "The little wooden church of St Peter, built in a hurry inside the old Roman courtyard for the king's baptism, round a holy well, with a builder who has stopped sleeping.",
@@ -245,16 +245,16 @@ export const saxonCity: Chapter = {
       stand: { jack: [{ x: 200, y: 440 }] },
       hotspots: [
         { id: 'church_to_ruins', name: 'Back to the ruins', rect: { x: 0, y: 140, w: 90, h: 300 }, exit: 'left', colour: '#9ab0c0', look: 'Back out to the Roman ruins.' },
-        { id: 'cuthwine', name: 'Cuthwine', rect: { x: 120, y: 250, w: 70, h: 170 }, colour: '#6a5030', look: "Cuthwine, the master builder, with a deadline of tomorrow morning, a roof that isn't on, and a bishop asking if it will be." },
+        { sprite: 'tb6-person-4.png', id: 'cuthwine', name: 'Cuthwine', rect: { x: 120, y: 250, w: 70, h: 170 }, colour: '#6a5030', look: "Cuthwine, the master builder, with a deadline of tomorrow morning, a roof that isn't on, and a bishop asking if it will be." },
         { id: 'well', name: 'Holy well', rect: { x: 380, y: 340, w: 160, h: 80 }, colour: '#4a6a8a', look: "The holy well, ringed with new-cut stone: at Easter the king goes down into it. The water is very clear and very cold, and the stone round the rim has a grey crust on it, like the inside of an old kettle." },
         { id: 'paulinus', name: 'Paulinus', rect: { x: 440, y: 220, w: 70, h: 180 }, sprite: 'paulinus.png', colour: '#2a2a3a', look: "Paulinus, tall and thin, rehearsing tomorrow's words under his breath. He has been eyeing Jack since Goodmanham the way a fisherman eyes the one that got away." },
         { id: 'candle', name: 'Easter candle', rect: { x: 580, y: 150, w: 40, h: 160 }, colour: '#f0e8c0', look: 'A huge wax candle for the Easter vigil, as tall as a boy, the most expensive thing in Eoforwic after the king. Nobody is going to lend it to anyone.' },
-        { id: 'hilda', name: 'Hilda', rect: { x: 720, y: 280, w: 60, h: 140 }, colour: '#6a4a6a', look: "Hilda, the king's great-niece, about thirteen, to be baptised tomorrow with the king. She is sitting on the step with a lap full of stones, sorting them, extremely seriously." },
+        { sprite: 'tb6-person-5.png', id: 'hilda', name: 'Hilda', rect: { x: 720, y: 280, w: 60, h: 140 }, colour: '#6a4a6a', look: "Hilda, the king's great-niece, about thirteen, to be baptised tomorrow with the king. She is sitting on the step with a lap full of stones, sorting them, extremely seriously." },
         { id: 'gytha_church', name: 'Gytha', rect: { x: 600, y: 250, w: 80, h: 170 }, if: 'gytha_knows', sprite: 'gytha.png', colour: '#3a2a4a', look: 'Gytha, at the back of the church, with her black cat. She is looking at Jack the way you look at a wasp in a jam jar.' },
-        { id: 'edwin', name: 'King Edwin', rect: { x: 800, y: 230, w: 80, h: 190 }, if: 'gytha_knows', sprite: 'edwin.png', colour: '#8a6a2a', look: "King Edwin, baptised and dripping, wrapped in a white robe, with his great gold arm ring back on his arm. He looks happier than he did at Goodmanham. He looks at the ring a lot." },
+        { id: 'edwin', name: 'King Edwin', rect: { x: 800, y: 230, w: 80, h: 190 }, if: 'gytha_knows', sprite: 'tb6-person-6.png', colour: '#8a6a2a', look: "King Edwin, baptised and dripping, wrapped in a white robe, with his great gold arm ring back on his arm. He looks happier than he did at Goodmanham. He looks at the ring a lot." },
       ],
     },
-    hall: {
+    hall: { background: 'york-7.webp',
       name: "The king's hall",
       description:
         "Inside the king's hall, empty and dark: a high seat, a cold hearth, and at the back, the king's hoard. Through the door, Wulf can be heard, guarding it.",

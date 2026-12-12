@@ -71,3 +71,9 @@ When the player first learns of each need, and the earliest the answer can be ta
 | 14 The pitch | Same | Snakestone to Gytha |
 
 Every puzzle is on the only path to the ending. Picture check: not possible until the art exists; do it scene by scene when it lands.
+
+## Changes after AI round 4 (2026-12-12)
+
+- **The encoding is now the player's job.** Charcoal on the mosaic (needs `sieved`'s usual gates) leaves the 25 primes up to 97 on screen, and Jack gives one worked example: J (10th letter) comes out as 29 (10th prime). Looking at the mosaic afterwards repeats both. Graver on the arm ring (needs `charm_off sieved`) opens the number pad: answer 97 · 47 · 61 · 31 (Y, O, R, K = 25th, 15th, 18th, 11th primes), max 99. A wrong answer says how many are right and in place. Retry any time. The right answer plays the old carving lines and sets `ring_marked`. Where any table above says the cutscene does the encoding, this replaces it.
+- **Twine:** the net gives it on first tap now (no longer needs `seen_glint`). Solver: still no dead ends.
+- **Small fixes:** a transition line into Easter morning; Edwin has 3 conversation options; Hilda's "tomorrow" line and the Easter-eve options/eel reply no longer go stale after the jump; bespoke replies for both hooks on the net and traps; 3 lines that named the next step softened.

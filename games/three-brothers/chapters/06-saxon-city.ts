@@ -302,6 +302,7 @@ export const saxonCity: Chapter = {
       if: 'ring_marked !gytha_knows',
       do: ['set:gytha_knows', 'goto:church'],
       say: [
+        'Jack sits down on the church step to think, with the cat watching him from the wall. The next thing he knows, the bells are going.',
         'Easter morning. The roof is on. Cuthwine is asleep standing up.',
         "The whole household crowds into the little wooden church. Paulinus raises his hands, and King Edwin steps down into the holy well, in a white shift and his great gold arm ring.",
         'The water closes over his head. Everyone holds their breath. Jack, an atheist, also holds his breath, just in case.',
@@ -470,8 +471,12 @@ export const saxonCity: Chapter = {
     { on: 'boat', say: ['Me: Hide and wicker, with a split in the bottom. A Roman would be appalled. A plumber would be appalled. I\'m a bit of both.'] },
     { on: 'traps', if: 'york_matters drain_seen !got_withies', do: ['set:got_withies', 'give:withies'], say: ['Jack eases a bundle of spare withies out of the soak.', "Snell: Take 'em, friend! I've hundreds!", "Me: Long and bendy. Snell won't miss a few."] },
     { on: 'traps', say: ["Me: Eel traps. Woven willow, rather well made. The eels go in and can't work out how to get out. Jack has a pension like that."] },
+    { on: 'net', item: 'hook', say: ["Me: Hook Snell's net and Snell hooks me. He's got the arms for it."] },
+    { on: 'net', item: 'line', say: ["Me: Snag the net with my lanyard? Then it's the bank's net, technically, and they'll want a cut."] },
+    { on: 'traps', item: 'hook', say: ["Me: Fish an eel out of somebody else's trap with a hook. That's not fishing, that's shoplifting with extra steps."] },
+    { on: 'traps', item: 'line', say: ["Me: Fish an eel out of somebody else's trap with a hook. That's not fishing, that's shoplifting with extra steps."] },
     { on: 'net', item: 'charcoal', say: ["Me: The squares keep changing size. I need numbers that stay where I put them."] },
-    { on: 'net', if: 'seen_glint !got_twine', do: ['set:got_twine', 'give:twine'], say: ['Jack unpicks the loose tail of twine from the frayed corner and winds it round his hand. Yards of it.', 'Snell: Oi! ...Oh, go on. It was coming off anyway.'] },
+    { on: 'net', if: '!got_twine', do: ['set:got_twine', 'give:twine'], say: ['Jack unpicks the loose tail of twine from the frayed corner and winds it round his hand. Yards of it.', 'Snell: Oi! ...Oh, go on. It was coming off anyway.'] },
     { on: 'net', say: ["Me: I'm not counting the squares again. Thirteen. Twelve. It moves."] },
     { on: 'reeds', if: 'drain_clear !got_rushes', do: ['set:got_rushes', 'give:rushes'], say: ['Jack pulls a handful of rushes and peels one. The pith inside is white and spongy.', "Me: Spongy. Soaks things up, I bet."] },
     { on: 'reeds', say: ['Me: Reeds. Tall, brown, rustly. Very important to a duck, I expect.'] },
@@ -717,6 +722,7 @@ export const saxonCity: Chapter = {
       choices: [
         {
           label: 'Big day tomorrow.',
+          if: '!gytha_knows',
           say: ["Paulinus: The king, his household, half of Deira, in the water. You too, my son?", "Me: I'll be at the back. Nobody'll notice.", "Paulinus: God notices the one at the back.", "Me: Could He have a word with Beorn?"],
           then: 'again',
         },
@@ -737,6 +743,7 @@ export const saxonCity: Chapter = {
       ],
     },
     { on: 'paulinus', item: 'sparrow', say: ['Paulinus: A stone bird from the holy well! A sign!', "Me: It's a sign of something. I'm not sure it's yours."] },
+    { on: 'paulinus', item: 'eel', if: 'gytha_knows', say: ['Paulinus: Lent is over, my son. Eat your eel. Or your snake. I can never tell with eels.'] },
     { on: 'paulinus', item: 'eel', say: ['Paulinus: It is still Lent until tomorrow, my son. That is a fish. Or a snake. I can never tell with eels.'] },
     {
       on: 'cuthwine',
@@ -767,7 +774,7 @@ export const saxonCity: Chapter = {
         'She presses the snakestone into his hand: a perfect coil of ribbed stone, from the cliffs up the coast.',
       ],
     },
-    { on: 'hilda', item: 'sparrow', say: ['Hilda: A stone bird! Can I have it? I\'ll swap you any stone you like!', "Me: Not yet. I might need to show it to someone. Ask me again tomorrow."] },
+    { on: 'hilda', item: 'sparrow', say: ['Hilda: A stone bird! Can I have it? I\'ll swap you any stone you like!', "Me: Not yet. It might be evidence."] },
     { on: 'hilda', item: 'pebbles', say: ["Hilda looks at the pebbles, politely, the way you look at a drawing by a smaller child.", "Hilda: They're very round."] },
     { on: 'hilda', item: 'eel', say: ['Hilda: Eels are snakes that haven\'t been turned to stone yet. You should take it to Whitby.', "Me: I'll add it to the list."] },
     {
@@ -785,6 +792,7 @@ export const saxonCity: Chapter = {
         },
         {
           label: 'Nervous about tomorrow?',
+          if: '!gytha_knows',
           say: ["Hilda: The water's freezing. Paulinus says that's the point.", "Me: My little brother would hate it. His hands are always cold.", 'Hilda: Is he an elf too?'],
           then: 'again',
         },
@@ -799,7 +807,28 @@ export const saxonCity: Chapter = {
     },
     { on: 'gytha_church', item: 'sparrow', say: ['Gytha: Too late for that now, Jack Mead.'] },
     { on: 'gytha_church', say: ["Gytha: Say your goodbyes. Where would you like to be no trouble, Jack Mead? Not that you get a say.", "Me: Don't I?"] },
-    { on: 'edwin', say: ["Edwin: Stranger! Your God is a cold one.", "Me: He's not my God, sire.", 'Edwin: Then whose is he?', "Me: Mum's."] },
+    {
+      on: 'edwin',
+      say: ['Edwin: Stranger! Your God is a cold one.'],
+      choices: [
+        {
+          label: "He's not my God, sire.",
+          say: ['Edwin: Then whose is he?', "Me: Mum's."],
+          then: 'again',
+        },
+        {
+          label: 'How was the water?',
+          say: ['Edwin: Like being born again. Which I gather is the idea.', 'Me: Was it freezing?', 'Edwin: A king does not say freezing. A king says bracing.'],
+          then: 'again',
+        },
+        {
+          label: 'Any advice for a stag do?',
+          say: ["Me: My little brother's getting married. I'm meant to be organising his last night of freedom. I haven't.", 'Edwin: Take him hunting. Feast for three days. Burn a hall down, if it is a good one.', "Me: I was thinking Leeds."],
+          then: 'again',
+        },
+        goodbye,
+      ],
+    },
 
     // ---- The hall
     { on: 'hall_drain', do: ['goto:ruins'], say: ['Jack lowers himself back into the drain and crawls back, under the wall, under the street, and up into the ruins.'] },
@@ -827,8 +856,8 @@ export const saxonCity: Chapter = {
         ],
       },
     },
-    { on: 'armring', item: 'graver', if: '!charm_off', say: ["Jack raises the graver and stops. The charm is warm against his chest.", "Me: She'd see every scratch. Not with this on."] },
-    { on: 'armring', item: 'graver', if: '!sieved', say: ["Me: And write what? 'Jack was here'? I want it exact, and I want it in numbers she can't read. Every prime up to a hundred, worked out properly first."] },
+    { on: 'armring', item: 'graver', if: '!charm_off', say: ["Jack raises the graver and stops. The charm is warm against his chest.", "Me: Funny. I feel watched."] },
+    { on: 'armring', item: 'graver', if: '!sieved', say: ["Me: And write what? 'Jack was here'? I want it exact, and I want it in numbers she can't read. Worked out, not guessed."] },
     { on: 'hoard', item: 'graver', say: ["Me: Which one, though? Most of this gets handed out tomorrow, swapped by midsummer and melted down by Christmas. I need one that's going to stay put for a very long time."] },
     { on: 'armring', if: 'ring_marked', say: ['Me: Done. Don\'t touch it. Don\'t look at it. Walk away from the gold.'] },
     { on: 'armring', say: ["Me: The king's own. Not for giving away, then."] },
@@ -888,7 +917,7 @@ export const saxonCity: Chapter = {
     { on: '*', item: 'fat', say: ['Me: A pot of warm mutton fat. I\'m not putting it on anything. I\'m barely holding it.'] },
     { on: '*', item: 'rushlight', say: ["Me: An unlit rushlight. It's a candle that smells of Sunday lunch, and it needs lighting."] },
     { on: '*', item: 'rushlight_lit', say: ['The rushlight flickers. A smell of roast lamb drifts across. Somewhere, a dog lifts its head.'] },
-    { on: '*', item: 'snakestone', say: ["Me: A stone snake. From before anybody. That's where I want to go. I just need someone to send me."] },
+    { on: '*', item: 'snakestone', say: ["Me: A stone snake. From before anybody. That's where I want to go."] },
   ],
   puzzles: [
     { id: 'p1', label: 'Puzzle 1', solved: 'in_city' },

@@ -44,3 +44,18 @@ Both finished (238 and 222 commands). Difficulty 2.5 and 3; humour 8 and 7. Both
 - Two charm decoys (the Frisian boat, the cat) with refusals.
 - One cutscene line nods at Hilda's stones before the pitch.
 - The Comedy Editor's rewrites, mostly as given; vegetarian lines cut to three; continuity and stale descriptions fixed.
+
+## Round 5 (2026-12-12): Overthinker, Newcomer
+
+**Overthinker:** finished, 230 commands. Difficulty 2.5, humour 8. Pad answered first time, 0 wrong tries: Jack's "how you spell YORK on a ring" stated the target, and the list plus the J = 29 example made the rule easy. Flagged: Snell's bottle refusal ("Nothing you've got") and the coin refusal to Eadric ("sentimental value") read as permanent; the charm decoy had no payoff, since Gytha still turns up at church; why the snakestone pitch is a win for Jack was unclear; the board and net counting looked like number clues (accepted, they're jokes); Cuthwine's sparrow reply sounds generic. Ending lands; Jack clearly gets the credit.
+
+**Newcomer:** didn't finish, command cap at 10 of 14 (stopped at the charm, about to try the lambs). Difficulty 3.5, humour 8. Main finding: no stated goal until showing the sparrow to Gytha, about 120 commands in, and that came from a hunch. Also: Jack names the hook to Snell himself; Hunna's dipping rushes can't be taken (wasted a trip); a lot of walking; exact item names in the text player.
+
+**Changes after:**
+- "how you spell YORK on a ring" became "how you'd spell anything". The word now comes from the York realisation.
+- Snell's and Eadric's refusals now read as "not yet".
+- The sparrow's description says someone round here knows how a sparrow ends up stone, pointing at Gytha.
+- Gytha now opens the church scene by saying the lamb decoy fooled her, so she came to see for herself.
+- 1 ending line gives Jack's real motive: the source of the well.
+
+Not changed: Hunna's rushes, the walking, and Cuthwine's generic reply.

@@ -77,3 +77,11 @@ Every puzzle is on the only path to the ending. Picture check: not possible unti
 - **The encoding is now the player's job.** Charcoal on the mosaic (needs `sieved`'s usual gates) leaves the 25 primes up to 97 on screen, and Jack gives one worked example: J (10th letter) comes out as 29 (10th prime). Looking at the mosaic afterwards repeats both. Graver on the arm ring (needs `charm_off sieved`) opens the number pad: answer 97 · 47 · 61 · 31 (Y, O, R, K = 25th, 15th, 18th, 11th primes), max 99. A wrong answer says how many are right and in place. Retry any time. The right answer plays the old carving lines and sets `ring_marked`. Where any table above says the cutscene does the encoding, this replaces it.
 - **Twine:** still gated on `seen_glint` (need map rule), but the net's earlier reply now mentions the loose tail of twine, so players remember it when the need arrives.
 - **Small fixes:** a transition line into Easter morning; Edwin has 3 conversation options; Hilda's "tomorrow" line and the Easter-eve options/eel reply no longer go stale after the jump; bespoke replies for both hooks on the net and traps; 3 lines that named the next step softened.
+
+## Change after AI round 6 (2026-12-12): the rule is now deduced
+
+The sieve stays a cutscene and still prints the 25 primes. Turning the sieve itself into a puzzle would make it arithmetic (crossing out multiples), which breaks Rob's "logical, not a number puzzle" rule. Instead, the cipher rule is no longer stated:
+- Jack now only says "Twenty-nine. That's me, that is. And one short of an alphabet, but nobody ever needed a Z."
+- The player has to see that 29 is 10th on the list and J is the 10th letter, and that 25 primes cover A to Y.
+- Looking at the mosaic repeats the list and both hints.
+- The pad's 4 boxes and its "{n} right" feedback let the player test a theory.

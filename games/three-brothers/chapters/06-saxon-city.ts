@@ -656,7 +656,7 @@ export const saxonCity: Chapter = {
       if: 'sieved',
       say: [
         'Jack: My charcoal crosses, and twenty-five left standing: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.',
-        'Jack: And J comes out as 29. Remember that.',
+        'Jack: Twenty-nine\'s still me. Still one short of an alphabet.',
       ],
     },
     {
@@ -669,7 +669,7 @@ export const saxonCity: Chapter = {
         "Me: The sieve of Eratosthenes. Two thousand years old and nobody's improved on it. The bank has tried.",
         'What is left, not crossed out, is every prime up to a hundred. Jack counts along them.',
         'Jack: Twenty-five left standing: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.',
-        'Jack: Sign my own name the old way and J comes out as 29. So that\'s how you\'d spell anything.',
+        'Jack: Twenty-nine. That\'s me, that is. And one short of an alphabet, but nobody ever needed a Z.',
         "Me: And a signature. Who else would sign with two cats?",
         'He rubs the charcoal out with his sleeve. A builder walking past sees a man scrubbing a Roman floor on his knees, decides he is a monk, and leaves him to it.',
       ],

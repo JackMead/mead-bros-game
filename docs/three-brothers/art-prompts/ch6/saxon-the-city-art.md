@@ -46,7 +46,7 @@ A small scatter of smooth grey river pebbles lying on a patch of wet mud, seen f
 ### 8. `tb6-prop-2.png`
 Four woolly spring lambs huddled together in a little group, standing, one looking straight at the viewer.
 
-## Item icons (16, square)
+## Item icons (22, square)
 
 ### 9. `tb6-item-1.png`
 A dead eel, long and limp, slightly glossy.
@@ -96,25 +96,43 @@ The same fat-coated rush, burning at one end with a small, smoky orange flame.
 ### 24. `tb6-item-16.png`
 A coiled, ribbed fossil ammonite, grey-brown, perfect.
 
+### 25. `tb6-item-17.png`
+A modern office ID card on a blue lanyard: a small photo of a man, a blank logo, and a gold chip.
+
+### 26. `tb6-item-18.png`
+A British two-pound coin: a silver-coloured centre inside a gold-coloured outer ring, with the queen's head.
+
+### 27. `tb6-item-19.png`
+An empty, slightly battered modern reusable water bottle with a screw cap.
+
+### 28. `tb6-item-20.png`
+A small Anglo-Saxon charm carved from bone, with a single staring eye carved into it, on a leather cord.
+
+### 29. `tb6-item-21.png`
+A slightly creased printed photo of a smiling couple on a sofa with two cats.
+
+### 30. `tb6-item-22.png`
+A worn brown leather wallet, bulging with receipts and a coffee loyalty card poking out.
+
 ## Backgrounds (7)
 
-### 25. `york-1.webp`
+### 31. `york-1.webp`
 Outside the walls of Saxon York. **Far left:** a muddy path dropping down out of frame towards a river. **Left:** a patch of grass with a low wattle hurdle fence (empty). **Centre-left, on the ground:** a square wooden gaming board with a grid of eleven by eleven holes and a few wooden pegs, with an upturned bucket beside it as a seat. **Centre-right, large:** a massive old Roman stone gateway set in a wall of patched Roman stone and Saxon timber, with a heavy wooden gate standing just ajar under the arch. **Far right:** the wall continuing, with the edge of a street and thatched roofs visible beyond a gap. **Bottom centre:** a narrow muddy track leading down off the bottom edge of the picture, towards a hut out of sight. Mud and grass along the bottom.
 
-### 26. `york-2.webp`
+### 32. `york-2.webp`
 A muddy river wharf on the Ouse. **Upper left:** a big fishing net hung on poles to dry, one corner fraying into a long loose tail of twine. **Centre-left:** tall brown reed beds at the water's edge. **Bottom left:** bare wet mud. **Centre, low:** a small boat made of hide stretched over wicker, moored at a short wooden jetty, sitting low in the water with a split in its bottom. **Right:** a stack of woven willow eel traps soaking at the water's edge, with a loose bundle of spare willow withies beside them. **Upper right:** a fat wooden Frisian trading ship moored at the bank, its deck piled with bales and barrels, with two small sailors asleep on the cargo (painted small, as part of the scene). **Far right:** the path back up towards the town gate. Mud and planks along the bottom.
 
-### 27. `york-3.webp`
+### 33. `york-3.webp`
 Inside a witch's hut: low, round, smoky, wattle-and-daub walls. **Top centre:** the low doorway at the back, bright daylight outside, with a couple of earth steps leading up to it. **Left:** clutter: clay pots, a small loom, bundles of drying herbs, a few small animal skulls on a shelf. **Right, on the wall:** dozens of little bone charms hanging on strings, every one carved with the same staring eye. **Centre-right, low:** a small hearth fire glowing in a ring of stones. Packed earth floor along the bottom.
 
-### 28. `york-4.webp`
+### 34. `york-4.webp`
 The main street inside Saxon York. **Far left:** the way back to the gate. **Left:** an open-fronted smithy with a glowing forge and big leather bellows. **Centre-left, low:** an anvil with a tiny piece of work on it: a small gold ring and a small silver ring that clearly don't fit together. **Centre, low:** a big iron cauldron of melted fat over a fire, with a clay pot of peeled rushes standing beside it. **Upper centre-right:** a narrow lane leading up and away between timber buildings, towards broken Roman stonework in the distance. **Right:** the front of a tall timber king's hall with a great carved double door, shut. Trampled mud along the bottom.
 
-### 29. `york-5.webp`
+### 35. `york-5.webp`
 Old Roman ruins inside York, overgrown and quiet. **Far left:** the way back to the street. **Left:** tall broken Roman columns, some standing, some fallen. **Centre, low:** a square of old Roman mosaic floor, swept clean, laid out as a neat grid of ten rows of ten plain square tiles (no letters or numbers). **Centre-right:** an iron brazier full of glowing charcoal. **Right, low:** a dark stone drain opening in the ground with an iron grating, sloping away underground. **Far right:** a path leading towards a new wooden church. Rubble and grass along the bottom.
 
-### 30. `york-6.webp`
+### 36. `york-6.webp`
 Inside a brand-new small wooden church, still being finished: raw timber walls, fresh sawdust, a ladder, a few roof beams still open to the sky. **Far left:** the door out. **Left:** a builder's trestle with saws and mallets. **Centre, low:** a holy well ringed with new-cut stone, the rim crusted grey like the inside of an old kettle. **Centre-right:** a tall Easter candle on a wooden stand, unlit. **Right:** a low bench, empty. Plank and sawdust floor along the bottom.
 
-### 31. `york-7.webp`
+### 37. `york-7.webp`
 Inside the king's great timber hall at York, warm and firelit. **Bottom left:** a square drain opening in the floor with an iron grating. **Centre:** a carved high seat on a low dais. **Just left of the high seat:** a carved wooden stand holding a single great gold arm ring, plain and gleaming. **Centre, low:** a long open hearth. **Right:** the king's hoard: open wooden chests heaped with gold arm rings, brooches and cups. **Far right:** the great double door, shut and barred from the inside. Rushes on the floor along the bottom.

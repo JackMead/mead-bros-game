@@ -44,32 +44,32 @@ export const saxonCity: Chapter = {
     "Tap a thing to use it, or a person to talk to them. Hold (or right-click) to look, or tap an item twice to look at it. Tap an item, then a thing, to use them together; tap an item, then another item, to put them together. Tap Jack's portrait to hear what he's thinking.",
   ],
   items: {
-    pass: {
+    pass: { picture: 'tb6-item-17.png',
       name: 'Work pass',
       icon: 'card-blue',
       look: "Jack's pass for the bank, on a lanyard. A photo of him from the year he tried a fringe, a logo, a chip. It opens four sets of glass barriers in London, and none of them has ever cared who he is.",
     },
-    coin: {
+    coin: { picture: 'tb6-item-18.png',
       name: 'Two-pound coin',
       icon: 'coin',
       look: "A two-pound coin, heavy for its size, with a Latin motto round the rim, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
     },
-    bottle: {
+    bottle: { picture: 'tb6-item-19.png',
       name: 'Water bottle (empty)',
       icon: 'bottle-empty',
       look: "Jack's water bottle. Empty. He's been told the river is fine to drink from. He has seen the river.",
     },
-    charm: {
+    charm: { picture: 'tb6-item-20.png',
       name: 'Bone charm',
       icon: 'charm',
       look: "The little bone charm Gytha gave him at Goodmanham, on a thong round his neck. A carved eye, worn smooth. It's always slightly warm. 'Keep it close,' she said. He has, out of politeness.",
     },
-    photo: {
+    photo: { picture: 'tb6-item-21.png',
       name: 'Photo',
       icon: 'photo',
       look: 'His wife, on the sofa at home in Oxford, with Pan and Merlin on her lap, both looking at the camera as if it owes them money.',
     },
-    wallet: {
+    wallet: { picture: 'tb6-item-22.png',
       name: 'Battered wallet',
       icon: 'wallet',
       look: "Jack's wallet. A coffee card with nine stamps out of ten. A driving licence, brand new: he passed in the autumn, and had just stopped stalling on hills. Fourteen hundred years from the nearest hill start.",

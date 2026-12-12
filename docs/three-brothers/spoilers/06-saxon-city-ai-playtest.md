@@ -59,3 +59,18 @@ Both finished (238 and 222 commands). Difficulty 2.5 and 3; humour 8 and 7. Both
 - 1 ending line gives Jack's real motive: the source of the well.
 
 Not changed: Hunna's rushes, the walking, and Cuthwine's generic reply.
+
+## Round 6 (2026-12-12): Veteran, Button-Masher
+
+**Veteran:** finished, 250 commands. Difficulty 3, humour 8. Pad answered first time: the rule was guessable from the Chapter 4 recap plus a 10x10 floor, and the word came from "here is where we meet" plus Gytha's York line. Called the sieve and cipher "entirely stated, an animation". Rated the charm-on-lamb and rushlight chains as genuinely Hard; the rest Medium. Too-easy flags: Beorn's "a token, a mark"; Snell's "If I had one of them"; the withies' "problem or the whole point"; the coin's description naming both metals; the last puzzle being one item and one person. Stale: Eadric's graver and problem options after the swap; the well's "tomorrow" after the jump; the jump read as un-narrated (this was the build before the transition line). Ending: half-clear why it's a win.
+
+**Button-Masher:** 1 of 14 in 90 commands. Nothing yielded to mashing beyond the opener. Flagged the net's "again" on first use and the generic charm refusal on the boat and Hilda.
+
+**Changes after:**
+- Withies and coin descriptions trimmed.
+- 6 refusals added on Gytha in the church, so the snakestone is a choice.
+- Eadric's two options are hidden once Jack has the graver.
+- The well's look no longer says "tomorrow". The net's "again" is gone.
+- The ending adds "If that's where the well starts, that's where all of this starts", plus a callback to the ring being dug up one day.
+
+Not changed: Snell's "If I had one of them", Beorn's line, the sieve still being a cutscene, and the charm's generic refusal.

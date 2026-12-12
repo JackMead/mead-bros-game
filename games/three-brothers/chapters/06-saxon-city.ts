@@ -52,7 +52,7 @@ export const saxonCity: Chapter = {
     coin: {
       name: 'Two-pound coin',
       icon: 'coin',
-      look: "A two-pound coin, gold-coloured round the edge, silver-coloured in the middle, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
+      look: "A two-pound coin, the queen on one side and a Latin motto round the rim, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
     },
     bottle: {
       name: 'Water bottle (empty)',
@@ -122,7 +122,7 @@ export const saxonCity: Chapter = {
     withies: {
       name: 'Bundle of withies',
       icon: 'tb6-8',
-      look: 'Long, whippy willow rods, soaked so they bend without snapping. Snell makes eel traps from them. They are springy and annoyingly long, which is either a problem or the whole point.',
+      look: 'Long, whippy willow rods, soaked so they bend without snapping. Snell makes eel traps from them. They are springy and annoyingly long.',
     },
     rod: {
       name: 'Drain rod',
@@ -246,7 +246,7 @@ export const saxonCity: Chapter = {
       hotspots: [
         { id: 'church_to_ruins', name: 'Back to the ruins', rect: { x: 0, y: 140, w: 90, h: 300 }, exit: 'left', colour: '#9ab0c0', look: 'Back out to the Roman ruins.' },
         { id: 'cuthwine', name: 'Cuthwine', rect: { x: 120, y: 250, w: 70, h: 170 }, colour: '#6a5030', look: "Cuthwine, the master builder, with a deadline of tomorrow morning, a roof that isn't on, and a bishop asking if it will be." },
-        { id: 'well', name: 'Holy well', rect: { x: 380, y: 340, w: 160, h: 80 }, colour: '#4a6a8a', look: "The holy well, ringed with new-cut stone: tomorrow the king goes down into it. The water is very clear and very cold, and the stone round the rim has a grey crust on it, like the inside of an old kettle." },
+        { id: 'well', name: 'Holy well', rect: { x: 380, y: 340, w: 160, h: 80 }, colour: '#4a6a8a', look: "The holy well, ringed with new-cut stone: at Easter the king goes down into it. The water is very clear and very cold, and the stone round the rim has a grey crust on it, like the inside of an old kettle." },
         { id: 'paulinus', name: 'Paulinus', rect: { x: 440, y: 220, w: 70, h: 180 }, sprite: 'paulinus.png', colour: '#2a2a3a', look: "Paulinus, tall and thin, rehearsing tomorrow's words under his breath. He has been eyeing Jack since Goodmanham the way a fisherman eyes the one that got away." },
         { id: 'candle', name: 'Easter candle', rect: { x: 580, y: 150, w: 40, h: 160 }, colour: '#f0e8c0', look: 'A huge wax candle for the Easter vigil, as tall as a boy, the most expensive thing in Eoforwic after the king. Nobody is going to lend it to anyone.' },
         { id: 'hilda', name: 'Hilda', rect: { x: 720, y: 280, w: 60, h: 140 }, colour: '#6a4a6a', look: "Hilda, the king's great-niece, about thirteen, to be baptised tomorrow with the king. She is sitting on the step with a lap full of stones, sorting them, extremely seriously." },
@@ -478,7 +478,7 @@ export const saxonCity: Chapter = {
     { on: 'traps', item: 'line', say: ["Me: Fish an eel out of somebody else's trap with a hook. That's not fishing, that's shoplifting with extra steps."] },
     { on: 'net', item: 'charcoal', say: ["Me: The squares keep changing size. I need numbers that stay where I put them."] },
     { on: 'net', if: 'seen_glint !got_twine', do: ['set:got_twine', 'give:twine'], say: ['Jack unpicks the loose tail of twine from the frayed corner and winds it round his hand. Yards of it.', 'Snell: Oi! ...Oh, go on. It was coming off anyway.'] },
-    { on: 'net', say: ["Me: I'm not counting the squares again. Thirteen. Twelve. It moves.", "Me: One corner's unravelling into a long tail of twine. Snell's problem. For now."] },
+    { on: 'net', say: ["Me: I'm not counting the squares. Nobody could. Thirteen. Twelve. It moves.", "Me: One corner's unravelling into a long tail of twine. Snell's problem. For now."] },
     { on: 'reeds', if: 'drain_clear !got_rushes', do: ['set:got_rushes', 'give:rushes'], say: ['Jack pulls a handful of rushes and peels one. The pith inside is white and spongy.', "Me: Spongy. Soaks things up, I bet."] },
     { on: 'reeds', say: ['Me: Reeds. Tall, brown, rustly. Very important to a duck, I expect.'] },
     { on: 'pebbles', do: ['set:got_pebbles', 'give:pebbles'], say: ['Jack picks up a handful of pebbles. Smooth and grey and pleasing to hold. He has no idea why he wants them, which has never stopped him before.'] },
@@ -567,12 +567,12 @@ export const saxonCity: Chapter = {
       on: 'eadric',
       choices: [
         {
-          label: "What's the problem?",
+          label: "What's the problem?", if: '!got_graver',
           say: ["Eadric: The queen wants silver set in gold, for the king's gift tomorrow. One ring sitting inside the other, so the two metals hold. It won't. I've been at it since dawn.", "Me: Have you tried leaving it overnight?", "Eadric: It's a ring, not a loaf."],
           then: 'again',
         },
         {
-          label: 'Can I borrow a graver?',
+          label: 'Can I borrow a graver?', if: '!got_graver',
           say: ["Eadric: No. A smith's tools stay with the smith. Ask me again after Easter. Ask me again never."],
           then: 'again',
         },
@@ -807,6 +807,12 @@ export const saxonCity: Chapter = {
       say: [],
     },
     { on: 'gytha_church', item: 'sparrow', say: ['Gytha: Too late for that now, Jack Mead.'] },
+    { on: 'gytha_church', item: 'graver', say: ["Gytha: Carve me, would you? I'd like to see you try."] },
+    { on: 'gytha_church', item: 'pass', say: ["Gytha: I know who you are, Jack Mead. That's the trouble."] },
+    { on: 'gytha_church', item: 'photo', say: ['Gytha: Faces from a long way off. Put them away before you miss them.'] },
+    { on: 'gytha_church', item: 'coin', say: ['Gytha: Keep your queen. I have a mistress of my own.'] },
+    { on: 'gytha_church', item: 'wallet', say: ["Gytha: I can't be bought, Jack Mead. Least of all with that."] },
+    { on: 'gytha_church', item: 'bottle', say: ['Gytha: Holy water does nothing to me. Empty does even less.'] },
     { on: 'gytha_church', say: ["Gytha: Say your goodbyes. Where would you like to be no trouble, Jack Mead? Not that you get a say.", "Me: Don't I?"] },
     {
       on: 'edwin',
@@ -954,7 +960,7 @@ export const saxonCity: Chapter = {
     "Me: Sorry, once more? Slowly. I'm going to have to tell Rob.",
     "Gytha: Have your nothing. Have your rocks. But this isn't over. It's never over, with her.",
     "Me: Fair enough.",
-    'Jack keeps his face straight. That stone sparrow came up a well that runs all the way to Knaresborough. Whatever feeds it is older than York, older than anybody. And she has just agreed to send him to look.',
+    'Jack keeps his face straight. That stone sparrow came up a well that runs all the way to Knaresborough. Whatever feeds it is older than York, older than anybody. If that\'s where the well starts, that\'s where all of this starts. And she has just agreed to send him to look.',
     '[shake 1]',
     '[vortex 300 330]',
     'Hilda: The elf!',
@@ -962,7 +968,7 @@ export const saxonCity: Chapter = {
     '[streaks]',
     '[flash]',
     '[clear]',
-    'Gytha and her cat are gone. Hilda turns her stone bird over and over. King Edwin looks at the gold on his arm, and frowns at the little scratches, and decides he likes them.',
+    'Gytha and her cat are gone. Hilda turns her stone bird over and over. King Edwin looks at the gold on his arm, and frowns at the little scratches, and decides he likes them. One day, somebody digging will like them too.',
     "Paulinus: Did anybody see where the stranger went?",
     'Nobody did. Nobody ever does.',
     '[wait 1]',

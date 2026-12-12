@@ -1,5 +1,5 @@
 import { config } from './config';
-import { act, newGame, openChoices, visibleHotspots, type Action, type State } from './engine';
+import { act, newGame, openChoices, openEntry, visibleHotspots, type Action, type State } from './engine';
 import type { Chapter } from './types';
 
 export interface Analysis {
@@ -115,7 +115,7 @@ function successors(chapter: Chapter, state: State): { next: State; via: Action[
       // Targets were built from what's here and held, so only this check is left.
       if (a.type === 'item' && a.item === a.target) continue;
       const { state: next } = act(chapter, as, a);
-      results.push(...talk(chapter, next, [sw, a], new Set()));
+      for (const r of talk(chapter, next, [sw, a], new Set())) results.push(...typeIn(chapter, r));
     }
   }
   return results;
@@ -169,6 +169,20 @@ function talk(chapter: Chapter, state: State, via: Action[], seen: Set<string>):
     out.push(...talk(chapter, act(chapter, state, c).state, [...via, c], seen));
   });
   return out;
+}
+
+/**
+ * A number pad that's open can be answered right or walked away from. A wrong answer changes
+ * nothing, so it's the same as walking away, and the search skips it.
+ */
+function typeIn(chapter: Chapter, r: { next: State; via: Action[] }): { next: State; via: Action[] }[] {
+  const entry = openEntry(chapter, r.next);
+  if (!entry) return [r];
+  const enter: Action = { type: 'enter', values: entry.answer };
+  return [
+    { next: { ...r.next, entering: null }, via: r.via },
+    { next: act(chapter, r.next, enter).state, via: [...r.via, enter] },
+  ];
 }
 
 /** Identity of a state for the search: what's been done and who holds what. */

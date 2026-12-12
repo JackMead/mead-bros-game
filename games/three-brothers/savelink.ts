@@ -26,6 +26,8 @@ function packAction(a: Action): string {
       return `s:${a.brother}`;
     case 'choose':
       return `c:${a.index}`;
+    case 'enter':
+      return `e:${a.values.join('.')}`;
   }
 }
 
@@ -39,6 +41,7 @@ function unpackAction(token: string): Action | null {
   }
   if (kind === 's' && ['rob', 'jack', 'phil'].includes(rest)) return { type: 'switch', brother: rest as 'rob' | 'jack' | 'phil' };
   if (kind === 'c' && /^\d+$/.test(rest)) return { type: 'choose', index: Number(rest) };
+  if (kind === 'e' && /^\d+(\.\d+)*$/.test(rest)) return { type: 'enter', values: rest.split('.').map(Number) };
   return null;
 }
 

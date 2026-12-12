@@ -5,7 +5,7 @@ import { config } from './config';
 import { speakerInfo, visibleHotspots, type Line } from './engine';
 import { ICONS, PROPS } from './props';
 import { BROTHERS, type BrotherId, type Hotspot, type Rect } from './types';
-import { inCinematic, inventoryPage, layout, shown, slotCount, standFor, status, titleScrollMax, type Ui } from './ui';
+import { inCinematic, inventoryPage, layout, PAD_KEYS, shown, slotCount, standFor, status, titleScrollMax, type Ui } from './ui';
 
 /** Drawing only: reads the UI and game state, never changes them. */
 
@@ -47,6 +47,7 @@ export function render(ui: Ui, ctx: CanvasRenderingContext2D): void {
     drawButtons(ui, ctx);
     if (ui.screen === 'end') drawEnd(ui, ctx);
     else if (ui.queue.length && !ui.queue[0].cue) drawLine(ui, ui.queue[0], ctx);
+    else if (ui.entry) drawPad(ui, ctx);
     else if (ui.choices.length) drawChoices(ui, ctx);
     if (ui.screen === 'play') drawStatus(ui, ctx);
   }
@@ -547,6 +548,23 @@ function speechAnchor(ui: Ui, speaker: string): { x: number; y: number } {
   const here = onScreen(ui).find((h) => h.id === speaker || h.id.startsWith(`${speaker}_`));
   if (here) return { x: here.rect.x + here.rect.w / 2, y: here.rect.y - 10 };
   return chapter.extras?.[speaker]?.at ?? { x: width / 2, y: 150 };
+}
+
+function drawPad(ui: Ui, ctx: CanvasRenderingContext2D): void {
+  const e = ui.entry!;
+  roundRect(ctx, layout.pad(), 14, 'rgba(24,16,10,0.94)', 'rgba(244,197,66,0.6)', 2);
+  const p = layout.pad();
+  text(ctx, e.prompt, p.x + p.w / 2, p.y + 36, { size: 20, colour: colours.text, bold: true, align: 'center' });
+  e.values.forEach((v, i) => {
+    const r = layout.padBox(i, e.values.length);
+    roundRect(ctx, r, 8, 'rgba(255,255,255,0.08)', i === e.at ? colours.highlight : 'rgba(255,255,255,0.3)', i === e.at ? 3 : 1.5);
+    text(ctx, v, r.x + r.w / 2, r.y + 36, { size: 28, colour: colours.text, bold: true, align: 'center' });
+  });
+  PAD_KEYS.forEach((label, k) => {
+    const r = layout.padKey(k);
+    roundRect(ctx, r, 8, 'rgba(255,255,255,0.1)', 'rgba(255,255,255,0.35)', 1.5);
+    text(ctx, label, r.x + r.w / 2, r.y + r.h / 2 + 7, { size: k < 10 ? 24 : 17, colour: colours.text, bold: true, align: 'center' });
+  });
 }
 
 function drawChoices(ui: Ui, ctx: CanvasRenderingContext2D): void {

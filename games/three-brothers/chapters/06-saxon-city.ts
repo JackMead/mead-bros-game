@@ -646,6 +646,14 @@ export const saxonCity: Chapter = {
     { on: 'brazier', if: 'got_charcoal', say: ['Me: Plenty more charcoal in there. I only need the one.'] },
     { on: 'brazier', say: ['Me: A builders\' brazier, burned right down. Warm. That\'s all I want from it.'] },
     {
+      look: 'mosaic',
+      if: 'sieved',
+      say: [
+        'Jack: My charcoal crosses, and twenty-five left standing: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.',
+        'Jack: And J comes out as 29. Remember that.',
+      ],
+    },
+    {
       on: 'mosaic',
       item: 'charcoal',
       do: ['set:sieved', 'take:charcoal'],
@@ -654,8 +662,8 @@ export const saxonCity: Chapter = {
         'Then he crosses out one, which is not a prime, and everything that two goes into, and three, and five, and seven.',
         "Me: The sieve of Eratosthenes. Two thousand years old and nobody's improved on it. The bank has tried.",
         'What is left, not crossed out, is every prime up to a hundred. Jack counts along them.',
-        "Me: Y, twenty-fifth letter: the twenty-fifth prime is ninety-seven. O, fifteenth: forty-seven. R: sixty-one. K: thirty-one.",
-        "Me: In Roman numerals, so it looks like a bit of churchy numbering. XCVII. XLVII. LXI. XXXI.",
+        'Jack: Twenty-five left standing: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.',
+        'Jack: Sign my own name the old way and J comes out as 29. So that\'s how you spell YORK on a ring.',
         "Me: And a signature. Who else would sign with two cats?",
         'He rubs the charcoal out with his sleeve. A builder walking past sees a man scrubbing a Roman floor on his knees, decides he is a monk, and leaves him to it.',
       ],
@@ -799,8 +807,12 @@ export const saxonCity: Chapter = {
       on: 'armring',
       item: 'graver',
       if: 'charm_off sieved',
-      do: ['set:ring_marked'],
-      say: [
+      entry: {
+        prompt: 'Four numbers to carve',
+        answer: [97, 47, 61, 31],
+        max: 99,
+        right: {
+          say: [
         "Jack lifts the king's arm ring off its stand. Heavy, warm from the rushlight, the size of a horse's collar.",
         'On the inside, where nobody looks, he scratches, very small and very carefully: XCVII. XLVII. LXI. XXXI.',
         'And then, because they would want to be there, two little cats.',
@@ -808,6 +820,12 @@ export const saxonCity: Chapter = {
         "Me: Gold doesn't rot. Kings take their best rings into the ground. And sooner or later, someone always digs them up, and somebody clever has a look.",
         "Me: Odds aren't great. Odds are never great. But they're not nothing.",
       ],
+          do: ['set:ring_marked'],
+        },
+        wrong: [
+          'Jack: That doesn\'t spell it. {n} of the four are right where they sit. Gold doesn\'t forgive, so I\'ll hold off.',
+        ],
+      },
     },
     { on: 'armring', item: 'graver', if: '!charm_off', say: ["Jack raises the graver and stops. The charm is warm against his chest.", "Me: She'd see every scratch. Not with this on."] },
     { on: 'armring', item: 'graver', if: '!sieved', say: ["Me: And write what? 'Jack was here'? I want it exact, and I want it in numbers she can't read. Every prime up to a hundred, worked out properly first."] },

@@ -47,6 +47,14 @@ export function validate(chapter: Chapter): string[] {
         walk(c.choices, here);
       });
     walk(r.choices, where);
+    if (r.entry) {
+      const e = r.entry;
+      effects.push({ where: `${where} entry`, list: e.right.do ?? [] });
+      lines.push({ where: `${where} entry`, list: [...(e.right.say ?? []), ...e.wrong] });
+      if (r.choices?.length) say(where, 'has both "choices" and "entry"; the pad would never open');
+      if (!e.answer.length) say(where, 'entry has no answer');
+      if (e.answer.some((n) => !Number.isInteger(n) || n < 0 || n > e.max)) say(where, `entry answer must be whole numbers from 0 to ${e.max}`);
+    }
   });
 
   for (const [id, scene] of Object.entries(chapter.scenes)) {

@@ -135,6 +135,24 @@ export interface Choice {
  * - `{ on: '*', item: 'soapbox' }`     use the soapbox on anything
  * - `{ look: 'board', by: 'jack' }`    Jack looks at the board
  */
+/**
+ * A number pad: the rule opens it, and the player types in numbers (a lock, a sum, a code).
+ * Nothing changes until the numbers are right; a wrong answer says how many are right, so
+ * the answer is reasoned out rather than guessed. Doing anything else closes the pad.
+ */
+export interface Entry {
+  /** Shown above the pad, e.g. "Four numbers to carve". */
+  prompt: string;
+  /** The right numbers, in order. Their count is how many boxes the pad shows. */
+  answer: number[];
+  /** The largest number one box takes. */
+  max: number;
+  /** Said and done when every number is right. */
+  right: { say?: string[]; do?: string[] };
+  /** Said when they aren't. "{n}" becomes how many are right and in the right place. */
+  wrong: string[];
+}
+
 export interface Rule {
   on?: string;
   look?: string;
@@ -144,6 +162,8 @@ export interface Rule {
   say?: string[];
   do?: string[];
   choices?: Choice[];
+  /** Opens a number pad after the lines (see `Entry`). */
+  entry?: Entry;
 }
 
 export interface Character {

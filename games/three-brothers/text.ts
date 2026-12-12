@@ -29,6 +29,7 @@ export const HELP = [
   '  play as <brother>         switch to Rob, Jack or Phil',
   '  inventory                 what you are carrying',
   '  choose <n>                pick an option in a conversation',
+  '  answer <n> <n> ...        type numbers into a number pad, when one is open',
 ].join('\n');
 
 export function intro(chapter: Chapter, state: State): string {
@@ -79,6 +80,7 @@ export function run(chapter: Chapter, state: State, input: string): { state: Sta
   // Arriving somewhere new: say where, so text players don't have to type "look" after every move.
   if (result.state.scene !== state.scene && !result.state.done) out.push('', lookAround(chapter, result.state));
   if (result.choices.length) out.push(...result.choices.map((c, i) => `  ${i + 1}) ${c}`), '(type "choose <n>")');
+  if (result.entry) out.push(`[${result.entry.prompt}: ${result.entry.boxes} numbers, each 0 to ${result.entry.max}. Type "answer" and the numbers, e.g. "answer ${Array.from({ length: result.entry.boxes }, (_, i) => i + 1).join(' ')}".]`);
   if (result.state.done) out.push('', '*** CHAPTER COMPLETE ***');
   return { state: result.state, output: out.join('\n') };
 }
@@ -97,6 +99,12 @@ function parse(chapter: Chapter, state: State, input: string): Action | string {
     if (state.choosing === null) return 'Nobody is waiting for an answer.';
     if (!openChoices(chapter, state)[n]) return 'There is no option with that number.';
     return { type: 'choose', index: n };
+  }
+
+  m = /^(?:answer|type|dial|key in|enter) ([\d][\d ,]*)$/.exec(s);
+  if (m) {
+    if (state.entering == null) return 'Nothing is asking for numbers.';
+    return { type: 'enter', values: m[1].split(/[ ,]+/).filter(Boolean).map(Number) };
   }
 
   m = /^(?:play as|switch to|switch|be|become) (.+)$/.exec(s);

@@ -1,5 +1,5 @@
 import { cast } from './cast';
-import { BROTHERS, type BrotherId, type ByBrother, type Chapter, type Choice, type Rule } from './types';
+import { BROTHERS, type BrotherId, type ByBrother, type Chapter, type Choice, type Entry, type Rule } from './types';
 
 /** Everything that changes during play. Plain data, so it can be saved, compared and replayed. */
 export interface State {
@@ -11,6 +11,8 @@ export interface State {
   choosing: number | null;
   /** Where in a nested conversation the player is: the index picked at each level. */
   menu: number[];
+  /** Index into `chapter.rules` of a rule whose number pad is open. */
+  entering?: number | null;
   /** Cycles through each brother's fallback lines. */
   fallbackTurn: number;
   done: boolean;
@@ -21,7 +23,8 @@ export type Action =
   | { type: 'use'; target: string }
   | { type: 'item'; item: string; target: string }
   | { type: 'switch'; brother: BrotherId }
-  | { type: 'choose'; index: number };
+  | { type: 'choose'; index: number }
+  | { type: 'enter'; values: number[] };
 
 export interface Line {
   /** Brother id, extra id, or null for narration. */
@@ -36,6 +39,8 @@ export interface Result {
   lines: Line[];
   /** Labels to pick from when a rule offers choices. */
   choices: string[];
+  /** The number pad waiting for the player, if one is open. */
+  entry: { prompt: string; boxes: number; max: number } | null;
 }
 
 export function newGame(chapter: Chapter): State {
@@ -48,6 +53,7 @@ export function newGame(chapter: Chapter): State {
     flags: [...(chapter.start.flags ?? [])],
     choosing: null,
     menu: [],
+    entering: null,
     fallbackTurn: 0,
     done: false,
   };
@@ -120,7 +126,21 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
   const lines: Line[] = [];
   const out = (texts: string[] | undefined) => lines.push(...parseLines(chapter, texts ?? [], state.active));
 
-  if (state.done) return { state, lines, choices: [] };
+  if (state.done) return { state, lines, choices: [], entry: null };
+
+  if (action.type === 'enter') {
+    const entry = openEntry(chapter, state);
+    state.entering = null;
+    if (!entry) return finish(chapter, state, lines);
+    const right = entry.answer.filter((n, i) => action.values[i] === n).length;
+    if (right === entry.answer.length && action.values.length === entry.answer.length) {
+      out(entry.right.say);
+      run(state, entry.right.do);
+    } else {
+      out(entry.wrong.map((l) => l.replaceAll('{n}', String(right))));
+    }
+    return finish(chapter, state, lines);
+  }
 
   if (action.type === 'choose') {
     const picked = openChoices(chapter, state)[action.index];
@@ -141,8 +161,9 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
     return finish(chapter, state, lines);
   }
 
-  // Doing anything else walks away from an open conversation.
+  // Doing anything else walks away from an open conversation, or a number pad.
   endConversation(state);
+  state.entering = null;
 
   if (action.type === 'switch') {
     if (chapter.brothers.includes(action.brother)) state.active = action.brother;
@@ -156,6 +177,8 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
     if (rule.choices?.length) {
       state.choosing = chapter.rules.indexOf(rule);
       state.menu = [];
+    } else if (rule.entry) {
+      state.entering = chapter.rules.indexOf(rule);
     }
     return finish(chapter, state, lines);
   }
@@ -203,6 +226,7 @@ export function describe(chapter: Chapter, state: State, target: string): string
 /** True when an action makes sense in this state: its target is here and its item is held. */
 export function isValid(chapter: Chapter, state: State, action: Action): boolean {
   if (action.type === 'choose') return state.choosing !== null;
+  if (action.type === 'enter') return state.entering != null;
   if (action.type === 'switch') return chapter.brothers.includes(action.brother);
   const inv = state.inventory[state.active];
   const targetHere =
@@ -241,6 +265,11 @@ function findRule(chapter: Chapter, state: State, action: Action): Rule | undefi
   return candidates(chapter, action).find((r) => (!r.by || r.by === state.active) && check(r.if, state));
 }
 
+/** The number pad open right now, if any. */
+export function openEntry(chapter: Chapter, state: State): Entry | null {
+  return state.entering != null ? (chapter.rules[state.entering]?.entry ?? null) : null;
+}
+
 function endConversation(state: State): void {
   state.choosing = null;
   state.menu = [];
@@ -252,10 +281,12 @@ function finish(chapter: Chapter, state: State, lines: Line[]): Result {
   if (!state.done && check(chapter.goal, state)) {
     state.done = true;
     endConversation(state);
+    state.entering = null;
     lines.push(...parseLines(chapter, chapter.ending, state.active));
-    return { state, lines, choices: [] };
+    return { state, lines, choices: [], entry: null };
   }
-  return { state, lines, choices };
+  const e = openEntry(chapter, state);
+  return { state, lines, choices, entry: e ? { prompt: e.prompt, boxes: e.answer.length, max: e.max } : null };
 }
 
 function run(state: State, effects: string[] | undefined): void {

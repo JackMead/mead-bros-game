@@ -42,6 +42,8 @@ export interface Ui {
   /** Lines waiting to be read, one at a time. */
   queue: Line[];
   choices: string[];
+  /** An open number pad: what each box holds so far, and which box is being typed in. */
+  entry: { prompt: string; max: number; values: string[]; at: number } | null;
   /** Inventory item picked up, waiting for a target. */
   selected: string | null;
   /** Which page of the inventory bar is showing, when there are too many items for one. */
@@ -108,6 +110,7 @@ export function createUi(chapters: Chapter[]): Ui {
     history: [],
     queue: [],
     choices: [],
+    entry: null,
     selected: null,
     invPage: 0,
     titleScroll: 0,
@@ -159,6 +162,23 @@ export const layout = {
   /** The window the chapter list scrolls inside. */
   titleList: (): Rect => ({ x: 0, y: 166, w: 600, h: height - 166 }),
   dialogue: (): Rect => ({ x: 20, y: sceneHeight - 128, w: width - 40, h: 118 }),
+  /** The number pad's panel, and its keys: 0 to 9, then delete, next box, done and cancel. */
+  pad: (): Rect => ({ x: 250, y: 40, w: 460, h: 340 }),
+  padBox: (i: number, count: number): Rect => {
+    const w = 72;
+    const gap = 14;
+    const x0 = 480 - (count * w + (count - 1) * gap) / 2;
+    return { x: x0 + i * (w + gap), y: 100, w, h: 52 };
+  },
+  padKey: (k: number): Rect => {
+    // Row 1: 1-5, row 2: 6-9 and 0, row 3: delete, next, done, cancel.
+    if (k < 10) {
+      const col = k === 0 ? 4 : (k - 1) % 5;
+      const row = k === 0 ? 1 : Math.floor((k - 1) / 5);
+      return { x: 285 + col * 80, y: 175 + row * 60, w: 70, h: 50 };
+    }
+    return { x: 285 + (k - 10) * 100, y: 300, w: 90, h: 50 };
+  },
   choice: (i: number, count: number): Rect => {
     const h = 36;
     return { x: 40, y: sceneHeight - 14 - (count - i) * (h + 4), w: width - 80, h };
@@ -260,6 +280,7 @@ export function startChapter(ui: Ui, index: number, store: Store, fresh = false)
   ui.invPage = 0;
   ui.lookMode = false;
   ui.choices = [];
+  ui.entry = null;
   ui.label = null;
   let game = newGame(chapter);
   const history: Action[] = [];
@@ -269,7 +290,8 @@ export function startChapter(ui: Ui, index: number, store: Store, fresh = false)
       history.push(a);
     }
   }
-  ui.game = game;
+  // A pad left open when the game was saved starts closed: tap the thing again to reopen it.
+  ui.game = { ...game, entering: null };
   ui.history = history;
   if (game.done) {
     ui.queue = [];
@@ -303,6 +325,7 @@ export function tap(ui: Ui, x: number, y: number, store: Store): void {
     if (!ui.queue.length && ui.game?.done) ui.screen = 'end';
     return;
   }
+  if (ui.entry) return tapPad(ui, x, y, store);
   if (ui.choices.length) {
     const i = ui.choices.findIndex((_, i) => inside(layout.choice(i, ui.choices.length), x, y));
     if (i >= 0) perform(ui, { type: 'choose', index: i }, store);
@@ -357,8 +380,39 @@ export function tap(ui: Ui, x: number, y: number, store: Store): void {
 }
 
 /** A long press (touch) or right-click: look at whatever is there. */
+/** Keys on the number pad: digits fill the current box, then delete, next box, done, cancel. */
+export const PAD_KEYS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'Delete', 'Next', 'Done', 'Cancel'];
+
+function tapPad(ui: Ui, x: number, y: number, store: Store): void {
+  const e = ui.entry!;
+  const box = e.values.findIndex((_, i) => inside(layout.padBox(i, e.values.length), x, y));
+  if (box >= 0) {
+    e.at = box;
+    return;
+  }
+  const k = PAD_KEYS.findIndex((_, i) => inside(layout.padKey(i), x, y));
+  if (k < 0) return;
+  if (k < 10) {
+    const next = e.values[e.at] + String(k);
+    if (Number(next) <= e.max) e.values[e.at] = next.replace(/^0+(?=\d)/, '');
+    if (e.values[e.at].length >= String(e.max).length && e.at < e.values.length - 1) e.at++;
+  } else if (PAD_KEYS[k] === 'Delete') {
+    if (!e.values[e.at] && e.at > 0) e.at--;
+    e.values[e.at] = e.values[e.at].slice(0, -1);
+  } else if (PAD_KEYS[k] === 'Next') {
+    e.at = (e.at + 1) % e.values.length;
+  } else if (PAD_KEYS[k] === 'Done') {
+    if (e.values.some((v) => v === '')) return;
+    perform(ui, { type: 'enter', values: e.values.map(Number) }, store);
+  } else {
+    // Cancel: close the pad. The engine forgets it at the next action anyway.
+    ui.entry = null;
+    if (ui.game) ui.game = { ...ui.game, entering: null };
+  }
+}
+
 export function hold(ui: Ui, x: number, y: number, store: Store): void {
-  if (ui.screen !== 'play' || ui.queue.length || ui.choices.length) return tap(ui, x, y, store);
+  if (ui.screen !== 'play' || ui.queue.length || ui.choices.length || ui.entry) return tap(ui, x, y, store);
   const t = hitTest(ui, x, y);
   if (t?.kind === 'page') return tap(ui, x, y, store);
   ui.selected = null;
@@ -425,6 +479,7 @@ function perform(ui: Ui, action: Action, store: Store): void {
   ui.queue.push(...result.lines);
   if (!ui.queue.length) ui.view = null;
   ui.choices = result.choices;
+  ui.entry = result.entry ? { prompt: result.entry.prompt, max: result.entry.max, values: Array(result.entry.boxes).fill(''), at: 0 } : null;
   store.save(ui.chapter!.id, ui.history);
   if (result.state.done && !ui.queue.length) ui.screen = 'end';
 }

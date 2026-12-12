@@ -74,3 +74,19 @@ Not changed: Hunna's rushes, the walking, and Cuthwine's generic reply.
 - The ending adds "If that's where the well starts, that's where all of this starts", plus a callback to the ring being dug up one day.
 
 Not changed: Snell's "If I had one of them", Beorn's line, the sieve still being a cutscene, and the charm's generic refusal.
+
+## Round 7 (2026-12-12): Veteran, Newcomer
+
+**Newcomer:** finished, 183 commands. Difficulty 3, humour 8. Pad first time: "Twenty-nine. That's me" was read as stating the rule, though by deduction (J is the 10th letter, 29 the 10th prime). Felt logical, not mathematical. Ending clear and a win. Stuck longest on the coin and graver, and on the hidden gating of net, withies, fat and reeds. Hunna's cauldron rushes still can't be taken. The generic charm refusal gives no direction.
+
+**Veteran:** didn't finish, 220-command cap at 7 of 14. Never retried the eel traps after seeing the drain, so never got the withies, and stalled on the drain. Before reaching it, had already worked out the whole cipher theory (sieve, 25 primes to A-Y, YORK) from the Chapter 4 recap and the 10x10 floor. Too-easy flags: Beorn, Snell's "If I had one of them", the well, "Wales knew". Stale lines: the coin's queen mentioned twice (my round 6 rewrite), Paulinus's Beorn line, the forge look after the graver, eel on the cauldron giving a generic reply.
+
+**Changes after:**
+- The traps' early reply now mentions the spare withies, the same fix as the twine.
+- "Wales knew" is cut. Snell's line naming the bottle is replaced.
+- The coin's double queen and the Paulinus line are fixed.
+- Eel on the cauldron gets Hunna's own reply.
+
+Not changed: the forge look, Hunna's rushes, the generic charm refusal.
+
+**Note on difficulty:** across seven rounds, AI testers who reach the pad solve it first time, because they read the Chapter 4 recap and the 10x10 floor. Human players who don't recall Chapter 4's details may find it harder. Rob's and Jack's playtests should decide.

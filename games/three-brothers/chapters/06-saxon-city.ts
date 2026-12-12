@@ -52,7 +52,7 @@ export const saxonCity: Chapter = {
     coin: {
       name: 'Two-pound coin',
       icon: 'coin',
-      look: "A two-pound coin, the queen on one side and a Latin motto round the rim, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
+      look: "A two-pound coin, heavy for its size, with a Latin motto round the rim, with a queen's head on it. Gytha told him to keep his king's face. It's a queen, Gytha.",
     },
     bottle: {
       name: 'Water bottle (empty)',
@@ -471,7 +471,7 @@ export const saxonCity: Chapter = {
     },
     { on: 'boat', say: ['Me: Hide and wicker, with a split in the bottom. A Roman would be appalled. A plumber would be appalled. I\'m a bit of both.'] },
     { on: 'traps', if: 'york_matters drain_seen !got_withies', do: ['set:got_withies', 'give:withies'], say: ['Jack eases a bundle of spare withies out of the soak.', "Snell: Take 'em, friend! I've hundreds!", "Me: Long and bendy. Snell won't miss a few."] },
-    { on: 'traps', say: ["Me: Eel traps. Woven willow, rather well made. The eels go in and can't work out how to get out. Jack has a pension like that."] },
+    { on: 'traps', say: ["Me: Eel traps. Woven willow, rather well made. The eels go in and can't work out how to get out. Jack has a pension like that.", "Me: A bundle of spare withies soaking beside them. Snell's got hundreds."] },
     { on: 'net', item: 'hook', say: ["Me: Hook Snell's net and Snell hooks me. He's got the arms for it."] },
     { on: 'net', item: 'line', say: ["Me: Snag the net with my lanyard? Then it's the bank's net, technically, and they'll want a cut."] },
     { on: 'traps', item: 'hook', say: ["Me: Fish an eel out of somebody else's trap with a hook. That's not fishing, that's shoplifting with extra steps."] },
@@ -484,6 +484,7 @@ export const saxonCity: Chapter = {
     { on: 'pebbles', do: ['set:got_pebbles', 'give:pebbles'], say: ['Jack picks up a handful of pebbles. Smooth and grey and pleasing to hold. He has no idea why he wants them, which has never stopped him before.'] },
     { on: 'trader', item: 'charm', say: ["Me: Send it off to Frisia? She'd see a sea she's never seen before and come straight round to ask me why."] },
     { on: 'cat', item: 'charm', say: ['The cat looks at the charm, then at Jack, with something close to pity.', "Me: Yes. Silly idea. You're hers already."] },
+    { on: 'cauldron', item: 'eel', say: ["Hunna: Not in my pot, it isn't. Hand it here if you want something for it."] },
     { on: 'trader', say: ['The Frisians snore on their cargo. One opens an eye, sees Jack has nothing to sell, and closes it again.'] },
 
     // ---- Gytha's hut
@@ -589,7 +590,7 @@ export const saxonCity: Chapter = {
     { on: 'forge', item: 'charcoal', say: ["Me: Bringing charcoal to a forge. That's coals to Newcastle, eight hundred years before Newcastle."] },
     { on: 'forge', say: ["Me: Punches, files, gravers. Little points that'll cut a line in gold. He's not going to lend one to a stranger. Nobody lends anything to a stranger."] },
     { on: 'anvil_work', item: 'coin', say: ['Jack sets the coin down next to the two rings, compares them, and pockets it again before Eadric can swear at him for touching his anvil.'] },
-    { on: 'anvil_work', say: ['Me: One inside the other. Two metals, holding together. That\'s hard, apparently. Who knew. Wales knew.'] },
+    { on: 'anvil_work', say: ['Me: One inside the other. Two metals, holding together. That\'s hard, apparently. Who knew.'] },
     {
       on: 'hunna',
       item: 'eel',
@@ -724,7 +725,7 @@ export const saxonCity: Chapter = {
         {
           label: 'Big day tomorrow.',
           if: '!gytha_knows',
-          say: ["Paulinus: The king, his household, half of Deira, in the water. You too, my son?", "Me: I'll be at the back. Nobody'll notice.", "Paulinus: God notices the one at the back.", "Me: Could He have a word with Beorn?"],
+          say: ["Paulinus: The king, his household, half of Deira, in the water. You too, my son?", "Me: I'll be at the back. Nobody'll notice.", "Paulinus: God notices the one at the back.", "Me: Could He have a word with Rob? Rob's never at the back."],
           then: 'again',
         },
         {
@@ -875,7 +876,7 @@ export const saxonCity: Chapter = {
     { on: 'hearth', say: ['Me: Cold. Tomorrow: lamb. I\'m going to have a moral position about it, and then seconds.'] },
     { on: 'hall_door_inside', say: ['Through the crack, Wulf hums something that might be a hymn and might be about a woman in Driffield.'] },
 
-    { on: 'boat', item: 'bottle', say: ['Jack scoops a bottleful out of Snell\'s boat and pours it over the side. The river comes straight back in.', 'Snell: Ta. If I had one of them, I could do it myself, and you could go away.'] },
+    { on: 'boat', item: 'bottle', say: ['Jack scoops a bottleful out of Snell\'s boat and pours it over the side. The river comes straight back in.', 'Snell: Ta. Lovely. Now do the other ninety gallons, and you could go away.'] },
     { on: 'drain', item: 'bottle', say: ["Me: Flush it? With a bottle? Week two: water finds the gap. There isn't a gap."] },
     { on: 'cauldron', item: 'bottle', say: ["Hunna: Not in a bottle, lovey. You'd never get it out once it set."] },
     { on: 'snell', item: 'pebbles', say: ['Snell: Stones? In my boat? I\'m sinking fast enough, thanks.'] },

@@ -22,6 +22,12 @@ Nothing was found unfair. Testers have finished it since round 3, and the ending
 
 ### Rob
 
+Finished (2026-12-18). The puzzles and the story are both good, but they don't fit together in a way that lets you work out what's going on and what's needed.
+
+From his save (`npm run report`): Puzzle 1 took 66 moves; **Puzzle 2 took about 430**; Puzzles 3 to 10 took about 130 between them. Two solving moves had been tried before the game was ready for them, one about 400 moves early.
+
+Fixed after his playtest: the brother's goal now arrives in the opening minutes; his portrait lists every open job, not just one; Puzzle 2's need is stated plainly; 3 early refusals now read as "not yet"; 1 obvious try near a later puzzle got its own reply; 3 tap areas that were hidden under bigger ones; 1 long scene that played in the wrong place. Puzzle count unchanged (14).
+
 ### Jack
 
 ### Phil

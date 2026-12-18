@@ -98,3 +98,30 @@ The background prompts include everything the text puts in each scene:
 - **Hall:** the drain, the high seat, the arm ring on a stand beside it, the hearth, the hoard, the barred door.
 
 After the art arrives, check that each painting matches these lists. Edwin's new cut-out is the post-baptism, wet version; his Chapter 2 picture isn't used here. The arm ring is painted plain: the carving lives in the text.
+
+## Rework after Rob's playtest (2026-12-18)
+
+Rob finished, and found the story and puzzles each good but not fitting together: you couldn't tell what was going on or what was needed. Measured from his save (`npm run report`, then a look at the moves):
+
+| Puzzle | Moves (Rob) | What his save showed |
+| --- | --- | --- |
+| 1 Gate | 66 | Fine. |
+| 2 Hook | ~430 | Saw the glint at move 108; offered Snell the bottle at 499. Spent the gap on the eel traps (pebbles, twine, bottle, 5 or so each) and the hall door (11 taps). The only need stated was "the builders have pinched the bucket", which points at a bucket; hooks were only in an optional Snell line. And no reason to want the thing in the well beyond "Mum would want me to look". |
+| 3 Sparrow | 10 | Fine once the hook arrived. |
+| 4 Why York | 6 | Fine. This is where the real goal first appears: move 515 of about 680. |
+| 5 Charm | ~140 | Tried charm on lambs at move 261, before the need, and got a flat "why would I": crossed it off. Came back only when nudged. The portrait named only this job for the whole stretch, while he solved 6 to 10. |
+| 6 Primes | 19 | Fine. |
+| 7 Graver | 14 | Coin to Eadric tried 3x early; the refusal already read as "not yet". Fine. |
+| 8 Drain | 48 | Fine; the way into the hall later needed a nudge. |
+| 9 Fat | 29 | Eel to Hunna tried 4x early; refusal reads as "not yet". Fine. |
+| 10 Rushlight | 1 | Fine. |
+| 11 Light it | - | Tried the brazier: generic reply, so he couldn't tell "wrong fire" from "not yet". |
+| 12 to 14 | - | Finished; no complaints. Found the church scene playing over the ruins. |
+
+Changes:
+- **Act 1 goal.** After the gate, Jack wants the well because a well is how Shipton moved him (rule 4), not only for Mum. After the glint, wells-move-us is restated and the need is named: a hook on something long, from somebody who fishes. The bucket line is gone from the well.
+- **The plan after Puzzle 4 is one list.** Tapping Jack gives the goal (a message for Rob and Phil, on gold, in code, unseen) then every open job: charm, code, graver, way in, light. New engine field `also` on rules makes this possible.
+- **"Not yet" refusals:** charm on the lambs before Puzzle 4; the traps' withies before they're wanted; the rushlight on the brazier (points at a fire someone keeps going).
+- **Bugs:** Wulf and Snell were mostly hidden under bigger tap areas (validate now catches this); the baptism scene now cuts to the church after its first line (new `cut` cue).
+
+All 14 puzzles stay (Rob's call: polish, don't cut). Next: Jack or Phil plays it as the real test; AI rounds can't catch this kind of problem.

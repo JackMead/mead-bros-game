@@ -164,6 +164,12 @@ export interface Rule {
   choices?: Choice[];
   /** Opens a number pad after the lines (see `Entry`). */
   entry?: Entry;
+  /**
+   * Said as well, after an earlier rule for the same move has matched. Lets Jack's
+   * portrait list every open job at once: one opening line, then one `also` rule per
+   * job whose `if` still holds. Lines only: no `do`, `choices` or `entry`.
+   */
+  also?: boolean;
 }
 
 export interface Character {

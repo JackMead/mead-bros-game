@@ -303,6 +303,7 @@ export const saxonCity: Chapter = {
       do: ['set:gytha_knows', 'goto:church'],
       say: [
         'Jack sits down on the church step to think, with the cat watching him from the wall. The next thing he knows, the bells are going.',
+        '[cut]',
         'Easter morning. The roof is on. Cuthwine is asleep standing up.',
         "The whole household crowds into the little wooden church. Paulinus raises his hands, and King Edwin steps down into the holy well, in a white shift and his great gold arm ring.",
         'The water closes over his head. Everyone holds their breath. Jack, an atheist, also holds his breath, just in case.',

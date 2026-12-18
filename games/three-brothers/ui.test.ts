@@ -7,6 +7,7 @@ import {
   inventoryPage,
   layout,
   scrollTitle,
+  shown,
   titleScrollMax,
   playCues,
   slotCount,
@@ -50,6 +51,25 @@ describe('cinematic cues', () => {
     expect(ui.queue[0].cue).toBe('vortex 100 100');
     update(ui, 2);
     expect(ui.queue[0].text).toBe('Hello.');
+  });
+});
+
+describe('the cut cue', () => {
+  it('shows the scene the move went to from that line on', () => {
+    const ui = createUi(chapters);
+    startChapter(ui, 0, memory());
+    const before = ui.game!;
+    const other = Object.keys(ui.chapter!.scenes).find((id) => id !== before.scene)!;
+    ui.view = before;
+    ui.game = { ...before, scene: other };
+    ui.queue = parseLines(ui.chapter!, ['Before.', '[cut]', 'After.'], 'rob');
+    playCues(ui);
+    expect(shown(ui).scene).toBe(before.scene);
+    ui.queue.shift();
+    playCues(ui);
+    update(ui, 1);
+    expect(ui.queue[0].text).toBe('After.');
+    expect(shown(ui).scene).toBe(other);
   });
 });
 

@@ -511,6 +511,11 @@ export function playCues(ui: Ui): void {
     const def = cue && CUES[cue.name];
     if (cue && def) {
       if (cue.name === 'freeze') c.frozenAt = ui.time;
+      else if (cue.name === 'cut') {
+        // Lines after this show the scene as the move left it, not as it was.
+        ui.view = ui.game;
+        ui.fade = 1;
+      }
       else if (cue.name === 'clear') {
         c.effects = c.effects.filter((e) => e.name === 'pull' || e.name === 'place');
         c.frozenAt = null;

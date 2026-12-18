@@ -66,6 +66,20 @@ export function validate(chapter: Chapter): string[] {
         say(`hotspot ${h.id}`, 'is outside the scene (or under the bottom bar)');
       }
     }
+    // Taps go to the last hotspot listed, so one mostly inside a later one that is there
+    // whenever it is is all but untappable on screen (the text player doesn't notice).
+    // Chapter 6 shipped with two hotspots covered all but a thin strip.
+    const tokens = (cond?: string) => (cond ?? '').split(/\s+/).filter(Boolean);
+    scene.hotspots.forEach((a, i) => {
+      for (const b of scene.hotspots.slice(i + 1)) {
+        const ow = Math.min(a.rect.x + a.rect.w, b.rect.x + b.rect.w) - Math.max(a.rect.x, b.rect.x);
+        const oh = Math.min(a.rect.y + a.rect.h, b.rect.y + b.rect.h) - Math.max(a.rect.y, b.rect.y);
+        const covers = ow > 0 && oh > 0 && ow * oh >= 0.75 * a.rect.w * a.rect.h;
+        if (covers && tokens(b.if).every((t) => tokens(a.if).includes(t))) {
+          say(`hotspot ${a.id}`, `is hidden under "${b.id}", listed after it; list it later so taps reach it`);
+        }
+      }
+    });
     for (const [b, stands] of Object.entries(scene.stand)) {
       stands?.forEach((s) => {
         conditions.push({ where: `scene ${id} stand ${b}`, cond: s.if });

@@ -70,6 +70,21 @@ describe('act', () => {
     expect(r.state.flags).not.toContain('open');
   });
 
+  it('adds the lines of later matching "also" rules after the first match', () => {
+    const c = structuredClone(chapter);
+    c.rules = [
+      { on: 'rob', say: ['Jobs:'] },
+      { on: 'rob', also: true, if: '!a', say: ['Job A.'] },
+      { on: 'rob', also: true, if: '!b', say: ['Job B.'] },
+      { on: 'rob', say: ['Never said.'] },
+      ...c.rules,
+    ];
+    const s = newGame(c);
+    expect(act(c, s, { type: 'use', target: 'rob' }).lines.map((l) => l.text)).toEqual(['Jobs:', 'Job A.', 'Job B.']);
+    s.flags.push('a');
+    expect(act(c, s, { type: 'use', target: 'rob' }).lines.map((l) => l.text)).toEqual(['Jobs:', 'Job B.']);
+  });
+
   it('only lets the named brother use a "by" rule', () => {
     const asJack = play([{ type: 'switch', brother: 'jack' }]);
     expect(act(chapter, asJack, { type: 'item', item: 'coin', target: 'guard' }).state.flags).toContain('bribed');

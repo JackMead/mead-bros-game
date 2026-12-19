@@ -33,6 +33,7 @@ export function validate(chapter: Chapter): string[] {
     if (r.look && !targets.has(r.look)) say(where, `unknown target "${r.look}"`);
     if (r.item && !items.has(r.item)) say(where, `unknown item "${r.item}"`);
     if (r.by && !chapter.brothers.includes(r.by)) say(where, `"${r.by}" isn't playable in this chapter`);
+    if (r.also && (r.do?.length || r.choices?.length || r.entry)) say(where, '"also" rules only add lines: no "do", "choices" or "entry"');
     conditions.push({ where, cond: r.if });
     effects.push({ where, list: r.do ?? [] });
     lines.push({ where, list: r.say ?? [] });

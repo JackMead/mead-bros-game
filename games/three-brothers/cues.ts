@@ -35,6 +35,7 @@ export const CUES: Record<string, CueDef> = {
     seconds: (a) => Number(a[6]),
   },
   vanish: { usage: 'vanish <hotspot>: a hotspot disappears on the spot, for the rest of the scene', arity: 1, seconds: () => 0.3 },
+  cut: { usage: 'cut: the screen catches up with what the move changed (e.g. arrives in the new scene) before the next line', arity: 0, seconds: () => 0.4 },
   clear: { usage: 'clear: end the effects (vortex, spirit, frozen time); vanished brothers stay gone', arity: 0, seconds: () => 0 },
 };
 

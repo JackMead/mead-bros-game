@@ -172,7 +172,9 @@ export function act(chapter: Chapter, prev: State, action: Action): Result {
 
   const rule = findRule(chapter, state, action);
   if (rule) {
+    const extras = candidates(chapter, action).filter((r) => r.also && r !== rule && (!r.by || r.by === state.active) && check(r.if, state));
     out(rule.say);
+    for (const r of extras) out(r.say);
     run(state, rule.do);
     if (rule.choices?.length) {
       state.choosing = chapter.rules.indexOf(rule);

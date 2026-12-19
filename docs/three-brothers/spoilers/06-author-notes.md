@@ -106,7 +106,7 @@ Rob finished, and found the story and puzzles each good but not fitting together
 | Puzzle | Moves (Rob) | What his save showed |
 | --- | --- | --- |
 | 1 Gate | 66 | Fine. |
-| 2 Hook | ~430 | Saw the glint at move 108; offered Snell the bottle at 499. Spent the gap on the eel traps (pebbles, twine, bottle, 5 or so each) and the hall door (11 taps). The only need stated was "the builders have pinched the bucket", which points at a bucket; hooks were only in an optional Snell line. And no reason to want the thing in the well beyond "Mum would want me to look". |
+| 2 Hook | ~430 | Rob's own diagnosis: he kept tapping the boat, not Snell, because Snell's tap area was mostly under the boat's (fixed). Also: saw the glint at move 108; offered Snell the bottle at 499. Spent the gap on the eel traps (pebbles, twine, bottle, 5 or so each) and the hall door (11 taps). The only need stated was "the builders have pinched the bucket", which points at a bucket; hooks were only in an optional Snell line. And no reason to want the thing in the well beyond "Mum would want me to look". |
 | 3 Sparrow | 10 | Fine once the hook arrived. |
 | 4 Why York | 6 | Fine. This is where the real goal first appears: move 515 of about 680. |
 | 5 Charm | ~140 | Tried charm on lambs at move 261, before the need, and got a flat "why would I": crossed it off. Came back only when nudged. The portrait named only this job for the whole stretch, while he solved 6 to 10. |
@@ -119,7 +119,7 @@ Rob finished, and found the story and puzzles each good but not fitting together
 | 12 to 14 | - | Finished; no complaints. Found the church scene playing over the ruins. |
 
 Changes:
-- **Act 1 goal.** After the gate, Jack wants the well because a well is how Shipton moved him (rule 4), not only for Mum. After the glint, wells-move-us is restated and the need is named: a hook on something long, from somebody who fishes. The bucket line is gone from the well.
+- **Act 1 goal.** After the gate, Jack wants the well because a well is how Shipton moved him (rule 4), not only for Mum. After the glint, wells-move-us is restated and the need is named: a hook on something long. Where to get one stays for the player (Rob: pointing at a fisherman made it too easy, once the tap area was fixed). The bucket line is gone from the well.
 - **The plan after Puzzle 4 is one list.** Tapping Jack gives the goal (a message for Rob and Phil, on gold, in code, unseen) then every open job: charm, code, graver, way in, light. New engine field `also` on rules makes this possible.
 - **"Not yet" refusals:** charm on the lambs before Puzzle 4; the traps' withies before they're wanted; the rushlight on the brazier (points at a fire someone keeps going).
 - **Bugs:** Wulf and Snell were mostly hidden under bigger tap areas (validate now catches this); the baptism scene now cuts to the church after its first line (new `cut` cue).
